@@ -1,43 +1,96 @@
+# Mirrors every branch and tag of this GitLab project to GitHub.
+#
+# Required CI/CD variable (Settings > CI/CD > Variables):
+#   GITHUB_TOKEN   masked, NOT protected unless every mirrored branch is protected
+#                  GitHub PAT with "Contents: Read and write" on TLabTech/bamboo-ui-kit-flutter
 stages:
   - mirror
 
-mirror_to_github:
-  image:
-    name: alpine/git
-    entrypoint: [""]
+# Branch/tag pipelines only: a merge request pipeline would mirror the same
+# commit a second time. Relax this rule only when real test jobs are added.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - when: always
 
+mirror_to_github:
   stage: mirror
 
-  # Fail fast instead of hanging on a credential prompt.
+  # Pinned by digest: a floating tag makes CI drift without a commit.
+  # 27279f4... is the image the mirror last ran successfully on.
+  image:
+    name: alpine/git@sha256:27279f417b0d0f6267fe22468fb12ecc2dd84783e6b44a6642d1c31f61e174b7
+    entrypoint: [""]
+
+  # The shared pool also contains a shell runner whose disk fills up, and the
+  # shell executor ignores `image:` (so the alpine tooling is not even there).
+  # Uncomment and set the tag of a healthy docker runner to stop landing on it:
+  # tags:
+  #   - docker
+
+  # Mirror on release-relevant refs only.
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == "develop"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+  # Two force-pushes must never interleave.
+  resource_group: github-mirror
+  timeout: 15m
+  interruptible: true
+
+  # Retry runner-level breakage instead of failing the pipeline for it.
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout
+      - scheduler_failure
+      - api_failure
+
   variables:
+    # Never wait for a credential prompt that nobody can answer.
     GIT_TERMINAL_PROMPT: "0"
+    # Pushing refs taken from a shallow clone is rejected with
+    # "shallow update not allowed"; this repository is small, clone fully.
+    GIT_DEPTH: "0"
 
   script:
     - |
-      set -e
+      set -eu
 
       if [ -z "${GITHUB_TOKEN}" ]; then
         echo "GITHUB_TOKEN is empty or not visible to this pipeline."
-        echo "Set it in Settings > CI/CD > Variables as a masked variable and make sure it is"
-        echo "not Protected while the branch it runs on is not a protected branch."
+        echo "Set it in Settings > CI/CD > Variables as a masked variable, and do not mark it"
+        echo "Protected unless the branch it runs on is a protected branch."
         exit 1
       fi
 
-      # Copy/paste often appends a newline; a newline inside the credential URL
+      # Copy/paste often appends a newline; a newline inside the credential
       # makes GitHub answer "Invalid username or token".
       TOKEN="$(printf '%s' "${GITHUB_TOKEN}" | tr -d '[:space:]')"
 
       GITHUB_REPO="TLabTech/bamboo-ui-kit-flutter"
-      GITHUB_HOST="github.com/${GITHUB_REPO}.git"
+      GITHUB_URL="https://github.com/${GITHUB_REPO}.git"
 
       # Only the well-known prefix is printed, never the secret itself.
-      echo "Token prefix: $(printf '%s' "${TOKEN}" | cut -c1-11)..."
+      echo "Token prefix: $(printf '%s' "${TOKEN}" | cut -c1-11)... (${#TOKEN} chars)"
+
+      # Authenticate with an HTTP header instead of embedding the token in the
+      # URL, so git error output cannot echo the credential back.
+      git_github() {
+        git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" "$@"
+      }
 
       # Classic PATs and OAuth tokens authenticate as 'oauth2', GitHub App
       # installation tokens as 'x-access-token'. Try both instead of guessing.
       AUTH_USER=""
+      LAST_ERROR=""
       for FORM in oauth2 x-access-token; do
-        if git ls-remote "https://${FORM}:${TOKEN}@${GITHUB_HOST}" HEAD >/dev/null 2>&1; then
+        AUTH_HEADER="AUTHORIZATION: basic $(printf '%s:%s' "${FORM}" "${TOKEN}" | base64 | tr -d '\n')"
+        if LAST_ERROR="$(git_github ls-remote "${GITHUB_URL}" HEAD 2>&1 >/dev/null)"; then
           AUTH_USER="${FORM}"
           break
         fi
@@ -45,13 +98,20 @@ mirror_to_github:
 
       if [ -z "${AUTH_USER}" ]; then
         echo "GitHub rejected the token with both 'oauth2' and 'x-access-token' usernames."
-        echo "The token is expired, revoked, or missing 'Contents: Read and write' on ${GITHUB_REPO}."
+        echo "Last error: ${LAST_ERROR}"
+        echo "A 401 means expired/revoked token; a 403 means it lacks"
+        echo "'Contents: Read and write' on ${GITHUB_REPO} (fine-grained) or the 'repo' scope (classic)."
         exit 1
       fi
-
       echo "GitHub auth OK (username: ${AUTH_USER})"
-      REMOTE="https://${AUTH_USER}:${TOKEN}@${GITHUB_HOST}"
 
-      git fetch origin --prune
-      git push "${REMOTE}" "+refs/remotes/origin/*:refs/heads/*" --prune --force
-      git push "${REMOTE}" --tags --force
+      # Explicit refspecs: the CI checkout refspec is narrow, so a plain
+      # 'git fetch origin' does not guarantee every branch is present.
+      git fetch --prune origin \
+        "+refs/heads/*:refs/remotes/origin/*" \
+        "+refs/tags/*:refs/tags/*"
+
+      git_github push "${GITHUB_URL}" "+refs/remotes/origin/*:refs/heads/*" --prune --force
+      git_github push "${GITHUB_URL}" --tags --force
+
+      echo "Mirrored $(git for-each-ref refs/remotes/origin | wc -l) branch(es) and $(git for-each-ref refs/tags | wc -l) tag(s) to ${GITHUB_REPO}."
