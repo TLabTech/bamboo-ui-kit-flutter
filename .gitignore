@@ -29,6 +29,9 @@ migrate_working_dir/
 .flutter-plugins
 .flutter-plugins-dependencies
 build/
+# CI-local caches (see the `verify` job in .gitlab-ci.yml).
+.flutter-sdk/
+.pub-cache/
 graphify-out/cache/
 graphify-out/memory/
 graphify-out/.graphify_*
