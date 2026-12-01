@@ -1,24 +1,25 @@
 name: flutter_bamboo_ui_kit
 description: "A custom widget made from TLab for TLab."
-version: 0.0.6
+version: 0.1.0-dev.1
 homepage: https://tlab.co.id/
 repository: 'https://github.com/TLabTech/bamboo-ui-kit-flutter'
 
 #publish_to: none
 
 environment:
-  sdk: ^3.6.1
-  flutter: ">=3.44.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.11.1
   flutter_svg: ^2.0.10+1
   intl: ^0.20.2
-  syncfusion_flutter_charts: ^33.2.12
-  persistent_bottom_nav_bar_v2: ^6.3.2
-  table_calendar: ^3.1.3
-  dropdown_button2: ^3.1.0
+  syncfusion_flutter_charts: ^35.2.13
+  persistent_bottom_nav_bar_v2: ^7.0.0
+  table_calendar: ^4.0.0-dev.1
+  dropdown_button2: ^4.0.0
   flutter_bloc: ^9.1.0
   auto_size_text: ^3.0.0
 
@@ -39,6 +40,7 @@ flutter_gen:
 # The following section is specific to Flutter packages.
 flutter:
   generate: true
+  uses-material-design: true
   assets:
     - assets/svg/
 

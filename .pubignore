@@ -1,0 +1,7 @@
+# Knowledge-graph artifacts (graphify) are development tooling, not package content.
+graphify-out/
+lib/graphify-out/
+
+# Local build output.
+build/
+example/build/

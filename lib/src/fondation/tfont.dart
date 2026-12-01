@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/gen/fonts.gen.dart';
 import 'package:flutter_bamboo_ui_kit/src/fondation/theme/theme_manager.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

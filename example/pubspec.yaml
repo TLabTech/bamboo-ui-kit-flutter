@@ -14,8 +14,8 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
+  material_ui: ^1.11.1
   flutter_svg: ^2.0.10+1
-  forui: ^0.22.3
   flutter_bloc: ^9.1.0
   flutter_secure_storage: ^9.2.4
 

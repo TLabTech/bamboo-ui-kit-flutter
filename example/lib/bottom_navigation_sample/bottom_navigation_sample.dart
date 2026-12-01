@@ -1,7 +1,7 @@
 import 'package:example/bottom_navigation_sample/screen1.dart';
 import 'package:example/bottom_navigation_sample/screen2.dart';
 import 'package:example/bottom_navigation_sample/screen4.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 

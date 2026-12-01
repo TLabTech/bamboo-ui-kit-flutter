@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/widgets/bottom_navigation.dart';
 import 'package:flutter_bamboo_ui_kit/widgets/button.dart';
 import 'package:flutter_bamboo_ui_kit/widgets/header.dart';

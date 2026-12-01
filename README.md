@@ -34,12 +34,35 @@ The package provides the following components and utilities:
 
 ## Getting started
 
+**Requirements:** Flutter `>=3.47.0` and Dart `^3.13.0`.
+
+This package renders with `material_ui`, the official standalone Material package for Flutter 3.47+.
+Import `material_ui` in your app instead of `flutter/material`, otherwise `TTheme.themeData`
+(a `material_ui` `ThemeData`) cannot be used by your `MaterialApp`.
+
 Add the package to your `pubspec.yaml`:
 
 ```dart
 dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
   flutter_bamboo_ui_kit:
 ```
+
+Then wire the theme with a `material_ui` `MaterialApp`:
+
+```dart
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_bamboo_ui_kit/core.dart';
+
+MaterialApp(
+  theme: theme.themeData,
+  home: const MyHomePage(),
+)
+```
+
+> Upgrading from `0.0.x`? See [CHANGELOG.md](CHANGELOG.md) — this release is a breaking change.
 
 ## Usage
 

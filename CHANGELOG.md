@@ -1,3 +1,40 @@
+## 0.1.0-dev.1
+
+> Pre-release. **Breaking change** — baca catatan migrasi sebelum upgrade.
+
+### Breaking Changes
+
+- Migrasi seluruh paket dari `package:flutter/material.dart` ke `package:material_ui/material_ui.dart`.
+  `material_ui` adalah **fork tipe terpisah**, bukan re-export: `ThemeData`, `ColorScheme`, `TextTheme`,
+  `InputDecorationTheme`, dan lainnya adalah tipe berbeda dari `flutter/material`.
+- `TTheme.themeData` sekarang mengembalikan `ThemeData` milik `material_ui`. Tema ini **tidak** bisa
+  dipakai oleh `MaterialApp` dari `flutter/material` (dan sebaliknya).
+- Minimum environment naik: Dart `^3.13.0`, Flutter `>=3.47.0`.
+- Dependency mayor:
+  - `dropdown_button2` `^3.1.0` → `^4.0.0`
+  - `persistent_bottom_nav_bar_v2` `^6.3.2` → `^7.0.0`
+  - `syncfusion_flutter_charts` `^33.2.12` → `^35.2.13`
+  - `table_calendar` `^3.1.3` → `^4.0.0-dev.1`
+
+### Changed
+
+- Konsumen wajib memakai `MaterialApp` dari `material_ui`. Aplikasi yang masih memakai paket
+  `flutter/material` lain perlu `MaterialThemeBridge` (lihat catatan migrasi).
+- `uses-material-design: true` diaktifkan agar ikon Material yang dipakai komponen kit tersedia.
+- `HexColor`: menghapus modifier `final` pada parameter posisional (error di analyzer Dart 3.14).
+
+### Fixed
+
+- `example`: mengganti smoke test template counter yang sudah tidak relevan dengan test boot
+  aplikasi menuju layar login.
+
+### Added
+
+- Regression test `test/form/dropdown_search_test.dart`: `TDropdownSearch` (pemakai `DropdownButton2`)
+  dirender, dibuka, dan memilih nilai di bawah `MaterialApp` `material_ui` tanpa assertion.
+- Regression test `example/test/material_ui_screens_test.dart`: layar kalender, chart, dan bottom
+  navigation dirender di bawah tema kit tanpa error.
+
 ## 0.0.6
 
 ### Added
