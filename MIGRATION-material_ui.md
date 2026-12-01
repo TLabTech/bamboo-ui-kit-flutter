@@ -144,7 +144,8 @@ bila iya, ini hanya memengaruhi `example`, bukan `lib/`).
 ### Fase 5 — Rilis
 - [x] `CHANGELOG.md`: entri breaking (lihat §6).
 - [x] Bump versi sesuai keputusan §7.2 → **`0.1.0-dev.1`**.
-- [ ] Publish (lihat §7.3) — **belum**, menunggu keputusan manusia + commit.
+- [x] Publish (lihat §7.3) — **`0.1.0-dev.1`** sudah terbit ke pub.dev (pre-release). Tag git menyusul
+      setelah `develop` di-merge ke `main`, agar menunjuk commit yang benar.
 
 ---
 
