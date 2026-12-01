@@ -2,7 +2,8 @@
 #
 # Required CI/CD variable (Settings > CI/CD > Variables):
 #   GITHUB_TOKEN   masked, NOT protected unless every mirrored branch is protected
-#                  GitHub PAT with "Contents: Read and write" on TLabTech/bamboo-ui-kit-flutter
+#                  GitHub fine-grained PAT with "Contents: Read and write" on
+#                  TLabTech/bamboo-ui-kit-flutter
 stages:
   - mirror
 
@@ -24,7 +25,7 @@ mirror_to_github:
     entrypoint: [""]
 
   # The shared pool also contains a shell runner whose disk fills up, and the
-  # shell executor ignores `image:` (so the alpine tooling is not even there).
+  # shell executor ignores `image:` (so this image is not even used there).
   # Uncomment and set the tag of a healthy docker runner to stop landing on it:
   # tags:
   #   - docker
@@ -74,37 +75,46 @@ mirror_to_github:
       TOKEN="$(printf '%s' "${GITHUB_TOKEN}" | tr -d '[:space:]')"
 
       GITHUB_REPO="TLabTech/bamboo-ui-kit-flutter"
-      GITHUB_URL="https://github.com/${GITHUB_REPO}.git"
+      GITHUB_HOST="github.com/${GITHUB_REPO}.git"
 
-      # Only the well-known prefix is printed, never the secret itself.
-      echo "Token prefix: $(printf '%s' "${TOKEN}" | cut -c1-11)... (${#TOKEN} chars)"
-
-      # Authenticate with an HTTP header instead of embedding the token in the
-      # URL, so git error output cannot echo the credential back.
-      git_github() {
-        git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" "$@"
+      # Keep the secret out of the log: GitLab masks the variable too, but the
+      # stripped value and its occurrences inside URLs are masked explicitly.
+      mask() {
+        sed "s|${TOKEN}|***|g"
       }
 
-      # Classic PATs and OAuth tokens authenticate as 'oauth2', GitHub App
-      # installation tokens as 'x-access-token'. Try both instead of guessing.
-      AUTH_USER=""
-      LAST_ERROR=""
-      for FORM in oauth2 x-access-token; do
-        AUTH_HEADER="AUTHORIZATION: basic $(printf '%s:%s' "${FORM}" "${TOKEN}" | base64 | tr -d '\n')"
-        if LAST_ERROR="$(git_github ls-remote "${GITHUB_URL}" HEAD 2>&1 >/dev/null)"; then
-          AUTH_USER="${FORM}"
+      echo "Token prefix: $(printf '%s' "${TOKEN}" | cut -c1-11)... (${#TOKEN} chars)"
+
+      # The repository is public, so a read probe (git ls-remote) succeeds even
+      # with an invalid token, served anonymously. Only a write probe proves the
+      # credential: --dry-run asks GitHub to authorize the push and changes nothing.
+      #
+      # Username forms differ by token type, so try each instead of guessing:
+      #   x-access-token:<PAT>   GitHub App and most PAT setups
+      #   oauth2:<PAT>           OAuth tokens
+      #   <PAT>:                 token in the username, empty password
+      MIRROR_URL=""
+      for FORM in "x-access-token:${TOKEN}" "oauth2:${TOKEN}" "${TOKEN}:"; do
+        URL="https://${FORM}@${GITHUB_HOST}"
+        if OUT="$(git push --dry-run "${URL}" "HEAD:refs/heads/ci-write-probe" 2>&1)"; then
+          MIRROR_URL="${URL}"
+          echo "GitHub write access OK (credential form: $(printf '%s' "${FORM}" | mask))"
           break
         fi
+        echo "Write probe rejected for form '$(printf '%s' "${FORM}" | mask)':"
+        printf '%s\n' "${OUT}" | mask | grep -E "remote:|fatal:|error:|denied" | head -3 || true
       done
 
-      if [ -z "${AUTH_USER}" ]; then
-        echo "GitHub rejected the token with both 'oauth2' and 'x-access-token' usernames."
-        echo "Last error: ${LAST_ERROR}"
-        echo "A 401 means expired/revoked token; a 403 means it lacks"
-        echo "'Contents: Read and write' on ${GITHUB_REPO} (fine-grained) or the 'repo' scope (classic)."
+      if [ -z "${MIRROR_URL}" ]; then
+        echo
+        echo "GitHub refused all three credential forms."
+        echo "- 'Invalid username or token' / 401: the PAT is expired, revoked or was"
+        echo "  copied incompletely (length must be 93 for a fine-grained token)."
+        echo "- 'Permission ... denied' / 403: the PAT is valid but lacks"
+        echo "  'Contents: Read and write' on ${GITHUB_REPO}, or the org enforces SSO"
+        echo "  and the token has not been authorized for it."
         exit 1
       fi
-      echo "GitHub auth OK (username: ${AUTH_USER})"
 
       # Explicit refspecs: the CI checkout refspec is narrow, so a plain
       # 'git fetch origin' does not guarantee every branch is present.
@@ -112,7 +122,7 @@ mirror_to_github:
         "+refs/heads/*:refs/remotes/origin/*" \
         "+refs/tags/*:refs/tags/*"
 
-      git_github push "${GITHUB_URL}" "+refs/remotes/origin/*:refs/heads/*" --prune --force
-      git_github push "${GITHUB_URL}" --tags --force
+      git push "${MIRROR_URL}" "+refs/remotes/origin/*:refs/heads/*" --prune --force
+      git push "${MIRROR_URL}" --tags --force
 
       echo "Mirrored $(git for-each-ref refs/remotes/origin | wc -l) branch(es) and $(git for-each-ref refs/tags | wc -l) tag(s) to ${GITHUB_REPO}."
