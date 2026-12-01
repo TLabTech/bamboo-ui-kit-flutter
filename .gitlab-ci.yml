@@ -1,5 +1,8 @@
 # Mirrors every branch and tag of this GitLab project to GitHub.
 #
+# The mirror logic lives in tool/mirror_github.sh so it can be run by hand when
+# CI is unavailable; this job only supplies the runner, the schedule and the token.
+#
 # Required CI/CD variable (Settings > CI/CD > Variables):
 #   GITHUB_TOKEN   masked, NOT protected unless every mirrored branch is protected
 #                  GitHub fine-grained PAT with "Contents: Read and write" on
@@ -53,76 +56,9 @@ mirror_to_github:
       - api_failure
 
   variables:
-    # Never wait for a credential prompt that nobody can answer.
-    GIT_TERMINAL_PROMPT: "0"
     # Pushing refs taken from a shallow clone is rejected with
     # "shallow update not allowed"; this repository is small, clone fully.
     GIT_DEPTH: "0"
 
   script:
-    - |
-      set -eu
-
-      if [ -z "${GITHUB_TOKEN}" ]; then
-        echo "GITHUB_TOKEN is empty or not visible to this pipeline."
-        echo "Set it in Settings > CI/CD > Variables as a masked variable, and do not mark it"
-        echo "Protected unless the branch it runs on is a protected branch."
-        exit 1
-      fi
-
-      # Copy/paste often appends a newline; a newline inside the credential
-      # makes GitHub answer "Invalid username or token".
-      TOKEN="$(printf '%s' "${GITHUB_TOKEN}" | tr -d '[:space:]')"
-
-      GITHUB_REPO="TLabTech/bamboo-ui-kit-flutter"
-      GITHUB_HOST="github.com/${GITHUB_REPO}.git"
-
-      # Keep the secret out of the log: GitLab masks the variable too, but the
-      # stripped value and its occurrences inside URLs are masked explicitly.
-      mask() {
-        sed "s|${TOKEN}|***|g"
-      }
-
-      echo "Token prefix: $(printf '%s' "${TOKEN}" | cut -c1-11)... (${#TOKEN} chars)"
-
-      # The repository is public, so a read probe (git ls-remote) succeeds even
-      # with an invalid token, served anonymously. Only a write probe proves the
-      # credential: --dry-run asks GitHub to authorize the push and changes nothing.
-      #
-      # Username forms differ by token type, so try each instead of guessing:
-      #   x-access-token:<PAT>   GitHub App and most PAT setups
-      #   oauth2:<PAT>           OAuth tokens
-      #   <PAT>:                 token in the username, empty password
-      MIRROR_URL=""
-      for FORM in "x-access-token:${TOKEN}" "oauth2:${TOKEN}" "${TOKEN}:"; do
-        URL="https://${FORM}@${GITHUB_HOST}"
-        if OUT="$(git push --dry-run "${URL}" "HEAD:refs/heads/ci-write-probe" 2>&1)"; then
-          MIRROR_URL="${URL}"
-          echo "GitHub write access OK (credential form: $(printf '%s' "${FORM}" | mask))"
-          break
-        fi
-        echo "Write probe rejected for form '$(printf '%s' "${FORM}" | mask)':"
-        printf '%s\n' "${OUT}" | mask | grep -E "remote:|fatal:|error:|denied" | head -3 || true
-      done
-
-      if [ -z "${MIRROR_URL}" ]; then
-        echo
-        echo "GitHub refused all three credential forms."
-        echo "- 'Invalid username or token' / 401: the PAT is expired, revoked or was"
-        echo "  copied incompletely (length must be 93 for a fine-grained token)."
-        echo "- 'Permission ... denied' / 403: the PAT is valid but lacks"
-        echo "  'Contents: Read and write' on ${GITHUB_REPO}, or the org enforces SSO"
-        echo "  and the token has not been authorized for it."
-        exit 1
-      fi
-
-      # Explicit refspecs: the CI checkout refspec is narrow, so a plain
-      # 'git fetch origin' does not guarantee every branch is present.
-      git fetch --prune origin \
-        "+refs/heads/*:refs/remotes/origin/*" \
-        "+refs/tags/*:refs/tags/*"
-
-      git push "${MIRROR_URL}" "+refs/remotes/origin/*:refs/heads/*" --prune --force
-      git push "${MIRROR_URL}" --tags --force
-
-      echo "Mirrored $(git for-each-ref refs/remotes/origin | wc -l) branch(es) and $(git for-each-ref refs/tags | wc -l) tag(s) to ${GITHUB_REPO}."
+    - sh tool/mirror_github.sh
