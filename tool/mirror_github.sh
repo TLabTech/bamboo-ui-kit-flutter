@@ -163,17 +163,21 @@ if [ "$CHECK_ONLY" -eq 1 ]; then
   exit 0
 fi
 
+# Branch tips are fetched into a private namespace rather than refs/remotes/.
+# That namespace also carries refs/remotes/<remote>/HEAD, a symref pointing at
+# the default branch: pushing it creates a bogus branch literally named "HEAD"
+# on GitHub, and deleting it with `update-ref -d` deletes its target branch too
+# (git follows symrefs), which then makes --prune try to delete that branch.
+MIRROR_REFS="refs/mirror/heads"
+
 echo
 echo "fetching every branch and tag from ${REMOTE}"
+git for-each-ref --format='delete %(refname)' "${MIRROR_REFS}" | git update-ref --stdin 2>/dev/null || true
 git fetch --prune "$REMOTE" \
-  "+refs/heads/*:refs/remotes/${REMOTE}/*" \
+  "+refs/heads/*:${MIRROR_REFS}/*" \
   "+refs/tags/*:refs/tags/*"
 
-# refs/remotes/<remote>/HEAD is a convenience symref, not a branch. Pushing it
-# verbatim creates a bogus branch literally named "HEAD" on GitHub.
-git update-ref -d "refs/remotes/${REMOTE}/HEAD" 2>/dev/null || true
-
-BRANCHES="$(git for-each-ref --format='%(refname:short)' "refs/remotes/${REMOTE}" | wc -l | tr -d ' ')"
+BRANCHES="$(git for-each-ref --format='%(refname:short)' "${MIRROR_REFS}" | wc -l | tr -d ' ')"
 TAGS="$(git for-each-ref --format='%(refname:short)' refs/tags | wc -l | tr -d ' ')"
 echo "found ${BRANCHES} branch(es) and ${TAGS} tag(s)"
 
@@ -185,7 +189,7 @@ fi
 echo
 echo "pushing branches (force, stale branches pruned)"
 # shellcheck disable=SC2086  # DRY_FLAG must expand to zero words when unset
-git push $DRY_FLAG --force --prune "$MIRROR_URL" "+refs/remotes/${REMOTE}/*:refs/heads/*"
+git push $DRY_FLAG --force --prune "$MIRROR_URL" "+${MIRROR_REFS}/*:refs/heads/*"
 
 if [ "$MIRROR_TAGS" -eq 1 ]; then
   echo
@@ -193,6 +197,9 @@ if [ "$MIRROR_TAGS" -eq 1 ]; then
   # shellcheck disable=SC2086
   git push $DRY_FLAG --force --tags "$MIRROR_URL"
 fi
+
+# The namespace is scratch space; do not leave it behind in the local repo.
+git for-each-ref --format='delete %(refname)' "${MIRROR_REFS}" | git update-ref --stdin 2>/dev/null || true
 
 echo
 if [ "$DRY_RUN" -eq 1 ]; then
