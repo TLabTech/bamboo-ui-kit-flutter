@@ -62,7 +62,60 @@ MaterialApp(
 )
 ```
 
-> Upgrading from `0.0.x`? See [CHANGELOG.md](CHANGELOG.md) — this release is a breaking change.
+> Upgrading from `0.0.x`? This release is a breaking change: see
+> [Upgrading from 0.0.x](#upgrading-from-00x) below.
+
+## Upgrading from 0.0.x
+
+The kit now builds on [`material_ui`](https://pub.dev/packages/material_ui) instead of
+`package:flutter/material.dart`. `material_ui` is a separate type fork, not a re-export, so
+`ThemeData`, `ColorScheme` and `TextTheme` are different types.
+
+1. Raise your constraints to Dart `^3.13.0` and Flutter `>=3.47.0`.
+2. Replace every `import 'package:flutter/material.dart';` with
+   `import 'package:material_ui/material_ui.dart';`.
+3. Build the app with the `material_ui` `MaterialApp` shown above.
+4. Upgrade the Material-based packages, because older versions still import `flutter/material`:
+   `dropdown_button2 ^4.0.0`, `persistent_bottom_nav_bar_v2 ^7.0.0`,
+   `syncfusion_flutter_charts ^35.2.13`, `table_calendar ^4.0.0-dev.1`.
+
+**Mixing with packages that still use `flutter/material`.** If any dependency has not migrated
+yet, wrap its subtree in a bridge. Without one, those widgets throw `No Material widget found`
+in debug mode and fall back to the default theme:
+
+```dart
+import 'package:flutter/material.dart' as fm;
+import 'package:material_ui/material_ui.dart' as mu;
+
+class MaterialThemeBridge extends StatelessWidget {
+  const MaterialThemeBridge({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = mu.Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Localizations.override(
+      context: context,
+      delegates: const [fm.DefaultMaterialLocalizations.delegate],
+      child: fm.Theme(
+        data: fm.ThemeData(
+          brightness: theme.brightness,
+          colorScheme: fm.ColorScheme.fromSeed(
+            seedColor: scheme.primary,
+            brightness: theme.brightness,
+          ),
+          scaffoldBackgroundColor: theme.scaffoldBackgroundColor,
+        ),
+        child: fm.Material(type: fm.MaterialType.transparency, child: child),
+      ),
+    );
+  }
+}
+```
+
+The full migration record lives in the repository as `MIGRATION-material_ui.md`.
 
 ## Usage
 
