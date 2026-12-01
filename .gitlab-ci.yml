@@ -69,10 +69,13 @@ verify:
         echo "error: import package:material_ui/material_ui.dart instead of flutter/material" >&2
         exit 1
       fi
-    # Generated files (lib/gen, example/lib/gen) are left alone on purpose.
-    - dart format --output=none --set-exit-if-changed $(git ls-files '*.dart' | grep -v '/gen/')
+    # Resolve packages BEFORE formatting. `dart format` reads the language version
+    # from package_config.json; with no `pub get` it falls back to a newer default
+    # and reformats 41 already-formatted files (which failed the first CI run).
     - flutter pub get
     - (cd example && flutter pub get)
+    # Generated files (lib/gen, example/lib/gen) are left alone on purpose.
+    - dart format --output=none --set-exit-if-changed $(git ls-files '*.dart' | grep -v '/gen/')
     # The 26 info + 4 warning findings are pre-existing; only errors fail the job.
     - flutter analyze --no-fatal-infos --no-fatal-warnings
     - flutter test
