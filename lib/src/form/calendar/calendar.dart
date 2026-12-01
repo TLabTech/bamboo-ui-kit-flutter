@@ -100,7 +100,10 @@ class TCalendarState extends State<TCalendar> {
   }
 
   DateTime _trimRangeToMaxWorkingDays(
-      DateTime start, DateTime end, int maxWorkingDays) {
+    DateTime start,
+    DateTime end,
+    int maxWorkingDays,
+  ) {
     if (maxWorkingDays <= 0) return start;
 
     int workingDayCount = 0;
@@ -122,8 +125,12 @@ class TCalendarState extends State<TCalendar> {
   }
 
   // ✅ Apply both working-day and calendar-day limits
-  void _applyRangeLimits(DateTime start, DateTime end, DateTime selectedDay,
-      Function(DateTime, DateTime, Set<DateTime>) onSuccess) {
+  void _applyRangeLimits(
+    DateTime start,
+    DateTime end,
+    DateTime selectedDay,
+    Function(DateTime, DateTime, Set<DateTime>) onSuccess,
+  ) {
     DateTime potentialStart = start;
     DateTime potentialEnd = end;
 
@@ -132,7 +139,10 @@ class TCalendarState extends State<TCalendar> {
       final workingDaysCount = _countWorkingDays(potentialStart, potentialEnd);
       if (workingDaysCount > widget.maxWorkingDays!) {
         potentialEnd = _trimRangeToMaxWorkingDays(
-            potentialStart, potentialEnd, widget.maxWorkingDays!);
+          potentialStart,
+          potentialEnd,
+          widget.maxWorkingDays!,
+        );
       }
     }
 
@@ -140,8 +150,9 @@ class TCalendarState extends State<TCalendar> {
     if (widget.maxRangeLength != null) {
       final diff = potentialEnd.difference(potentialStart).inDays;
       if (diff >= widget.maxRangeLength!) {
-        potentialEnd =
-            potentialStart.add(Duration(days: widget.maxRangeLength! - 1));
+        potentialEnd = potentialStart.add(
+          Duration(days: widget.maxRangeLength! - 1),
+        );
         if (potentialEnd.isAfter(widget.lastDay)) {
           potentialEnd = widget.lastDay;
         }
@@ -176,8 +187,11 @@ class TCalendarState extends State<TCalendar> {
 
   void _goToPrevious() {
     if (_currentView == CalendarView.date) {
-      final previousMonth =
-          DateTime(_focusedDay.year, _focusedDay.month - 1, 1);
+      final previousMonth = DateTime(
+        _focusedDay.year,
+        _focusedDay.month - 1,
+        1,
+      );
       if (previousMonth.isAfter(widget.firstDay)) {
         setState(() {
           _focusedDay = previousMonth;
@@ -350,8 +364,11 @@ class TCalendarState extends State<TCalendar> {
 
             if (widget.maxWorkingDays != null ||
                 widget.maxRangeLength != null) {
-              _applyRangeLimits(start, end, dates.first,
-                  (newStart, newEnd, newSelected) {
+              _applyRangeLimits(start, end, dates.first, (
+                newStart,
+                newEnd,
+                newSelected,
+              ) {
                 _rangeStart = newStart;
                 _rangeEnd = newEnd;
                 _selectedDays = newSelected;
@@ -426,8 +443,11 @@ class TCalendarState extends State<TCalendar> {
 
             if (widget.maxWorkingDays != null ||
                 widget.maxRangeLength != null) {
-              _applyRangeLimits(start, end, start,
-                  (newStart, newEnd, newSelected) {
+              _applyRangeLimits(start, end, start, (
+                newStart,
+                newEnd,
+                newSelected,
+              ) {
                 _rangeStart = newStart;
                 _rangeEnd = newEnd;
                 _selectedDays = newSelected;
@@ -505,8 +525,9 @@ class TCalendarState extends State<TCalendar> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               GestureDetector(
-                onTap:
-                    _currentView != CalendarView.month ? _goToPrevious : null,
+                onTap: _currentView != CalendarView.month
+                    ? _goToPrevious
+                    : null,
                 child: SvgPicture.asset(
                   Assets.svg.previousCircle,
                   colorFilter: ColorFilter.mode(
@@ -523,9 +544,8 @@ class TCalendarState extends State<TCalendar> {
                   children: [
                     Text(
                       DateFormat('MMMM yyyy').format(_focusedDay),
-                      style: TFontRegular.body(context).copyWith(
-                        color: theme.mutedForeground,
-                      ),
+                      style: TFontRegular.body(context)
+                          .copyWith(color: theme.mutedForeground),
                     ),
                     Icon(
                       Icons.keyboard_arrow_down,
@@ -610,8 +630,8 @@ class TCalendarState extends State<TCalendar> {
               color: isCurrentMonth
                   ? theme.accent
                   : isSelected
-                      ? theme.primary
-                      : Colors.transparent,
+                  ? theme.primary
+                  : Colors.transparent,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -620,8 +640,8 @@ class TCalendarState extends State<TCalendar> {
                 color: isCurrentMonth
                     ? theme.foreground
                     : isSelected
-                        ? theme.primaryForeground
-                        : theme.foreground,
+                    ? theme.primaryForeground
+                    : theme.foreground,
               ),
             ),
           ),
@@ -653,8 +673,9 @@ class TCalendarState extends State<TCalendar> {
                 _rangeEnd = null;
                 break;
               case SelectionMode.multi:
-                final alreadySelected =
-                    _selectedDays.any((d) => isSameDay(d, selectedDay));
+                final alreadySelected = _selectedDays.any(
+                  (d) => isSameDay(d, selectedDay),
+                );
                 if (alreadySelected) {
                   _selectedDays.removeWhere((d) => isSameDay(d, selectedDay));
                 } else {
@@ -698,8 +719,11 @@ class TCalendarState extends State<TCalendar> {
           }
 
           // Apply limits and update state
-          _applyRangeLimits(potentialStart, potentialEnd, selectedDay,
-              (newStart, newEnd, newSelected) {
+          _applyRangeLimits(potentialStart, potentialEnd, selectedDay, (
+            newStart,
+            newEnd,
+            newSelected,
+          ) {
             setState(() {
               _rangeStart = newStart;
               _rangeEnd = newEnd;
@@ -860,10 +884,9 @@ class TCalendarState extends State<TCalendar> {
           '${date.day}',
           style: TFontRegular.body(context).copyWith(
             color: textColor,
-            fontWeight:
-                (isToday || isSelected) && !isDisabled
-                    ? FontWeight.bold
-                    : FontWeight.normal,
+            fontWeight: (isToday || isSelected) && !isDisabled
+                ? FontWeight.bold
+                : FontWeight.normal,
           ),
         ),
       ),

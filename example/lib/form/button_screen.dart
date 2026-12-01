@@ -14,12 +14,8 @@ class ButtonScreen extends StatefulWidget {
 class _ButtonScreenState extends State<ButtonScreen> {
   @override
   Widget build(BuildContext context) {
-    final theme = context
-        .read<TThemeManager>()
-        .state;
-    final isDarkMode = theme == context
-        .read<TThemeManager>()
-        .darkTheme;
+    final theme = context.read<TThemeManager>().state;
+    final isDarkMode = theme == context.read<TThemeManager>().darkTheme;
 
     return Scaffold(
       backgroundColor: theme.background,
@@ -77,10 +73,7 @@ class _ButtonScreenState extends State<ButtonScreen> {
                     spacing: 16,
                     children: [
                       SizedBox(
-                        width: MediaQuery
-                            .of(context)
-                            .size
-                            .width,
+                        width: MediaQuery.of(context).size.width,
                         height: 48,
                         child: TButtonPrimary(
                           text: "Button Primary",
@@ -91,10 +84,7 @@ class _ButtonScreenState extends State<ButtonScreen> {
                         ),
                       ),
                       SizedBox(
-                        width: MediaQuery
-                            .of(context)
-                            .size
-                            .width,
+                        width: MediaQuery.of(context).size.width,
                         height: 48,
                         child: TButtonSecondary(
                           text: "Button Secondary",
@@ -110,10 +100,7 @@ class _ButtonScreenState extends State<ButtonScreen> {
                         longPressDuration: Duration(seconds: 3),
                       ),
                       SizedBox(
-                        width: MediaQuery
-                            .of(context)
-                            .size
-                            .width,
+                        width: MediaQuery.of(context).size.width,
                         height: 48,
                         child: TButtonOutline(
                           text: "Button Outline",
@@ -351,10 +338,7 @@ class _ButtonScreenState extends State<ButtonScreen> {
                       color: HexColor(gray300),
                     ),
                   ),
-                  width: MediaQuery
-                      .of(context)
-                      .size
-                      .width,
+                  width: MediaQuery.of(context).size.width,
                   child: Column(
                     spacing: 16,
                     children: [
@@ -441,18 +425,12 @@ class _ButtonScreenState extends State<ButtonScreen> {
                       color: HexColor(gray300),
                     ),
                   ),
-                  width: MediaQuery
-                      .of(context)
-                      .size
-                      .width,
+                  width: MediaQuery.of(context).size.width,
                   child: Column(
                     spacing: 16,
                     children: [
                       SizedBox(
-                        width: MediaQuery
-                            .of(context)
-                            .size
-                            .width,
+                        width: MediaQuery.of(context).size.width,
                         height: 48,
                         child: TButtonPrimary(
                           loading: true,
@@ -468,10 +446,7 @@ class _ButtonScreenState extends State<ButtonScreen> {
                         ),
                       ),
                       SizedBox(
-                        width: MediaQuery
-                            .of(context)
-                            .size
-                            .width,
+                        width: MediaQuery.of(context).size.width,
                         height: 48,
                         child: TButtonPrimary(
                           loading: true,
@@ -511,10 +486,7 @@ class _ButtonScreenState extends State<ButtonScreen> {
                       color: HexColor(gray300),
                     ),
                   ),
-                  width: MediaQuery
-                      .of(context)
-                      .size
-                      .width,
+                  width: MediaQuery.of(context).size.width,
                   child: Column(
                     spacing: 16,
                     children: [

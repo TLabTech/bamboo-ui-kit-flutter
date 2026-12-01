@@ -63,9 +63,7 @@ class TNavbarStyle {
     final theme = context.watch<TThemeManager>().state;
     return CircularNavbar(
       navBarConfig: navBarConfig,
-      navBarDecoration: NavBarDecoration(
-        color: activeColor ?? theme.primary,
-      ),
+      navBarDecoration: NavBarDecoration(color: activeColor ?? theme.primary),
       backgroundColor: backgroundColor,
     );
   }
@@ -79,9 +77,7 @@ class TNavbarStyle {
     final theme = context.watch<TThemeManager>().state;
     return FloatingCircularDotNavBar(
       navBarConfig: navBarConfig,
-      navBarDecoration: NavBarDecoration(
-        color: activeColor ?? theme.primary,
-      ),
+      navBarDecoration: NavBarDecoration(color: activeColor ?? theme.primary),
       backgroundColor: backgroundColor ?? theme.popover,
     );
     // return FloatingStyle10NavBar(
@@ -98,11 +94,10 @@ class TNavbarStyle {
   ) {
     final theme = context.watch<TThemeManager>().state;
     return FloatingCircularTextNavbar(
-        navBarConfig: navBarConfig,
-        navBarDecoration: NavBarDecoration(
-          color: activeColor ?? theme.primary,
-        ),
-        backgroundColor: backgroundColor ?? theme.popover);
+      navBarConfig: navBarConfig,
+      navBarDecoration: NavBarDecoration(color: activeColor ?? theme.primary),
+      backgroundColor: backgroundColor ?? theme.popover,
+    );
     // return FloatingStyle4NavBar(
     //   navBarConfig: navBarConfig,
     //   backgroundColor: backgroundColor ?? Colors.white,
@@ -118,9 +113,7 @@ class TNavbarStyle {
     final theme = context.watch<TThemeManager>().state;
     return FloatingCircularNavbar(
       navBarConfig: navBarConfig,
-      navBarDecoration: NavBarDecoration(
-        color: activeColor ?? theme.primary,
-      ),
+      navBarDecoration: NavBarDecoration(color: activeColor ?? theme.primary),
       backgroundColor: backgroundColor ?? theme.popover,
     );
   }

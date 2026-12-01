@@ -30,9 +30,7 @@ class TDialog extends StatelessWidget {
 
     return Align(
       child: AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         backgroundColor: backgroundColor ?? theme.background,
         contentPadding: const EdgeInsets.all(20),
         content: SizedBox(
@@ -57,8 +55,8 @@ class TDialog extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           content,
-          style:
-              TFontRegular.body(context).copyWith(color: theme.mutedForeground),
+          style: TFontRegular.body(context)
+              .copyWith(color: theme.mutedForeground),
         ),
         const SizedBox(height: 24),
         Row(
@@ -95,8 +93,8 @@ class TDialog extends StatelessWidget {
         Text(
           content,
           textAlign: TextAlign.center,
-          style:
-              TFontRegular.body(context).copyWith(color: theme.mutedForeground),
+          style: TFontRegular.body(context)
+              .copyWith(color: theme.mutedForeground),
         ),
         const SizedBox(height: 24),
         SizedBox(

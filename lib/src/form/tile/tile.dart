@@ -67,11 +67,8 @@ class TTile<T> extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: enable == true ? onPress : null,
       child: Container(
-        padding: padding ??
-            const EdgeInsets.symmetric(
-              horizontal: 14,
-              vertical: 12,
-            ),
+        padding:
+            padding ?? const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: enable == true
               ? backgroundColor ?? theme.background
@@ -85,7 +82,8 @@ class TTile<T> extends StatelessWidget {
             if (prefixIcon != null) ...[
               IconTheme(
                 data: IconThemeData(
-                    color: enable == true ? null : theme.mutedForeground),
+                  color: enable == true ? null : theme.mutedForeground,
+                ),
                 child: prefixIcon!,
               ),
               const SizedBox(width: 12),
@@ -96,7 +94,8 @@ class TTile<T> extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: titleStyle ??
+                    style:
+                        titleStyle ??
                         TFontRegular.body(context).copyWith(
                           color: enable == true
                               ? theme.foreground
@@ -108,10 +107,10 @@ class TTile<T> extends StatelessWidget {
                   if (subtitle != null)
                     Text(
                       subtitle!,
-                      style: subtitleStyle ??
-                          TFontRegular.caption2(context).copyWith(
-                            color: theme.mutedForeground,
-                          ),
+                      style:
+                          subtitleStyle ??
+                          TFontRegular.caption2(context)
+                              .copyWith(color: theme.mutedForeground),
                       overflow: TextOverflow.visible,
                     ),
                 ],
@@ -124,20 +123,19 @@ class TTile<T> extends StatelessWidget {
                   horizontal: 12,
                   vertical: 6,
                 ),
-                decoration: valueDecoration ??
+                decoration:
+                    valueDecoration ??
                     BoxDecoration(
                       color: HexColor(primary050),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: HexColor(primary200),
-                      ),
+                      border: Border.all(color: HexColor(primary200)),
                     ),
                 child: Text(
                   valueText!,
-                  style: valueStyle ??
-                      TFontBold.caption1(context).copyWith(
-                        color: HexColor(primary600),
-                      ),
+                  style:
+                      valueStyle ??
+                      TFontBold.caption1(context)
+                          .copyWith(color: HexColor(primary600)),
                 ),
               ),
             ],
@@ -192,10 +190,10 @@ class TTile<T> extends StatelessWidget {
                 isEnabled: enable == true,
                 onTap: enable == true
                     ? () {
-                  if (onCheckboxChanged != null) {
-                    onCheckboxChanged!(!isChecked);
-                  }
-                }
+                        if (onCheckboxChanged != null) {
+                          onCheckboxChanged!(!isChecked);
+                        }
+                      }
                     : null,
               ),
             ],
@@ -226,16 +224,16 @@ Widget _buildInlineRadio(
           color: !isEnabled
               ? Colors.grey
               : (isSelected
-                  ? isError
-                      ? HexColor(red500)
-                      : HexColor(primary500)
-                  : theme.border),
+                    ? isError
+                          ? HexColor(red500)
+                          : HexColor(primary500)
+                    : theme.border),
           width: 2,
         ),
         color: isSelected
             ? isError
-                ? HexColor(red500)
-                : HexColor(primary500)
+                  ? HexColor(red500)
+                  : HexColor(primary500)
             : HexColor(gray050),
       ),
       child: isSelected
@@ -272,25 +270,21 @@ Widget _buildInlineCheckbox(
       decoration: BoxDecoration(
         color: isEnabled
             ? isChecked
-                ? HexColor(primary500)
-                : theme.background
+                  ? HexColor(primary500)
+                  : theme.background
             : theme.muted,
         border: Border.all(
           color: isEnabled
               ? isChecked
-                  ? Colors.transparent
-                  : theme.border
+                    ? Colors.transparent
+                    : theme.border
               : theme.border,
           width: 1.5,
         ),
         borderRadius: BorderRadius.circular(4),
       ),
       child: isEnabled && isChecked
-          ? Icon(
-              Icons.check,
-              color: theme.primaryForeground,
-              size: 14,
-            )
+          ? Icon(Icons.check, color: theme.primaryForeground, size: 14)
           : null,
     ),
   );

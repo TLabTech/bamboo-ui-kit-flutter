@@ -17,10 +17,7 @@ class TThemeProvider extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<TThemeManager, TTheme>(
       builder: (context, theme) {
-        return Theme(
-          data: theme.themeData,
-          child: child,
-        );
+        return Theme(data: theme.themeData, child: child);
       },
     );
   }

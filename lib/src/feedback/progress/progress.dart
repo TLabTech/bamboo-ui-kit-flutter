@@ -18,10 +18,10 @@ class TProgress extends StatelessWidget {
     required this.value,
     this.color,
     this.backgroundColor,
-  })  : type = TProgressType.linear,
-        size = 0,
-        valueColor = null,
-        strokeWidth = 0;
+  }) : type = TProgressType.linear,
+       size = 0,
+       valueColor = null,
+       strokeWidth = 0;
 
   const TProgress.circular({
     super.key,

@@ -35,8 +35,8 @@ class YearSelectorState extends State<YearSelector> {
   @override
   void initState() {
     super.initState();
-    _totalPages =
-        ((widget.endYear - widget.startYear + 1) / _yearsPerPage).ceil();
+    _totalPages = ((widget.endYear - widget.startYear + 1) / _yearsPerPage)
+        .ceil();
     int currentYearPage =
         ((widget.selectedYear - widget.startYear) / _yearsPerPage).floor();
     _initialPage = currentYearPage;
@@ -115,10 +115,10 @@ class YearSelectorState extends State<YearSelector> {
                         color: isSelected
                             ? theme.primary
                             : isDisabled
-                                ? Colors.transparent
-                                : isCurrentYear
-                                    ? theme.accent
-                                    : Colors.transparent,
+                            ? Colors.transparent
+                            : isCurrentYear
+                            ? theme.accent
+                            : Colors.transparent,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -127,10 +127,10 @@ class YearSelectorState extends State<YearSelector> {
                           color: isSelected
                               ? theme.primaryForeground
                               : isDisabled
-                                  ? Colors.grey
-                                  : isCurrentYear
-                                      ? theme.foreground
-                                      : theme.foreground,
+                              ? Colors.grey
+                              : isCurrentYear
+                              ? theme.foreground
+                              : theme.foreground,
                         ),
                       ),
                     ),

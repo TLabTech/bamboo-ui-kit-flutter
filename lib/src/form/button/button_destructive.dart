@@ -49,8 +49,12 @@ class TButtonDestructive extends StatefulWidget {
     this.iconSpacing = 10,
     this.spaceBetween = false,
     this.child,
-    this.padding =
-        const EdgeInsets.only(top: 10, bottom: 10, left: 12, right: 12),
+    this.padding = const EdgeInsets.only(
+      top: 10,
+      bottom: 10,
+      left: 12,
+      right: 12,
+    ),
     this.centerContent = true,
     this.minimumSize = const Size(double.infinity, 48),
     this.maximumSize = const Size(double.infinity, 48),
@@ -76,12 +80,16 @@ class TButtonDestructive extends StatefulWidget {
     this.minimumSize = const Size(48, 48),
     this.maximumSize = const Size(48, 48),
     this.minFontSize = 12.0,
-    this.padding =
-        const EdgeInsets.only(top: 10, bottom: 10, left: 12, right: 12),
-  })  : child = icon,
-        text = null,
-        suffixIcon = null,
-        prefixIcon = null;
+    this.padding = const EdgeInsets.only(
+      top: 10,
+      bottom: 10,
+      left: 12,
+      right: 12,
+    ),
+  }) : child = icon,
+       text = null,
+       suffixIcon = null,
+       prefixIcon = null;
 
   @override
   State<TButtonDestructive> createState() => _TButtonDestructiveState();
@@ -159,26 +167,25 @@ class _TButtonDestructiveState extends State<TButtonDestructive> {
     }
 
     return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: widget.backgroundColor ?? theme.destructive,
-        foregroundColor: theme.destructiveForeground,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(widget.borderRadius),
-        ),
-        padding: widget.padding,
-        minimumSize: widget.minimumSize,
-        maximumSize: widget.maximumSize,
-      ).copyWith(
-        backgroundColor: WidgetStateProperty.resolveWith<Color>(
-          (states) {
-            if (states.contains(WidgetState.pressed)) {
-              return widget.onPressedBackgroundColor ??
-                  theme.destructivePressed;
-            }
-            return widget.backgroundColor ?? theme.destructive;
-          },
-        ),
-      ),
+      style:
+          ElevatedButton.styleFrom(
+            backgroundColor: widget.backgroundColor ?? theme.destructive,
+            foregroundColor: theme.destructiveForeground,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(widget.borderRadius),
+            ),
+            padding: widget.padding,
+            minimumSize: widget.minimumSize,
+            maximumSize: widget.maximumSize,
+          ).copyWith(
+            backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+              if (states.contains(WidgetState.pressed)) {
+                return widget.onPressedBackgroundColor ??
+                    theme.destructivePressed;
+              }
+              return widget.backgroundColor ?? theme.destructive;
+            }),
+          ),
       onPressed: widget.loading ? null : widget.onPressed,
       child: _buildContent(context),
     );
@@ -227,7 +234,8 @@ class _TButtonDestructiveState extends State<TButtonDestructive> {
             minFontSize: widget.minFontSize,
             stepGranularity: 0.5,
             overflow: TextOverflow.ellipsis,
-            style: widget.textStyle ??
+            style:
+                widget.textStyle ??
                 TFontBold.body(context)
                     .copyWith(color: theme.destructiveForeground),
           )
@@ -278,7 +286,8 @@ class _TButtonDestructiveState extends State<TButtonDestructive> {
                 minFontSize: widget.minFontSize,
                 textAlign: hasOnlyText ? TextAlign.center : TextAlign.left,
                 overflow: TextOverflow.ellipsis,
-                style: widget.textStyle ??
+                style:
+                    widget.textStyle ??
                     TFontBold.body(context)
                         .copyWith(color: theme.destructiveForeground),
               ),

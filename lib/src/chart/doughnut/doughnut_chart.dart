@@ -53,14 +53,11 @@ class TDoughnutChart extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style:
-                      TFontBold.body(context).copyWith(color: theme.foreground),
+                  style: TFontBold.body(context)
+                      .copyWith(color: theme.foreground),
                 ),
                 if (showOption)
-                  InkWell(
-                    onTap: optionTap,
-                    child: Icon(Icons.more_horiz),
-                  ),
+                  InkWell(onTap: optionTap, child: Icon(Icons.more_horiz)),
               ],
             ),
             const SizedBox(height: 10),
@@ -78,26 +75,30 @@ class TDoughnutChart extends StatelessWidget {
                       isVisible: true,
                       labelPosition: ChartDataLabelPosition.inside,
                       labelIntersectAction: LabelIntersectAction.hide,
-                      builder: (dynamic data, dynamic point, dynamic series,
-                          int pointIndex, int seriesIndex) {
-                        return Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              data.label,
-                              style: TFontRegular.caption2(context).copyWith(
-                                color: Colors.white,
-                              ),
-                            ),
-                            Text(
-                              "${data.value}",
-                              style: TFontBold.body(context).copyWith(
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        );
-                      },
+                      builder:
+                          (
+                            dynamic data,
+                            dynamic point,
+                            dynamic series,
+                            int pointIndex,
+                            int seriesIndex,
+                          ) {
+                            return Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  data.label,
+                                  style: TFontRegular.caption2(context)
+                                      .copyWith(color: Colors.white),
+                                ),
+                                Text(
+                                  "${data.value}",
+                                  style: TFontBold.body(context)
+                                      .copyWith(color: Colors.white),
+                                ),
+                              ],
+                            );
+                          },
                     ),
                     innerRadius: '30%',
                   ),

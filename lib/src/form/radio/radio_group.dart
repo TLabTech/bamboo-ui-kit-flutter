@@ -36,28 +36,24 @@ class TRadioGroupState<T> extends State<TRadioGroup<T>> {
             padding: const EdgeInsets.only(bottom: 8.0),
             child: Text(
               widget.label!,
-              style: widget.labelStyle ??
-                  TFontBold.body(context).copyWith(
-                    color: theme.foreground,
-                  ),
+              style:
+                  widget.labelStyle ??
+                  TFontBold.body(context).copyWith(color: theme.foreground),
             ),
           ),
-        ...List.generate(
-          widget.values.length,
-          (index) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4.0),
-              child: TRadioButton<T>(
-                value: widget.values[index],
-                groupValue: widget.selectedValue,
-                // Can be null now
-                onChanged: widget.onChanged,
-                label: widget.items[index],
-                isError: false,
-              ),
-            );
-          },
-        ),
+        ...List.generate(widget.values.length, (index) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4.0),
+            child: TRadioButton<T>(
+              value: widget.values[index],
+              groupValue: widget.selectedValue,
+              // Can be null now
+              onChanged: widget.onChanged,
+              label: widget.items[index],
+              isError: false,
+            ),
+          );
+        }),
       ],
     );
   }

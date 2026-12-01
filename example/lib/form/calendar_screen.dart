@@ -163,7 +163,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       //   final tenDaysAgo = today.subtract(Duration(days: 10));
                       //   return day.isAfter(tenDaysAgo.subtract(Duration(days: 1))) && !day.isAfter(today);
                       // },
-                      selectableDayPredicate: (day) => !day.isAfter(DateTime.now().add(Duration(days: 2))),
+                      selectableDayPredicate: (day) =>
+                          !day.isAfter(DateTime.now().add(Duration(days: 2))),
                       onSelectionChanged: (selectedDates) {
                         print(
                             'Selected ${selectedDates.length} dates: $selectedDates');

@@ -24,8 +24,9 @@ BoxDecoration _decorationOf(WidgetTester tester, Key key) {
 
 void main() {
   group('TSwitch compact', () {
-    testWidgets('renders only the switch and toggles without text',
-        (tester) async {
+    testWidgets('renders only the switch and toggles without text', (
+      tester,
+    ) async {
       bool? changed;
 
       await tester.pumpWidget(
@@ -40,11 +41,10 @@ void main() {
       expect(changed, isTrue);
     });
 
-    testWidgets('uses 42x24 by default and respects width/height overrides',
-        (tester) async {
-      await tester.pumpWidget(
-        _app(TSwitch(value: true, onChanged: (_) {})),
-      );
+    testWidgets('uses 42x24 by default and respects width/height overrides', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_app(TSwitch(value: true, onChanged: (_) {})));
 
       expect(tester.getSize(find.byKey(_trackKey)), const Size(42, 24));
       expect(tester.getSize(find.byKey(_thumbKey)), const Size(16, 16));
@@ -59,16 +59,12 @@ void main() {
     });
 
     testWidgets('tracks theme tokens in light and dark mode', (tester) async {
-      await tester.pumpWidget(
-        _app(TSwitch(value: true, onChanged: (_) {})),
-      );
+      await tester.pumpWidget(_app(TSwitch(value: true, onChanged: (_) {})));
 
       expect(_decorationOf(tester, _trackKey).color, TTheme.light().primary);
       expect(_decorationOf(tester, _thumbKey).color, HexColor(gray050));
 
-      await tester.pumpWidget(
-        _app(TSwitch(value: false, onChanged: (_) {})),
-      );
+      await tester.pumpWidget(_app(TSwitch(value: false, onChanged: (_) {})));
       await tester.pumpAndSettle();
 
       expect(_decorationOf(tester, _trackKey).color, TTheme.light().background);
@@ -90,7 +86,9 @@ void main() {
       );
 
       expect(
-          _decorationOf(tester, _trackKey).color, TTheme.light().destructive);
+        _decorationOf(tester, _trackKey).color,
+        TTheme.light().destructive,
+      );
     });
 
     testWidgets('disabled state does not toggle and is dimmed', (tester) async {
@@ -117,16 +115,15 @@ void main() {
     });
 
     testWidgets('exposes toggled semantics', (tester) async {
-      await tester.pumpWidget(
-        _app(TSwitch(value: true, onChanged: (_) {})),
-      );
+      await tester.pumpWidget(_app(TSwitch(value: true, onChanged: (_) {})));
 
       final node = tester.getSemantics(find.byType(TSwitch));
       expect(node.flagsCollection.isToggled, Tristate.isTrue);
     });
 
-    testWidgets('lockWhenEnabled prevents turning the switch off',
-        (tester) async {
+    testWidgets('lockWhenEnabled prevents turning the switch off', (
+      tester,
+    ) async {
       var calls = 0;
 
       await tester.pumpWidget(
@@ -143,8 +140,9 @@ void main() {
       expect(calls, 0);
     });
 
-    testWidgets('shows an error message below the compact switch',
-        (tester) async {
+    testWidgets('shows an error message below the compact switch', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _app(TSwitch(value: false, error: 'Wajib aktif', onChanged: (_) {})),
       );
@@ -179,17 +177,12 @@ void main() {
 
     testWidgets('description is optional', (tester) async {
       await tester.pumpWidget(
-        _app(
-          TSwitch(label: 'Label', value: false, onChanged: (_) {}),
-        ),
+        _app(TSwitch(label: 'Label', value: false, onChanged: (_) {})),
       );
 
       expect(find.text('Label'), findsOneWidget);
       expect(
-        find.descendant(
-          of: find.byType(TSwitch),
-          matching: find.byType(Text),
-        ),
+        find.descendant(of: find.byType(TSwitch), matching: find.byType(Text)),
         findsOneWidget,
       );
       expect(find.byType(Switch), findsOneWidget);

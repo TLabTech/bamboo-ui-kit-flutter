@@ -265,8 +265,8 @@ class TTextFieldState extends State<TTextField> {
     final borderColor = hasError
         ? theme.destructive
         : (widget.focusNode?.hasFocus ?? false)
-            ? (widget.focusedBorderColor ?? theme.primary)
-            : (widget.borderColor ?? theme.border);
+        ? (widget.focusedBorderColor ?? theme.primary)
+        : (widget.borderColor ?? theme.border);
 
     TextInputAction textInputAction;
     if (widget.type == TextFieldType.multiline) {
@@ -285,8 +285,8 @@ class TTextFieldState extends State<TTextField> {
             padding: const EdgeInsets.only(bottom: 4.0),
             child: Text(
               widget.labelText!,
-              style:
-                  TFontRegular.body(context).copyWith(color: theme.foreground),
+              style: TFontRegular.body(context)
+                  .copyWith(color: theme.foreground),
             ),
           ),
         Container(
@@ -346,9 +346,8 @@ class TTextFieldState extends State<TTextField> {
                     isDense: true,
                     border: InputBorder.none,
                     hintText: widget.hintText,
-                    hintStyle: TFontRegular.body(context).copyWith(
-                      color: widget.hintColor ?? HexColor(gray500),
-                    ),
+                    hintStyle: TFontRegular.body(context)
+                        .copyWith(color: widget.hintColor ?? HexColor(gray500)),
                     helperText: widget.helperText,
                     counterText: widget.counterText,
                   ),
@@ -392,9 +391,8 @@ class TTextFieldState extends State<TTextField> {
             padding: const EdgeInsets.only(top: 8.0),
             child: Text(
               widget.description!,
-              style: TFontRegular.footNote(context).copyWith(
-                color: theme.foreground,
-              ),
+              style: TFontRegular.footNote(context)
+                  .copyWith(color: theme.foreground),
             ),
           ),
         if (hasError)
@@ -402,9 +400,8 @@ class TTextFieldState extends State<TTextField> {
             padding: const EdgeInsets.only(top: 8.0),
             child: Text(
               widget.errorMessage!,
-              style: TFontRegular.footNote(context).copyWith(
-                color: theme.destructive,
-              ),
+              style: TFontRegular.footNote(context)
+                  .copyWith(color: theme.destructive),
             ),
           ),
       ],

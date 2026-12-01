@@ -83,10 +83,7 @@ class _TTabsState extends State<TTabs> {
               },
               child: AnimatedContainer(
                 duration: Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 8,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 decoration: BoxDecoration(
                   color: isSelected
                       ? widget.activeColor ?? theme.primary

@@ -35,7 +35,8 @@ class TDropdown<T> extends StatelessWidget {
         DropdownButtonFormField<T>(
           isExpanded: true,
           initialValue: value,
-          decoration: decoration ??
+          decoration:
+              decoration ??
               InputDecoration(
                 hintText: hintText,
                 contentPadding: padding,
@@ -60,10 +61,7 @@ class TDropdown<T> extends StatelessWidget {
           items: items.map((item) {
             return DropdownMenuItem<T>(
               value: item,
-              child: Text(
-                itemLabel(item),
-                style: TFontRegular.body(context),
-              ),
+              child: Text(itemLabel(item), style: TFontRegular.body(context)),
             );
           }).toList(),
           onChanged: onChanged,

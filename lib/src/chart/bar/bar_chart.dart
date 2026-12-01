@@ -50,9 +50,7 @@ class TBarChart extends StatelessWidget {
     final theme = context.watch<TThemeManager>().state;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(
-          Radius.circular(8),
-        ),
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
         color: theme.background,
         border: Border.all(color: theme.border, width: 1.0),
       ),
@@ -66,8 +64,8 @@ class TBarChart extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style:
-                      TFontBold.body(context).copyWith(color: theme.foreground),
+                  style: TFontBold.body(context)
+                      .copyWith(color: theme.foreground),
                 ),
                 if (showOption)
                   InkWell(
@@ -113,7 +111,7 @@ class TBarChart extends StatelessWidget {
                             labelAlignment: ChartDataLabelAlignment.outer,
                           ),
                           color: barColor ?? theme.primary,
-                        )
+                        ),
                 ],
                 legend: Legend(isVisible: false),
               ),

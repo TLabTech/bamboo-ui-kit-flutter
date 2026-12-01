@@ -15,8 +15,9 @@ Widget _app(Widget child) {
 
 void main() {
   group('TDropdownSearch', () {
-    testWidgets('opens under material_ui and reports the selected value',
-        (tester) async {
+    testWidgets('opens under material_ui and reports the selected value', (
+      tester,
+    ) async {
       String? selected;
       final controller = TextEditingController();
       addTearDown(controller.dispose);

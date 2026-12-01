@@ -57,9 +57,8 @@ class _TGroupTileState<T> extends State<TGroupTile<T>> {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             child: Text(
               widget.title!,
-              style: TFontRegular.body(context).copyWith(
-                color: theme.foreground,
-              ),
+              style: TFontRegular.body(context)
+                  .copyWith(color: theme.foreground),
             ),
           ),
         Container(
@@ -68,9 +67,7 @@ class _TGroupTileState<T> extends State<TGroupTile<T>> {
                 ? widget.backgroundColor ?? theme.background
                 : HexColor(gray050),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: widget.borderColor ?? theme.border,
-            ),
+            border: Border.all(color: widget.borderColor ?? theme.border),
           ),
           child: Column(
             children: [
@@ -87,11 +84,7 @@ class _TGroupTileState<T> extends State<TGroupTile<T>> {
                   ),
                 ),
                 if (widget.enableBorder && i != widget.tiles.length - 1)
-                  Divider(
-                    color: theme.border,
-                    height: 1,
-                    thickness: 1,
-                  ),
+                  Divider(color: theme.border, height: 1, thickness: 1),
               ],
             ],
           ),

@@ -37,17 +37,11 @@ class _FloatingCircularNavbarState extends State<FloatingCircularNavbar>
     );
 
     _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeOutBack,
-      ),
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOutBack),
     );
 
     _opacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeInOut,
-      ),
+      CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
     );
 
     if (widget.navBarConfig.selectedIndex >= 0) {
@@ -80,9 +74,7 @@ class _FloatingCircularNavbarState extends State<FloatingCircularNavbar>
       decoration: BoxDecoration(
         color: widget.backgroundColor ?? theme.popover,
         borderRadius: BorderRadius.circular(36),
-        boxShadow: [
-          TShadow.shadowS(),
-        ],
+        boxShadow: [TShadow.shadowS()],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -94,8 +86,9 @@ class _FloatingCircularNavbarState extends State<FloatingCircularNavbar>
             child: Row(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center, // Center the items
-              children:
-                  List.generate(widget.navBarConfig.items.length, (index) {
+              children: List.generate(widget.navBarConfig.items.length, (
+                index,
+              ) {
                 final isActive = widget.navBarConfig.selectedIndex == index;
                 final tab = widget.navBarConfig.items[index];
 
@@ -117,8 +110,9 @@ class _FloatingCircularNavbarState extends State<FloatingCircularNavbar>
                               Transform.scale(
                                 scale: isActive ? _scaleAnimation.value : 1.0,
                                 child: Opacity(
-                                  opacity:
-                                      isActive ? _opacityAnimation.value : 1.0,
+                                  opacity: isActive
+                                      ? _opacityAnimation.value
+                                      : 1.0,
                                   child: Container(
                                     width: 50,
                                     height: 50,

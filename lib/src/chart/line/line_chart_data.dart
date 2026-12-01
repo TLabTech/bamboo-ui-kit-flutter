@@ -19,9 +19,5 @@ class LineChartData {
   /// - [x]: The label for the x-axis.
   /// - [y]: The value for the y-axis.
   /// - [color]: The color of the data point.
-  LineChartData({
-    required this.x,
-    required this.y,
-    required this.color,
-  });
+  LineChartData({required this.x, required this.y, required this.color});
 }

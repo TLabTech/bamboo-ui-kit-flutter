@@ -33,9 +33,7 @@ class TTitleSection extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(right: 8.0),
                   child: IconTheme(
-                    data: IconThemeData(
-                      color: theme.foreground,
-                    ),
+                    data: IconThemeData(color: theme.foreground),
                     child: icon!,
                   ),
                 ),
@@ -47,18 +45,16 @@ class TTitleSection extends StatelessWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TFontBold.headline(context).copyWith(
-                        color: theme.foreground,
-                      ),
+                      style: TFontBold.headline(context)
+                          .copyWith(color: theme.foreground),
                     ),
                     if (description != null)
                       Text(
                         description!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TFontRegular.caption2(context).copyWith(
-                          color: theme.mutedForeground,
-                        ),
+                        style: TFontRegular.caption2(context)
+                            .copyWith(color: theme.mutedForeground),
                       ),
                   ],
                 ),
@@ -73,9 +69,8 @@ class TTitleSection extends StatelessWidget {
                   onTap: onPressed,
                   child: Text(
                     buttonText!,
-                    style: TFontBold.body(context).copyWith(
-                      color: buttonColor ?? theme.primary,
-                    ),
+                    style: TFontBold.body(context)
+                        .copyWith(color: buttonColor ?? theme.primary),
                   ),
                 )
               : GestureDetector(

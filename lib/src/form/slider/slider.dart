@@ -37,10 +37,7 @@ class TSlider extends StatelessWidget {
         trackHeight: 6.0,
         overlayShape: SliderComponentShape.noOverlay,
       ),
-      child: Slider(
-        value: value,
-        onChanged: onChanged,
-      ),
+      child: Slider(value: value, onChanged: onChanged),
     );
   }
 }

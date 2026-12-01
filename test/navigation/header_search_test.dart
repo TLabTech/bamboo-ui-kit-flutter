@@ -6,16 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 Widget _app(PreferredSizeWidget header) {
   return BlocProvider<TThemeManager>(
     create: (_) => TThemeManager(),
-    child: MaterialApp(
-      home: Scaffold(appBar: header),
-    ),
+    child: MaterialApp(home: Scaffold(appBar: header)),
   );
 }
 
 Finder get _clearButton => find.descendant(
-      of: find.byType(THeader),
-      matching: find.byType(IconButton),
-    );
+  of: find.byType(THeader),
+  matching: find.byType(IconButton),
+);
 
 BoxDecoration _searchFieldDecoration(WidgetTester tester) {
   final container = tester.widget<Container>(
@@ -26,8 +24,9 @@ BoxDecoration _searchFieldDecoration(WidgetTester tester) {
 
 void main() {
   group('THeader.search', () {
-    testWidgets('clear button fires onChanged with empty string once',
-        (tester) async {
+    testWidgets('clear button fires onChanged with empty string once', (
+      tester,
+    ) async {
       final changes = <String>[];
       var clearedCount = 0;
 
@@ -51,8 +50,10 @@ void main() {
 
       expect(changes, ['']);
       expect(clearedCount, 1);
-      expect(tester.widget<TextField>(find.byType(TextField)).controller?.text,
-          isEmpty);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller?.text,
+        isEmpty,
+      );
       expect(_clearButton, findsNothing);
     });
 
@@ -66,8 +67,9 @@ void main() {
       expect(editable.focusNode.hasFocus, isTrue);
     });
 
-    testWidgets('searchInitialText fills the field and shows clear button',
-        (tester) async {
+    testWidgets('searchInitialText fills the field and shows clear button', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _app(const THeader.search(searchInitialText: 'Yogyakarta')),
       );
@@ -77,8 +79,9 @@ void main() {
       expect(_clearButton, findsOneWidget);
     });
 
-    testWidgets('external controller is not disposed by the header',
-        (tester) async {
+    testWidgets('external controller is not disposed by the header', (
+      tester,
+    ) async {
       final controller = TextEditingController(text: 'Kata kunci');
 
       await tester.pumpWidget(
@@ -96,27 +99,25 @@ void main() {
       controller.dispose();
     });
 
-    testWidgets('external controller replaces and updates the field',
-        (tester) async {
+    testWidgets('external controller replaces and updates the field', (
+      tester,
+    ) async {
       final first = TextEditingController(text: 'first');
       final second = TextEditingController(text: 'second');
 
-      await tester.pumpWidget(
-        _app(THeader.search(searchController: first)),
-      );
+      await tester.pumpWidget(_app(THeader.search(searchController: first)));
       expect(find.text('first'), findsOneWidget);
 
-      await tester.pumpWidget(
-        _app(THeader.search(searchController: second)),
-      );
+      await tester.pumpWidget(_app(THeader.search(searchController: second)));
       expect(find.text('second'), findsOneWidget);
 
       first.dispose();
       second.dispose();
     });
 
-    testWidgets('keeps previous behaviour when no optional params are passed',
-        (tester) async {
+    testWidgets('keeps previous behaviour when no optional params are passed', (
+      tester,
+    ) async {
       await tester.pumpWidget(_app(const THeader.search(hintText: 'Cari')));
 
       expect(find.text('Cari'), findsOneWidget);
@@ -127,8 +128,9 @@ void main() {
       expect(_clearButton, findsOneWidget);
     });
 
-    testWidgets('keeps the accent background without a border by default',
-        (tester) async {
+    testWidgets('keeps the accent background without a border by default', (
+      tester,
+    ) async {
       await tester.pumpWidget(_app(const THeader.search(hintText: 'Cari')));
 
       final decoration = _searchFieldDecoration(tester);
@@ -137,8 +139,9 @@ void main() {
       expect(decoration.borderRadius, BorderRadius.circular(8));
     });
 
-    testWidgets('border colour switches the field to the background colour',
-        (tester) async {
+    testWidgets('border colour switches the field to the background colour', (
+      tester,
+    ) async {
       final borderColor = TTheme.light().border;
 
       await tester.pumpWidget(
@@ -150,8 +153,9 @@ void main() {
       expect(decoration.border, Border.all(color: borderColor));
     });
 
-    testWidgets('searchFieldBackgroundColor overrides the field background',
-        (tester) async {
+    testWidgets('searchFieldBackgroundColor overrides the field background', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _app(
           THeader.search(

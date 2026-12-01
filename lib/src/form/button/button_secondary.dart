@@ -4,6 +4,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/src/fondation/tfont.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../widgets/theme.dart';
 import 'button_loading_position.dart';
 
@@ -40,8 +41,12 @@ class TButtonSecondary extends StatefulWidget {
     this.onPressedBackgroundColor,
     this.loadingColor,
     this.borderRadius = 8,
-    this.padding =
-        const EdgeInsets.only(top: 10, bottom: 10, left: 12, right: 12),
+    this.padding = const EdgeInsets.only(
+      top: 10,
+      bottom: 10,
+      left: 12,
+      right: 12,
+    ),
     this.textStyle,
     this.suffixIcon,
     this.prefixIcon,
@@ -66,8 +71,12 @@ class TButtonSecondary extends StatefulWidget {
     this.onPressedBackgroundColor,
     this.loadingColor,
     this.borderRadius = 8,
-    this.padding =
-        const EdgeInsets.only(top: 10, bottom: 10, left: 12, right: 12),
+    this.padding = const EdgeInsets.only(
+      top: 10,
+      bottom: 10,
+      left: 12,
+      right: 12,
+    ),
     this.textStyle,
     this.loading = false,
     this.loadingPosition = TButtonLoadingPosition.leading,
@@ -77,10 +86,10 @@ class TButtonSecondary extends StatefulWidget {
     this.maximumSize = const Size(48, 48),
     this.minFontSize = 12.0,
     this.centerContent = true,
-  })  : child = icon,
-        text = null,
-        suffixIcon = null,
-        prefixIcon = null;
+  }) : child = icon,
+       text = null,
+       suffixIcon = null,
+       prefixIcon = null;
 
   @override
   State<TButtonSecondary> createState() => _TButtonSecondaryState();
@@ -139,20 +148,23 @@ class _TButtonSecondaryState extends State<TButtonSecondary> {
       onTapUp: widget.loading ? null : _handleTapUp,
       onTapCancel: widget.loading ? null : _handleTapCancel,
       child: OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          backgroundColor: _getBackgroundColor(theme),
-          padding: widget.padding,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(widget.borderRadius),
-          ),
-          side: BorderSide(width: 1.0, color: theme.border),
-          minimumSize: widget.minimumSize,
-          maximumSize: widget.maximumSize,
-          foregroundColor: _getTextColor(theme),
-        ).copyWith(
-          backgroundColor: WidgetStateProperty.all(_getBackgroundColor(theme)),
-          overlayColor: WidgetStateProperty.all(Colors.transparent),
-        ),
+        style:
+            OutlinedButton.styleFrom(
+              backgroundColor: _getBackgroundColor(theme),
+              padding: widget.padding,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(widget.borderRadius),
+              ),
+              side: BorderSide(width: 1.0, color: theme.border),
+              minimumSize: widget.minimumSize,
+              maximumSize: widget.maximumSize,
+              foregroundColor: _getTextColor(theme),
+            ).copyWith(
+              backgroundColor: WidgetStateProperty.all(
+                _getBackgroundColor(theme),
+              ),
+              overlayColor: WidgetStateProperty.all(Colors.transparent),
+            ),
         onPressed: null,
         child: _buildContent(context),
       ),
@@ -219,7 +231,8 @@ class _TButtonSecondaryState extends State<TButtonSecondary> {
             minFontSize: widget.minFontSize,
             stepGranularity: 0.5,
             overflow: TextOverflow.ellipsis,
-            style: widget.textStyle ??
+            style:
+                widget.textStyle ??
                 TFontBold.body(context).copyWith(color: textColor),
           )
         : null;
@@ -269,7 +282,8 @@ class _TButtonSecondaryState extends State<TButtonSecondary> {
                 minFontSize: widget.minFontSize,
                 textAlign: hasOnlyText ? TextAlign.center : TextAlign.left,
                 overflow: TextOverflow.ellipsis,
-                style: widget.textStyle ??
+                style:
+                    widget.textStyle ??
                     TFontBold.body(context).copyWith(color: theme.foreground),
               ),
             ),

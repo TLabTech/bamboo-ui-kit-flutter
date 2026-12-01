@@ -49,8 +49,12 @@ class TButtonDisable extends StatefulWidget {
     this.iconSpacing = 10,
     this.spaceBetween = false,
     this.child,
-    this.padding =
-        const EdgeInsets.only(top: 10, bottom: 10, left: 12, right: 12),
+    this.padding = const EdgeInsets.only(
+      top: 10,
+      bottom: 10,
+      left: 12,
+      right: 12,
+    ),
     this.centerContent = true,
     this.minimumSize = const Size(double.infinity, 48),
     this.maximumSize = const Size(double.infinity, 48),
@@ -76,12 +80,16 @@ class TButtonDisable extends StatefulWidget {
     this.minimumSize = const Size(48, 48),
     this.maximumSize = const Size(48, 48),
     this.minFontSize = 12.0,
-    this.padding =
-        const EdgeInsets.only(top: 10, bottom: 10, left: 12, right: 12),
-  })  : child = icon,
-        text = null,
-        suffixIcon = null,
-        prefixIcon = null;
+    this.padding = const EdgeInsets.only(
+      top: 10,
+      bottom: 10,
+      left: 12,
+      right: 12,
+    ),
+  }) : child = icon,
+       text = null,
+       suffixIcon = null,
+       prefixIcon = null;
 
   @override
   State<TButtonDisable> createState() => _TButtonDisableState();
@@ -159,25 +167,24 @@ class _TButtonDisableState extends State<TButtonDisable> {
     }
 
     return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: widget.backgroundColor ?? theme.accent,
-        foregroundColor: theme.foreground,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(widget.borderRadius),
-        ),
-        padding: widget.padding,
-        minimumSize: widget.minimumSize,
-        maximumSize: widget.maximumSize,
-      ).copyWith(
-        backgroundColor: WidgetStateProperty.resolveWith<Color>(
-          (states) {
-            if (states.contains(WidgetState.pressed)) {
-              return widget.onPressedBackgroundColor ?? theme.accent;
-            }
-            return widget.backgroundColor ?? theme.accent;
-          },
-        ),
-      ),
+      style:
+          ElevatedButton.styleFrom(
+            backgroundColor: widget.backgroundColor ?? theme.accent,
+            foregroundColor: theme.foreground,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(widget.borderRadius),
+            ),
+            padding: widget.padding,
+            minimumSize: widget.minimumSize,
+            maximumSize: widget.maximumSize,
+          ).copyWith(
+            backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+              if (states.contains(WidgetState.pressed)) {
+                return widget.onPressedBackgroundColor ?? theme.accent;
+              }
+              return widget.backgroundColor ?? theme.accent;
+            }),
+          ),
       onPressed: widget.loading ? null : widget.onPressed,
       child: _buildContent(context),
     );
@@ -226,7 +233,8 @@ class _TButtonDisableState extends State<TButtonDisable> {
             minFontSize: widget.minFontSize,
             stepGranularity: 0.5,
             overflow: TextOverflow.ellipsis,
-            style: widget.textStyle ??
+            style:
+                widget.textStyle ??
                 TFontBold.body(context).copyWith(color: theme.foreground),
           )
         : null;
@@ -276,7 +284,8 @@ class _TButtonDisableState extends State<TButtonDisable> {
                 minFontSize: widget.minFontSize,
                 textAlign: hasOnlyText ? TextAlign.center : TextAlign.left,
                 overflow: TextOverflow.ellipsis,
-                style: widget.textStyle ??
+                style:
+                    widget.textStyle ??
                     TFontBold.body(context).copyWith(color: theme.foreground),
               ),
             ),

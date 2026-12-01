@@ -34,26 +34,20 @@ class TBottomNavigationHelper {
 
   /// Push a raw route without nav bar
   Future<T?> pushNewScreenWithoutNavBar<T>(
-      BuildContext context, Route<T> route) {
+    BuildContext context,
+    Route<T> route,
+  ) {
     return pushWithoutNavBar(context, route);
   }
 
   /// Push a screen with nav bar, using built-in animation
   Future<T?> pushScreenWithNavBar<T>(BuildContext context, Widget screen) {
-    return pushScreen<T>(
-      context,
-      screen: screen,
-      withNavBar: true,
-    );
+    return pushScreen<T>(context, screen: screen, withNavBar: true);
   }
 
   /// Push a screen without nav bar, using built-in animation
   Future<T?> pushScreenWithoutNavBar<T>(BuildContext context, Widget screen) {
-    return pushScreen<T>(
-      context,
-      screen: screen,
-      withNavBar: false,
-    );
+    return pushScreen<T>(context, screen: screen, withNavBar: false);
   }
 
   /// Replace current route with one with nav bar
@@ -62,25 +56,15 @@ class TBottomNavigationHelper {
     Route<T> route, {
     TO? result,
   }) {
-    return pushReplacementWithNavBar<T, TO>(
-      context,
-      route,
-      result: result,
-    );
+    return pushReplacementWithNavBar<T, TO>(context, route, result: result);
   }
 
   /// Replace current route with one without nav bar
-  Future<T?>
-      pushReplacementWithoutNavBar<T extends Object?, TO extends Object?>(
-    BuildContext context,
-    Route<T> route, {
-    TO? result,
-  }) {
-    return pushReplacementWithoutNavBar<T, TO>(
-      context,
-      route,
-      result: result,
-    );
+  Future<T?> pushReplacementWithoutNavBar<
+    T extends Object?,
+    TO extends Object?
+  >(BuildContext context, Route<T> route, {TO? result}) {
+    return pushReplacementWithoutNavBar<T, TO>(context, route, result: result);
   }
 
   /// Pop the current route
@@ -98,7 +82,8 @@ class TBottomNavigationHelper {
         state.controller.jumpToTab(index);
       } else {
         throw Exception(
-            'TBottomNavigation not found in widget tree and controller not set');
+          'TBottomNavigation not found in widget tree and controller not set',
+        );
       }
     } else {
       throw Exception('TBottomNavigation controller not initialized');
@@ -115,7 +100,8 @@ class TBottomNavigationHelper {
         return state.controller.index;
       } else {
         throw Exception(
-            'TBottomNavigation not found in widget tree and controller not set');
+          'TBottomNavigation not found in widget tree and controller not set',
+        );
       }
     } else {
       throw Exception('TBottomNavigation controller not initialized');

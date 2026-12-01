@@ -98,10 +98,9 @@ class TAvatar extends StatelessWidget {
     this.errorIcon,
     this.loadingIndicator,
   }) : assert(
-          [icon, text, imageUrl].where((element) => element != null).length ==
-              1,
-          'Provide either text, imageUrl, or icon.',
-        );
+         [icon, text, imageUrl].where((element) => element != null).length == 1,
+         'Provide either text, imageUrl, or icon.',
+       );
 
   /// Determines the avatar size based on the predefined size or custom size.
   double get avatarSize {
@@ -186,7 +185,8 @@ class TAvatar extends StatelessWidget {
     } else if (formattedText != null) {
       return Text(
         formattedText!,
-        style: textStyle ??
+        style:
+            textStyle ??
             TextStyle(
               color: theme.primaryForeground,
               fontSize: avatarSize * 0.3,
@@ -209,9 +209,7 @@ class TAvatar extends StatelessWidget {
                 width: 120,
                 height: 120,
                 child: Center(
-                  child: CircularProgressIndicator(
-                    color: theme.primary,
-                  ),
+                  child: CircularProgressIndicator(color: theme.primary),
                 ),
               );
         },
@@ -267,10 +265,7 @@ class TAvatar extends StatelessWidget {
       child: Container(
         width: badgeSize,
         height: badgeSize,
-        decoration: BoxDecoration(
-          color: theme.success,
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(color: theme.success, shape: BoxShape.circle),
       ),
     );
   }

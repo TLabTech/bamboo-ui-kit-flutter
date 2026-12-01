@@ -35,9 +35,10 @@ class TStepper extends StatelessWidget {
                 TextSpan(
                   text: " of $totalSteps",
                   style: TFontRegular.caption2(context).copyWith(
-                      color: currentStep == totalSteps
-                          ? activeColor ?? theme.primary
-                          : inactiveColor ?? theme.foreground),
+                    color: currentStep == totalSteps
+                        ? activeColor ?? theme.primary
+                        : inactiveColor ?? theme.foreground,
+                  ),
                 ),
               ],
             ),

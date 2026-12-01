@@ -21,10 +21,7 @@ class THeaderAction extends StatelessWidget {
       onTap: onPress,
       onLongPress: onLongPress,
       child: Ink(
-        child: Padding(
-          padding: EdgeInsets.all(8),
-          child: icon,
-        ),
+        child: Padding(padding: EdgeInsets.all(8), child: icon),
       ),
     );
   }

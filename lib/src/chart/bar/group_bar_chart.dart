@@ -57,14 +57,11 @@ class TGroupBarChart extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style:
-                      TFontBold.body(context).copyWith(color: theme.foreground),
+                  style: TFontBold.body(context)
+                      .copyWith(color: theme.foreground),
                 ),
                 if (showOption)
-                  InkWell(
-                    onTap: optionTap,
-                    child: Icon(Icons.more_horiz),
-                  ),
+                  InkWell(onTap: optionTap, child: Icon(Icons.more_horiz)),
               ],
             ),
             const SizedBox(height: 10),
@@ -74,8 +71,11 @@ class TGroupBarChart extends StatelessWidget {
                 primaryXAxis: CategoryAxis(
                   isInversed: direction == Axis.horizontal ? false : true,
                 ),
-                primaryYAxis:
-                    NumericAxis(minimum: 0, maximum: 100, interval: 20),
+                primaryYAxis: NumericAxis(
+                  minimum: 0,
+                  maximum: 100,
+                  interval: 20,
+                ),
                 series: seriesList.map((seriesData) {
                   if (direction == Axis.horizontal) {
                     return ColumnSeries<ChartData, String>(
