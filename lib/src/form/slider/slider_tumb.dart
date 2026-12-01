@@ -1,12 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 
 class CustomSliderThumb extends SliderComponentShape {
   final TTheme theme;
   final Color? innerColor;
   final Color? outerColor;
-  const CustomSliderThumb(
-      {required this.theme, this.innerColor, this.outerColor});
+  const CustomSliderThumb({
+    required this.theme,
+    this.innerColor,
+    this.outerColor,
+  });
 
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) => const Size(24, 24);

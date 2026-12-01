@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -61,10 +61,9 @@ class _TCheckBoxGroupState extends State<TCheckBoxGroup> {
             padding: const EdgeInsets.only(bottom: 8.0),
             child: Text(
               widget.label!,
-              style: widget.labelStyle ??
-                  TFontBold.body(context).copyWith(
-                    color: theme.foreground,
-                  ),
+              style:
+                  widget.labelStyle ??
+                  TFontBold.body(context).copyWith(color: theme.foreground),
             ),
           ),
         ...widget.items.map((item) {

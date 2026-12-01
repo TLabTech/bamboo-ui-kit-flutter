@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -65,9 +65,8 @@ class TRadioButton<T> extends StatelessWidget {
                   if (isError && error != null)
                     Text(
                       error!,
-                      style: TFontRegular.footNote(context).copyWith(
-                        color: theme.destructive,
-                      ),
+                      style: TFontRegular.footNote(context)
+                          .copyWith(color: theme.destructive),
                     ),
                 ],
               ),
@@ -88,16 +87,16 @@ class TRadioButton<T> extends StatelessWidget {
           color: isDisabled
               ? Colors.grey
               : (isSelected
-                  ? isError
-                      ? HexColor(red500)
-                      : HexColor(primary500)
-                  : Colors.grey),
+                    ? isError
+                          ? HexColor(red500)
+                          : HexColor(primary500)
+                    : Colors.grey),
           width: 2,
         ),
         color: isSelected
             ? isError
-                ? HexColor(red500)
-                : HexColor(primary500)
+                  ? HexColor(red500)
+                  : HexColor(primary500)
             : HexColor(gray050),
       ),
       child: isSelected

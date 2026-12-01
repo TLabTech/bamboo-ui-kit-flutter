@@ -6,9 +6,9 @@ class TThemeManager extends Cubit<TTheme> {
   final TTheme darkTheme;
 
   TThemeManager({TTheme? lightTheme, TTheme? darkTheme})
-      : lightTheme = lightTheme ?? TTheme.light(),
-        darkTheme = darkTheme ?? TTheme.dark(),
-        super(lightTheme ?? TTheme.light());
+    : lightTheme = lightTheme ?? TTheme.light(),
+      darkTheme = darkTheme ?? TTheme.dark(),
+      super(lightTheme ?? TTheme.light());
 
   void toggleTheme(bool isDark) {
     emit(isDark ? darkTheme : lightTheme);

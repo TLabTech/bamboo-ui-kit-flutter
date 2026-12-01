@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -35,18 +35,14 @@ class _FloatingCircularTextNavbarState extends State<FloatingCircularTextNavbar>
     _animationControllerList = List<AnimationController>.empty(growable: true);
     _animationController = AnimationController(
       vsync: this,
-      duration: const Duration(
-        milliseconds: 300,
-      ),
+      duration: const Duration(milliseconds: 300),
     );
 
     _animationList = List<Animation<double>>.empty(growable: true);
     for (int i = 0; i < widget.navBarConfig.items.length; ++i) {
       _animationControllerList.add(
         AnimationController(
-          duration: const Duration(
-            milliseconds: 300,
-          ),
+          duration: const Duration(milliseconds: 300),
           vsync: this,
         ),
       );
@@ -57,17 +53,18 @@ class _FloatingCircularTextNavbarState extends State<FloatingCircularTextNavbar>
       );
     }
 
-    _bounceAnimation = Tween<double>(begin: 1.0, end: 1.2).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve:
-            Curves.bounceOut, // Bounce effect similar to FloatingStyle4NavBar
-      ),
-    )..addStatusListener((status) {
-        if (status == AnimationStatus.completed) {
-          _animationController.reverse();
-        }
-      });
+    _bounceAnimation =
+        Tween<double>(begin: 1.0, end: 1.2).animate(
+          CurvedAnimation(
+            parent: _animationController,
+            curve: Curves
+                .bounceOut, // Bounce effect similar to FloatingStyle4NavBar
+          ),
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed) {
+            _animationController.reverse();
+          }
+        });
 
     if (widget.navBarConfig.selectedIndex >= 0) {
       _animationController.forward();

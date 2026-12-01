@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bamboo_ui_kit/src/fondation/theme/theme.dart';
 import 'package:flutter_bamboo_ui_kit/src/fondation/theme/theme_manager.dart';
@@ -17,10 +17,7 @@ class TThemeProvider extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<TThemeManager, TTheme>(
       builder: (context, theme) {
-        return Theme(
-          data: theme.themeData,
-          child: child,
-        );
+        return Theme(data: theme.themeData, child: child);
       },
     );
   }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -56,9 +56,8 @@ class TSwitch extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             error!,
-            style: TFontRegular.footNote(context).copyWith(
-              color: theme.destructive,
-            ),
+            style: TFontRegular.footNote(context)
+                .copyWith(color: theme.destructive),
           ),
         ],
       );
@@ -84,17 +83,15 @@ class TSwitch extends StatelessWidget {
             if (description != null)
               Text(
                 description!,
-                style: TFontRegular.footNote(context).copyWith(
-                  color: theme.foreground,
-                ),
+                style: TFontRegular.footNote(context)
+                    .copyWith(color: theme.foreground),
               ),
             if (error != null) ...[
               const SizedBox(height: 4),
               Text(
                 error!,
-                style: TFontRegular.footNote(context).copyWith(
-                  color: theme.destructive,
-                ),
+                style: TFontRegular.footNote(context)
+                    .copyWith(color: theme.destructive),
               ),
             ],
           ],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Represents a legend label for a chart.
 ///
@@ -16,8 +16,5 @@ class LegendLabel {
   ///
   /// - `label`: The name or category of the legend item.
   /// - `color`: The color representing this legend item in the chart.
-  const LegendLabel({
-    required this.label,
-    required this.color,
-  });
+  const LegendLabel({required this.label, required this.color});
 }

@@ -1,3 +1,55 @@
+## 0.1.0-dev.1
+
+> Pre-release. **Breaking change** — read the migration notes before upgrading.
+
+### Breaking Changes
+
+- Migrated the whole package from `package:flutter/material.dart` to `package:material_ui/material_ui.dart`.
+  `material_ui` is a separate type fork, not a re-export: `ThemeData`, `ColorScheme`, `TextTheme`,
+  `InputDecorationTheme`, and friends are distinct types from the ones in `flutter/material`.
+- `TTheme.themeData` now returns a `material_ui` `ThemeData`. That theme cannot be used by a
+  `MaterialApp` from `flutter/material` (and vice versa).
+- Raised the minimum environment to Dart `^3.13.0` and Flutter `>=3.47.0`.
+- Major dependency bumps:
+  - `dropdown_button2` `^3.1.0` → `^4.0.0`
+  - `persistent_bottom_nav_bar_v2` `^6.3.2` → `^7.0.0`
+  - `syncfusion_flutter_charts` `^33.2.12` → `^35.2.13`
+  - `table_calendar` `^3.1.3` → `^4.0.0-dev.1`
+
+### Changed
+
+- Consumers must build their `MaterialApp` with `material_ui`. Apps that still depend on other
+  packages using `flutter/material` need a `MaterialThemeBridge` (see "Upgrading from 0.0.x" in the
+  README for a ready-to-paste implementation).
+- Enabled `uses-material-design: true` so the Material icons used by kit components are available.
+- `HexColor`: removed the `final` modifier from its positional parameter, which is an analyzer error
+  from Dart 3.14 onward.
+- `example`: upgraded the Android toolchain to Gradle 9.5.0, AGP 9.3.1, and Kotlin 2.4.20 so it builds
+  on Flutter 3.50.1.
+- `example`: removed the unused `forui` dependency, which still depends on `flutter/material`.
+- Applied the Dart 3.14 tall-style formatter (formatting only, no semantic changes).
+
+### Added
+
+- `test/form/dropdown_search_test.dart`: renders, opens, and selects from `TDropdownSearch`
+  (the `DropdownButton2` consumer) under a `material_ui` `MaterialApp` without assertions.
+- `example/test/material_ui_screens_test.dart`: renders the calendar, chart, and bottom navigation
+  screens under the kit theme without errors.
+- `.pubignore`: excludes the `graphify-out/` knowledge-graph artifacts, build output, the internal
+  `MIGRATION-material_ui.md` notes, and the `tool/` CI scripts from the published package.
+
+### Fixed
+
+- `example`: replaced the stale counter template smoke test with a test that boots the app into the
+  login screen.
+
+### Documentation
+
+- `README.md`: documents the Flutter `>=3.47.0` requirement, the `material_ui` setup, an
+  "Upgrading from 0.0.x" checklist, and the `MaterialThemeBridge` implementation for apps that
+  still mix packages built on `flutter/material`.
+- Component docs that used `package:flutter/material.dart` now import `material_ui`.
+
 ## 0.0.6
 
 ### Added

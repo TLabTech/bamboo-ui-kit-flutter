@@ -1,0 +1,15 @@
+# Knowledge-graph artifacts (graphify) are development tooling, not package content.
+graphify-out/
+lib/graphify-out/
+
+# Internal documents and CI tooling: written for this repository, not for pub.dev
+# consumers (they reference internal repos and are written in Indonesian).
+MIGRATION-material_ui.md
+tool/
+
+# Raw CI logs captured by hand while debugging a job.
+doc/verify_log
+
+# Local build output.
+build/
+example/build/

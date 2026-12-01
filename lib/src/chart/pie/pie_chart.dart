@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -70,9 +70,7 @@ class TPieChart extends StatelessWidget {
     final theme = context.watch<TThemeManager>().state;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(
-          Radius.circular(8),
-        ),
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
         color: theme.background,
         border: Border.all(color: theme.border, width: 1.0),
       ),
@@ -86,14 +84,11 @@ class TPieChart extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style:
-                      TFontBold.body(context).copyWith(color: theme.foreground),
+                  style: TFontBold.body(context)
+                      .copyWith(color: theme.foreground),
                 ),
                 if (showOption)
-                  InkWell(
-                    onTap: optionTap,
-                    child: Icon(Icons.more_horiz),
-                  ),
+                  InkWell(onTap: optionTap, child: Icon(Icons.more_horiz)),
               ],
             ),
             const SizedBox(height: 10),
@@ -111,26 +106,33 @@ class TPieChart extends StatelessWidget {
                     dataLabelSettings: DataLabelSettings(
                       isVisible: true,
                       labelPosition: ChartDataLabelPosition.inside,
-                      builder: (dynamic data, dynamic point, dynamic series,
-                          int pointIndex, int seriesIndex) {
-                        return Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              data.label,
-                              style: TFontRegular.caption2(context).copyWith(
-                                color: data.labelColor ?? Colors.white,
-                              ),
-                            ),
-                            Text(
-                              "${data.value}",
-                              style: TFontBold.body(context).copyWith(
-                                color: data.valueColor ?? Colors.white,
-                              ),
-                            ),
-                          ],
-                        );
-                      },
+                      builder:
+                          (
+                            dynamic data,
+                            dynamic point,
+                            dynamic series,
+                            int pointIndex,
+                            int seriesIndex,
+                          ) {
+                            return Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  data.label,
+                                  style: TFontRegular.caption2(context)
+                                      .copyWith(
+                                        color: data.labelColor ?? Colors.white,
+                                      ),
+                                ),
+                                Text(
+                                  "${data.value}",
+                                  style: TFontBold.body(context).copyWith(
+                                    color: data.valueColor ?? Colors.white,
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
                     ),
                     explode: true,
                   ),
@@ -138,7 +140,7 @@ class TPieChart extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            if (showLegends) _buildCustomLegend(context, theme)
+            if (showLegends) _buildCustomLegend(context, theme),
           ],
         ),
       ),
@@ -167,9 +169,8 @@ class TPieChart extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 data.label,
-                style: TFontRegular.caption2(context).copyWith(
-                  color: theme.foreground,
-                ),
+                style: TFontRegular.caption2(context)
+                    .copyWith(color: theme.foreground),
               ),
             ],
           );

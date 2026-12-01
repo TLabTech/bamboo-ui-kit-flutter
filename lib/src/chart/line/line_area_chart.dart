@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -75,9 +75,7 @@ class TLineAreaChart extends StatelessWidget {
     final theme = context.watch<TThemeManager>().state;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(
-          Radius.circular(8),
-        ),
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
         color: theme.background,
         border: Border.all(color: theme.border, width: 1.0),
       ),
@@ -91,8 +89,8 @@ class TLineAreaChart extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style:
-                      TFontBold.body(context).copyWith(color: theme.foreground),
+                  style: TFontBold.body(context)
+                      .copyWith(color: theme.foreground),
                 ),
                 if (showOption)
                   InkWell(

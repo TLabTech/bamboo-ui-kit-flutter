@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bamboo_ui_kit/gen/assets.gen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -54,22 +54,22 @@ class THeader extends StatefulWidget implements PreferredSizeWidget {
     this.backgroundColor,
     this.iconColor,
     this.bottomColor,
-  })  : headerType = HeaderType.defaultType,
-        isBackButtonEnabled = false,
-        leadingAvatar = null,
-        subtitle = null,
-        subtitleStyle = null,
-        prefixAction = null,
-        hintText = null,
-        onChanged = null,
-        onSubmitted = null,
-        onCleared = null,
-        searchController = null,
-        searchInitialText = null,
-        searchAutofocus = false,
-        searchFieldBorderColor = null,
-        searchFieldBackgroundColor = null,
-        icon = const Icon(Icons.home, color: Colors.white);
+  }) : headerType = HeaderType.defaultType,
+       isBackButtonEnabled = false,
+       leadingAvatar = null,
+       subtitle = null,
+       subtitleStyle = null,
+       prefixAction = null,
+       hintText = null,
+       onChanged = null,
+       onSubmitted = null,
+       onCleared = null,
+       searchController = null,
+       searchInitialText = null,
+       searchAutofocus = false,
+       searchFieldBorderColor = null,
+       searchFieldBackgroundColor = null,
+       icon = const Icon(Icons.home, color: Colors.white);
 
   const THeader.nested({
     super.key,
@@ -81,21 +81,21 @@ class THeader extends StatefulWidget implements PreferredSizeWidget {
     this.prefixAction,
     this.iconColor,
     this.bottomColor,
-  })  : headerType = HeaderType.nested,
-        leadingAvatar = null,
-        subtitle = null,
-        subtitleStyle = null,
-        isBackButtonEnabled = true,
-        hintText = null,
-        onChanged = null,
-        onSubmitted = null,
-        onCleared = null,
-        searchController = null,
-        searchInitialText = null,
-        searchAutofocus = false,
-        searchFieldBorderColor = null,
-        searchFieldBackgroundColor = null,
-        icon = const Icon(Icons.arrow_back_ios, color: Colors.white);
+  }) : headerType = HeaderType.nested,
+       leadingAvatar = null,
+       subtitle = null,
+       subtitleStyle = null,
+       isBackButtonEnabled = true,
+       hintText = null,
+       onChanged = null,
+       onSubmitted = null,
+       onCleared = null,
+       searchController = null,
+       searchInitialText = null,
+       searchAutofocus = false,
+       searchFieldBorderColor = null,
+       searchFieldBackgroundColor = null,
+       icon = const Icon(Icons.arrow_back_ios, color: Colors.white);
 
   const THeader.homepage({
     super.key,
@@ -109,19 +109,19 @@ class THeader extends StatefulWidget implements PreferredSizeWidget {
     this.backgroundColor,
     this.prefixAction,
     this.bottomColor,
-  })  : headerType = HeaderType.homepage,
-        isBackButtonEnabled = false,
-        hintText = null,
-        onChanged = null,
-        iconColor = null,
-        onSubmitted = null,
-        onCleared = null,
-        searchController = null,
-        searchInitialText = null,
-        searchAutofocus = false,
-        searchFieldBorderColor = null,
-        searchFieldBackgroundColor = null,
-        icon = const Icon(Icons.arrow_back_ios, color: Colors.white);
+  }) : headerType = HeaderType.homepage,
+       isBackButtonEnabled = false,
+       hintText = null,
+       onChanged = null,
+       iconColor = null,
+       onSubmitted = null,
+       onCleared = null,
+       searchController = null,
+       searchInitialText = null,
+       searchAutofocus = false,
+       searchFieldBorderColor = null,
+       searchFieldBackgroundColor = null,
+       icon = const Icon(Icons.arrow_back_ios, color: Colors.white);
 
   const THeader.search({
     super.key,
@@ -138,16 +138,16 @@ class THeader extends StatefulWidget implements PreferredSizeWidget {
     this.searchAutofocus = false,
     this.searchFieldBorderColor,
     this.searchFieldBackgroundColor,
-  })  : headerType = HeaderType.search,
-        title = '',
-        titleStyle = null,
-        subtitle = null,
-        subtitleStyle = null,
-        suffixAction = null,
-        enableCenterTitle = false,
-        isBackButtonEnabled = true,
-        leadingAvatar = null,
-        icon = const Icon(Icons.arrow_back_ios, color: Colors.white);
+  }) : headerType = HeaderType.search,
+       title = '',
+       titleStyle = null,
+       subtitle = null,
+       subtitleStyle = null,
+       suffixAction = null,
+       enableCenterTitle = false,
+       isBackButtonEnabled = true,
+       leadingAvatar = null,
+       icon = const Icon(Icons.arrow_back_ios, color: Colors.white);
 
   const THeader.brand({
     super.key,
@@ -155,25 +155,25 @@ class THeader extends StatefulWidget implements PreferredSizeWidget {
     this.suffixAction,
     this.backgroundColor,
     this.bottomColor,
-  })  : headerType = HeaderType.brand,
-        title = '',
-        titleStyle = null,
-        isBackButtonEnabled = false,
-        leadingAvatar = null,
-        subtitle = null,
-        subtitleStyle = null,
-        prefixAction = null,
-        enableCenterTitle = false,
-        iconColor = null,
-        hintText = null,
-        onChanged = null,
-        onSubmitted = null,
-        onCleared = null,
-        searchController = null,
-        searchInitialText = null,
-        searchAutofocus = false,
-        searchFieldBorderColor = null,
-        searchFieldBackgroundColor = null;
+  }) : headerType = HeaderType.brand,
+       title = '',
+       titleStyle = null,
+       isBackButtonEnabled = false,
+       leadingAvatar = null,
+       subtitle = null,
+       subtitleStyle = null,
+       prefixAction = null,
+       enableCenterTitle = false,
+       iconColor = null,
+       hintText = null,
+       onChanged = null,
+       onSubmitted = null,
+       onCleared = null,
+       searchController = null,
+       searchInitialText = null,
+       searchAutofocus = false,
+       searchFieldBorderColor = null,
+       searchFieldBackgroundColor = null;
 
   @override
   State<THeader> createState() => _THeaderState();
@@ -190,7 +190,8 @@ class _THeaderState extends State<THeader> {
   @override
   void initState() {
     super.initState();
-    _controller = widget.searchController ??
+    _controller =
+        widget.searchController ??
         TextEditingController(text: widget.searchInitialText);
     _ownsController = widget.searchController == null;
     _isTextNotEmpty = _controller.text.isNotEmpty;
@@ -213,7 +214,8 @@ class _THeaderState extends State<THeader> {
     _controller.removeListener(_handleControllerChanged);
     if (_ownsController) _controller.dispose();
 
-    _controller = widget.searchController ??
+    _controller =
+        widget.searchController ??
         TextEditingController(text: widget.searchInitialText);
     _ownsController = widget.searchController == null;
     _isTextNotEmpty = _controller.text.isNotEmpty;
@@ -241,19 +243,19 @@ class _THeaderState extends State<THeader> {
       elevation: 1,
       leading: widget.isBackButtonEnabled
           ? (widget.prefixAction ??
-              GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 16.0, right: 8.0),
-                  child: SvgPicture.asset(
-                    Assets.svg.chevronLeft,
-                    colorFilter: ColorFilter.mode(
-                      widget.iconColor ?? theme.foreground,
-                      BlendMode.srcIn,
+                GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 16.0, right: 8.0),
+                    child: SvgPicture.asset(
+                      Assets.svg.chevronLeft,
+                      colorFilter: ColorFilter.mode(
+                        widget.iconColor ?? theme.foreground,
+                        BlendMode.srcIn,
+                      ),
                     ),
                   ),
-                ),
-              ))
+                ))
           : null,
       title: _buildHeaderContent(theme),
       actions: widget.suffixAction,
@@ -312,7 +314,8 @@ class _THeaderState extends State<THeader> {
               children: [
                 Text(
                   widget.title,
-                  style: widget.titleStyle ??
+                  style:
+                      widget.titleStyle ??
                       TFontRegular.title3(context)
                           .copyWith(color: theme.foreground),
                   textAlign: TextAlign.center,
@@ -320,7 +323,8 @@ class _THeaderState extends State<THeader> {
                 if (widget.subtitle != null)
                   Text(
                     widget.subtitle!,
-                    style: widget.subtitleStyle ??
+                    style:
+                        widget.subtitleStyle ??
                         TFontRegular.caption2(context)
                             .copyWith(color: theme.mutedForeground),
                     textAlign: TextAlign.center,
@@ -336,7 +340,8 @@ class _THeaderState extends State<THeader> {
   Widget _buildSearchHeader(TTheme theme) {
     final isDarkMode = theme == context.read<TThemeManager>().darkTheme;
     final hasBorder = widget.searchFieldBorderColor != null;
-    final fieldBackgroundColor = widget.searchFieldBackgroundColor ??
+    final fieldBackgroundColor =
+        widget.searchFieldBackgroundColor ??
         (hasBorder ? theme.background : theme.accent);
     return Padding(
       padding: EdgeInsets.only(left: 8.0, right: 16.0),

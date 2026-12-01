@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -18,10 +18,10 @@ class TProgress extends StatelessWidget {
     required this.value,
     this.color,
     this.backgroundColor,
-  })  : type = TProgressType.linear,
-        size = 0,
-        valueColor = null,
-        strokeWidth = 0;
+  }) : type = TProgressType.linear,
+       size = 0,
+       valueColor = null,
+       strokeWidth = 0;
 
   const TProgress.circular({
     super.key,

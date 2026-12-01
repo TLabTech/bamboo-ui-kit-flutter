@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -95,13 +95,11 @@ class _TAccordionState extends State<TAccordion> {
     final theme = context.watch<TThemeManager>().state;
     BoxDecoration? boxDecoration;
     if (widget.enableDecoration) {
-      boxDecoration = widget.decoration ??
+      boxDecoration =
+          widget.decoration ??
           BoxDecoration(
             borderRadius: BorderRadius.circular(8.0),
-            border: Border.all(
-              color: HexColor(gray200),
-              width: 1.0,
-            ),
+            border: Border.all(color: HexColor(gray200), width: 1.0),
             color: theme.background,
           );
     }
@@ -113,12 +111,11 @@ class _TAccordionState extends State<TAccordion> {
         initiallyExpanded: widget.initiallyExpanded,
         collapsedIconColor: theme.foreground,
         iconColor: theme.foreground,
-        shape: const RoundedRectangleBorder(
-          side: BorderSide.none,
-        ),
+        shape: const RoundedRectangleBorder(side: BorderSide.none),
         title: Text(
           widget.title,
-          style: widget.titleStyle ??
+          style:
+              widget.titleStyle ??
               TFontBold.body(context).copyWith(color: theme.foreground),
         ),
         trailing: AnimatedRotation(

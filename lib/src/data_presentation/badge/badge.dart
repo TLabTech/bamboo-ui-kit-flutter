@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -34,33 +34,19 @@ class TBadge extends StatelessWidget {
     Color? borderColor,
     double radius = 8,
   }) : this._(
-          label: label,
-          backgroundColor: backgroundColor,
-          textColor: textColor,
-          borderColor: borderColor,
-          badgeType: TBadgeType.raw,
-          radius: radius,
-        );
+         label: label,
+         backgroundColor: backgroundColor,
+         textColor: textColor,
+         borderColor: borderColor,
+         badgeType: TBadgeType.raw,
+         radius: radius,
+       );
 
-  const TBadge.primary({
-    Key? key,
-    required String label,
-    double radius = 8,
-  }) : this._(
-          label: label,
-          badgeType: TBadgeType.primary,
-          radius: radius,
-        );
+  const TBadge.primary({Key? key, required String label, double radius = 8})
+    : this._(label: label, badgeType: TBadgeType.primary, radius: radius);
 
-  const TBadge.secondary({
-    Key? key,
-    required String label,
-    double radius = 8,
-  }) : this._(
-          label: label,
-          badgeType: TBadgeType.secondary,
-          radius: radius,
-        );
+  const TBadge.secondary({Key? key, required String label, double radius = 8})
+    : this._(label: label, badgeType: TBadgeType.secondary, radius: radius);
 
   const TBadge.outline({
     Key? key,
@@ -69,32 +55,18 @@ class TBadge extends StatelessWidget {
     Color? borderColor,
     double radius = 8,
   }) : this._(
-          label: label,
-          borderColor: borderColor,
-          textColor: textColor,
-          badgeType: TBadgeType.outline,
-          radius: radius,
-        );
+         label: label,
+         borderColor: borderColor,
+         textColor: textColor,
+         badgeType: TBadgeType.outline,
+         radius: radius,
+       );
 
-  const TBadge.destructive({
-    Key? key,
-    required String label,
-    double radius = 8,
-  }) : this._(
-          label: label,
-          badgeType: TBadgeType.destructive,
-          radius: radius,
-        );
+  const TBadge.destructive({Key? key, required String label, double radius = 8})
+    : this._(label: label, badgeType: TBadgeType.destructive, radius: radius);
 
-  const TBadge.general({
-    Key? key,
-    required String label,
-    double radius = 8,
-  }) : this._(
-          label: label,
-          badgeType: TBadgeType.general,
-          radius: radius,
-        );
+  const TBadge.general({Key? key, required String label, double radius = 8})
+    : this._(label: label, badgeType: TBadgeType.general, radius: radius);
 
   /// Private constructor used internally by the named constructors.
   const TBadge._({
@@ -145,28 +117,20 @@ class TBadge extends StatelessWidget {
 
     return IntrinsicWidth(
       child: Container(
-        constraints: const BoxConstraints(
-          minHeight: 22.0,
-          minWidth: 50.0,
-        ),
+        constraints: const BoxConstraints(minHeight: 22.0, minWidth: 50.0),
         padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(radius)),
           color: backgroundColor,
           border: borderColor != null || borderColor != null
-              ? Border.all(
-                  color: borderColor,
-                  width: 1.0,
-                )
+              ? Border.all(color: borderColor, width: 1.0)
               : null,
         ),
         child: Align(
           alignment: Alignment.center,
           child: Text(
             label,
-            style: TFontBold.caption2(context).copyWith(
-              color: textColor,
-            ),
+            style: TFontBold.caption2(context).copyWith(color: textColor),
           ),
         ),
       ),

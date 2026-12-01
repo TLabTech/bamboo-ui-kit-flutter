@@ -1,5 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bamboo_ui_kit/gen/assets.gen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -66,10 +66,12 @@ class TDropdownSearchState<T> extends State<TDropdownSearch<T>> {
   void _search(String query) {
     setState(() {
       _filteredList = widget.list
-          .where((item) => widget
-              .displayText(item)
-              .toLowerCase()
-              .contains(query.toLowerCase()))
+          .where(
+            (item) => widget
+                .displayText(item)
+                .toLowerCase()
+                .contains(query.toLowerCase()),
+          )
           .toList();
       final selected = _valueNotifier.value;
       if (selected != null && !_filteredList.contains(selected)) {
@@ -105,18 +107,18 @@ class TDropdownSearchState<T> extends State<TDropdownSearch<T>> {
                   hint: Text(
                     widget.hint,
                     overflow: TextOverflow.ellipsis,
-                    style: TFontRegular.body(context).copyWith(
-                      color: theme.mutedForeground,
-                    ),
+                    style: TFontRegular.body(context)
+                        .copyWith(color: theme.mutedForeground),
                   ),
                   selectedItemBuilder: (context) => _filteredList
-                      .map((item) => Text(
-                            widget.displayText(item),
-                            overflow: TextOverflow.ellipsis,
-                            style: TFontRegular.body(context).copyWith(
-                              color: theme.foreground,
-                            ),
-                          ))
+                      .map(
+                        (item) => Text(
+                          widget.displayText(item),
+                          overflow: TextOverflow.ellipsis,
+                          style: TFontRegular.body(context)
+                              .copyWith(color: theme.foreground),
+                        ),
+                      )
                       .toList(),
                   items: _filteredList
                       .map(
@@ -127,9 +129,8 @@ class TDropdownSearchState<T> extends State<TDropdownSearch<T>> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             softWrap: true,
-                            style: TFontRegular.body(context).copyWith(
-                              color: theme.foreground,
-                            ),
+                            style: TFontRegular.body(context)
+                                .copyWith(color: theme.foreground),
                           ),
                         ),
                       )

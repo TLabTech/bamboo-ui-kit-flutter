@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class THeaderAction extends StatelessWidget {
   final Widget icon;
@@ -21,10 +21,7 @@ class THeaderAction extends StatelessWidget {
       onTap: onPress,
       onLongPress: onLongPress,
       child: Ink(
-        child: Padding(
-          padding: EdgeInsets.all(8),
-          child: icon,
-        ),
+        child: Padding(padding: EdgeInsets.all(8), child: icon),
       ),
     );
   }

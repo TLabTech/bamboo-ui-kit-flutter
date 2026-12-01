@@ -38,11 +38,11 @@ class TAlert extends StatelessWidget {
     this.icon,
     this.titleStyle,
     this.subtitleStyle,
-  })  : titleColor = null,
-        subtitleColor = null,
-        borderColor = null,
-        backgroundColor = null,
-        alertType = TAlertType.primary;
+  }) : titleColor = null,
+       subtitleColor = null,
+       borderColor = null,
+       backgroundColor = null,
+       alertType = TAlertType.primary;
 
   const TAlert.destructive({
     super.key,
@@ -51,11 +51,11 @@ class TAlert extends StatelessWidget {
     this.icon,
     this.titleStyle,
     this.subtitleStyle,
-  })  : titleColor = null,
-        subtitleColor = null,
-        borderColor = null,
-        backgroundColor = null,
-        alertType = TAlertType.destructive;
+  }) : titleColor = null,
+       subtitleColor = null,
+       borderColor = null,
+       backgroundColor = null,
+       alertType = TAlertType.destructive;
 
   const TAlert.info({
     super.key,
@@ -64,11 +64,11 @@ class TAlert extends StatelessWidget {
     this.icon,
     this.titleStyle,
     this.subtitleStyle,
-  })  : titleColor = null,
-        subtitleColor = null,
-        borderColor = null,
-        backgroundColor = null,
-        alertType = TAlertType.info;
+  }) : titleColor = null,
+       subtitleColor = null,
+       borderColor = null,
+       backgroundColor = null,
+       alertType = TAlertType.info;
 
   @override
   Widget build(BuildContext context) {
@@ -111,10 +111,7 @@ class TAlert extends StatelessWidget {
       decoration: BoxDecoration(
         color: alertBackgroundColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: alertBorderColor,
-          width: 1,
-        ),
+        border: Border.all(color: alertBorderColor, width: 1),
       ),
       child: Row(
         children: [
@@ -134,14 +131,16 @@ class TAlert extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: titleStyle ??
+                  style:
+                      titleStyle ??
                       TFontRegular.body(context)
                           .copyWith(color: alertTitleColor),
                 ),
                 if (subtitle != null)
                   Text(
                     subtitle!,
-                    style: subtitleStyle ??
+                    style:
+                        subtitleStyle ??
                         TFontRegular.footNote(context)
                             .copyWith(color: alertSubtitleColor),
                   ),

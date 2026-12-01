@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../widgets/theme.dart';
@@ -47,8 +47,12 @@ class TButtonGhost extends StatefulWidget {
     this.normalColor,
     this.pressedColor,
     this.loadingColor,
-    this.padding =
-        const EdgeInsets.only(top: 10, bottom: 10, left: 12, right: 12),
+    this.padding = const EdgeInsets.only(
+      top: 10,
+      bottom: 10,
+      left: 12,
+      right: 12,
+    ),
     this.centerContent = true,
     this.minimumSize = const Size(double.infinity, 48),
     this.maximumSize = const Size(double.infinity, 48),
@@ -73,12 +77,16 @@ class TButtonGhost extends StatefulWidget {
     this.minimumSize = const Size(48, 48),
     this.maximumSize = const Size(48, 48),
     this.minFontSize = 12.0,
-    this.padding =
-        const EdgeInsets.only(top: 10, bottom: 10, left: 12, right: 12),
-  })  : child = icon,
-        text = null,
-        suffixIcon = null,
-        prefixIcon = null;
+    this.padding = const EdgeInsets.only(
+      top: 10,
+      bottom: 10,
+      left: 12,
+      right: 12,
+    ),
+  }) : child = icon,
+       text = null,
+       suffixIcon = null,
+       prefixIcon = null;
 
   @override
   State<TButtonGhost> createState() => _TButtonGhostState();
@@ -136,7 +144,8 @@ class _TButtonGhostState extends State<TButtonGhost> {
       onTapCancel: widget.loading ? null : _handleTapCancel,
       child: Container(
         color: Colors.transparent,
-        padding: widget.padding ??
+        padding:
+            widget.padding ??
             const EdgeInsets.only(top: 16, bottom: 16, left: 22, right: 22),
         child: _buildContent(context),
       ),
@@ -157,8 +166,8 @@ class _TButtonGhostState extends State<TButtonGhost> {
         color: widget.loadingColor != null
             ? widget.loadingColor!
             : _isPressed
-                ? (widget.pressedColor ?? theme.primaryPressed)
-                : (widget.normalColor ?? theme.primary),
+            ? (widget.pressedColor ?? theme.primaryPressed)
+            : (widget.normalColor ?? theme.primary),
       ),
     );
 
@@ -190,7 +199,8 @@ class _TButtonGhostState extends State<TButtonGhost> {
             minFontSize: widget.minFontSize,
             stepGranularity: 0.5,
             overflow: TextOverflow.ellipsis,
-            style: widget.textStyle ??
+            style:
+                widget.textStyle ??
                 TFontBold.body(context).copyWith(
                   color: _isPressed
                       ? (widget.pressedColor ?? theme.primaryPressed)
@@ -245,7 +255,8 @@ class _TButtonGhostState extends State<TButtonGhost> {
                 stepGranularity: 0.5,
                 textAlign: hasOnlyText ? TextAlign.center : TextAlign.left,
                 overflow: TextOverflow.ellipsis,
-                style: widget.textStyle ??
+                style:
+                    widget.textStyle ??
                     TFontBold.body(context).copyWith(
                       color: _isPressed
                           ? (widget.pressedColor ?? theme.primaryPressed)

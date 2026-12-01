@@ -18,7 +18,7 @@ import 'package:flutter_bamboo_ui_kit/src/navigation/bottom_navigation/style/nav
 
 ## Usage
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/widgets/bottom_navigation.dart';
 import 'package:flutter_bamboo_ui_kit/src/navigation/bottom_navigation/item/bottom_navigation_item.dart';
 import 'package:flutter_bamboo_ui_kit/src/navigation/bottom_navigation/style/navbar_style.dart';

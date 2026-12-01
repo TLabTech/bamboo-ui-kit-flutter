@@ -1,20 +1,137 @@
+# CI for the Bamboo UI kit.
+#
+#   verify          analyze, tests and a migration guard, on every branch and tag
+#   mirror_to_github pushes branches and tags to GitHub (tool/mirror_github.sh)
+#
+# Both jobs share one stage on purpose: the GitHub mirror is a backup of this
+# repository and must keep running even when a test fails.
 stages:
-  - mirror
+  - ci
 
-mirror_to_github:
+# Branch/tag pipelines only: a merge request pipeline would mirror the same
+# commit a second time. Relax this rule only when MR pipelines need their own
+# jobs; the verify job already runs on every branch push.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - when: always
+
+verify:
+  stage: ci
+
+  # Flutter comes from a public image pinned by digest, so CI never downloads an
+  # SDK and the toolchain cannot drift without a commit. The image already ships
+  # git/unzip/curl and pre-configures `safe.directory` for Flutter. To bump
+  # Flutter, edit BOTH this digest and .fvmrc together; the check in before_script
+  # fails loudly if they ever disagree.
   image:
-    name: alpine/git
+    name: forthecommunity/flutter@sha256:4a069af52cf153184b29443faa6a8e20c14be570eb910dab58bc61f675c93c2a
     entrypoint: [""]
 
-  stage: mirror
+  # The shared pool also contains a shell runner whose disk fills up, and the
+  # shell executor ignores `image:` (so flutter would not be present there).
+  # Uncomment and set the tag of a healthy docker runner if this job ever lands
+  # on the shell runner (the before_script guard will say so):
+  # tags:
+  #   - docker
+
+  timeout: 30m
+  interruptible: true
+
+  # The root pubspec.lock is not tracked (library convention), so the key is
+  # static: a dependency bump still re-resolves, it just re-downloads that change.
+  cache:
+    key: "pub-cache-3.50.1"
+    paths:
+      - .pub-cache/
+
+  variables:
+    GIT_DEPTH: "1"
+    PUB_CACHE: "$CI_PROJECT_DIR/.pub-cache"
 
   before_script:
-    - git config --global credential.helper store
-    - echo "https://oauth2:${GITHUB_TOKEN}@github.com" > ~/.git-credentials
+    # A shell runner (which ignores `image:`) has no flutter; surface that clearly
+    # instead of failing later with a confusing "flutter: command not found".
+    - 'command -v flutter >/dev/null 2>&1 || { echo "ERROR: flutter not found — this job needs a docker runner with image support (see the tags note above)"; exit 1; }'
+    - |
+      IMAGE_VERSION=$(flutter --version 2>&1 | grep -oE 'Flutter [0-9]+\.[0-9]+\.[0-9]+' | awk '{print $2}' | head -n1)
+      PINNED=$(sed -n 's/.*"flutter"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' .fvmrc | head -n1)
+      echo "Flutter: image=$IMAGE_VERSION  pinned(.fvmrc)=$PINNED"
+      [ -n "$IMAGE_VERSION" ] && [ "$IMAGE_VERSION" = "$PINNED" ] \
+        || { echo "ERROR: image Flutter != .fvmrc — bump the digest above and .fvmrc together"; exit 1; }
 
   script:
-    - git remote remove github 2>/dev/null || true
-    - git remote add github "https://github.com/TLabTech/bamboo-ui-kit-flutter.git"
-    - git fetch origin --prune
-    - git push github +refs/remotes/origin/*:refs/heads/* --prune --force
-    - git push github --tags --force
+    # Regression guard: the migration to material_ui is easy to undo by accident,
+    # and one flutter/material import pulls 30+ packages back in.
+    - |
+      if git grep -n "package:flutter/material.dart" -- "*.dart"; then
+        echo "error: import package:material_ui/material_ui.dart instead of flutter/material" >&2
+        exit 1
+      fi
+    # Resolve packages BEFORE formatting. `dart format` reads the language version
+    # from package_config.json; with no `pub get` it falls back to a newer default
+    # and reformats 41 already-formatted files (which failed the first CI run).
+    - flutter pub get
+    - (cd example && flutter pub get)
+    # Generated files (lib/gen, example/lib/gen) are left alone on purpose.
+    - dart format --output=none --set-exit-if-changed $(git ls-files '*.dart' | grep -v '/gen/')
+    # The 26 info + 4 warning findings are pre-existing; only errors fail the job.
+    - flutter analyze --no-fatal-infos --no-fatal-warnings
+    - flutter test
+    - (cd example && flutter test)
+
+# Mirrors every branch and tag of this GitLab project to GitHub.
+#
+# The mirror logic lives in tool/mirror_github.sh so it can be run by hand when
+# CI is unavailable; this job only supplies the runner, the schedule and the token.
+#
+# Required CI/CD variable (Settings > CI/CD > Variables):
+#   GITHUB_TOKEN   masked, NOT protected unless every mirrored branch is protected
+#                  GitHub fine-grained PAT with "Contents: Read and write" on
+#                  TLabTech/bamboo-ui-kit-flutter
+mirror_to_github:
+  stage: ci
+
+  # Pinned by digest: a floating tag makes CI drift without a commit.
+  # 27279f4... is the image the mirror last ran successfully on.
+  image:
+    name: alpine/git@sha256:27279f417b0d0f6267fe22468fb12ecc2dd84783e6b44a6642d1c31f61e174b7
+    entrypoint: [""]
+
+  # The shared pool also contains a shell runner whose disk fills up, and the
+  # shell executor ignores `image:` (so this image is not even used there).
+  # Uncomment and set the tag of a healthy docker runner to stop landing on it:
+  # tags:
+  #   - docker
+
+  # Mirror on release-relevant refs only. Merge request pipelines are excluded by
+  # the workflow rule below, so the same commit is never mirrored twice.
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == "develop"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+  # Two force-pushes must never interleave.
+  resource_group: github-mirror
+  timeout: 15m
+  interruptible: true
+
+  # Retry runner-level breakage instead of failing the pipeline for it.
+  # Only long-standing failure reasons are listed: `stuck_or_timeout` is a
+  # newer name that older GitLab servers reject as an unknown value.
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - scheduler_failure
+      - api_failure
+
+  variables:
+    # Pushing refs taken from a shallow clone is rejected with
+    # "shallow update not allowed"; this repository is small, clone fully.
+    GIT_DEPTH: "0"
+
+  script:
+    - sh tool/mirror_github.sh

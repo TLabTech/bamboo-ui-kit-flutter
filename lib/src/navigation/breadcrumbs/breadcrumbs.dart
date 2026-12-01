@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -14,14 +14,18 @@ class TBreadcrumbs extends StatelessWidget {
     super.key,
     required this.items,
     this.maxVisibleItems = 10,
-    this.separator =
-        const Icon(Icons.chevron_right, size: 16, color: Colors.grey),
+    this.separator = const Icon(
+      Icons.chevron_right,
+      size: 16,
+      color: Colors.grey,
+    ),
     this.direction = BreadcrumbDirection.left,
   }) {
     for (final item in items) {
       if (item.label == null && item.icon == null) {
         throw ArgumentError(
-            "Each BreadcrumbItem must have at least a label or an icon.");
+          "Each BreadcrumbItem must have at least a label or an icon.",
+        );
       }
     }
   }
@@ -38,11 +42,14 @@ class TBreadcrumbs extends StatelessWidget {
       displayedItems = _buildItems(context, items);
     } else {
       displayedItems.add(_buildSingleItem(context, items.first));
-      displayedItems
-          .add(Text("...", style: TextStyle(color: theme.foreground)));
+      displayedItems.add(
+        Text("...", style: TextStyle(color: theme.foreground)),
+      );
       displayedItems.addAll(
         _buildItems(
-            context, items.sublist(items.length - (maxVisibleItems - 2))),
+          context,
+          items.sublist(items.length - (maxVisibleItems - 2)),
+        ),
       );
     }
 
@@ -68,12 +75,15 @@ class TBreadcrumbs extends StatelessWidget {
   List<Widget> _buildItems(BuildContext context, List<TBreadcrumbItem> items) {
     return [
       for (int i = 0; i < items.length; i++)
-        _buildSingleItem(context, items[i], isActive: i == items.length - 1)
+        _buildSingleItem(context, items[i], isActive: i == items.length - 1),
     ];
   }
 
-  Widget _buildSingleItem(BuildContext context, TBreadcrumbItem item,
-      {bool isActive = false}) {
+  Widget _buildSingleItem(
+    BuildContext context,
+    TBreadcrumbItem item, {
+    bool isActive = false,
+  }) {
     final theme = context.watch<TThemeManager>().state;
     return GestureDetector(
       onTap: item.onTap,

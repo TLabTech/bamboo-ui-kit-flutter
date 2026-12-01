@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../widgets/theme.dart';
@@ -41,8 +41,12 @@ class TButtonOutline extends StatefulWidget {
     this.borderRadius = 8,
     this.borderColor,
     this.loadingColor,
-    this.padding =
-        const EdgeInsets.only(top: 10, bottom: 10, left: 12, right: 12),
+    this.padding = const EdgeInsets.only(
+      top: 10,
+      bottom: 10,
+      left: 12,
+      right: 12,
+    ),
     this.textStyle,
     this.suffixIcon,
     this.prefixIcon,
@@ -67,8 +71,12 @@ class TButtonOutline extends StatefulWidget {
     this.borderRadius = 8,
     this.borderColor,
     this.loadingColor,
-    this.padding =
-        const EdgeInsets.only(top: 10, bottom: 10, left: 12, right: 12),
+    this.padding = const EdgeInsets.only(
+      top: 10,
+      bottom: 10,
+      left: 12,
+      right: 12,
+    ),
     this.textStyle,
     this.loading = false,
     this.loadingPosition = TButtonLoadingPosition.leading,
@@ -78,10 +86,10 @@ class TButtonOutline extends StatefulWidget {
     this.maximumSize = const Size(48, 48),
     this.minFontSize = 12.0,
     this.centerContent = true,
-  })  : child = icon,
-        text = null,
-        suffixIcon = null,
-        prefixIcon = null;
+  }) : child = icon,
+       text = null,
+       suffixIcon = null,
+       prefixIcon = null;
 
   @override
   State<TButtonOutline> createState() => _TButtonOutlineState();
@@ -215,7 +223,8 @@ class _TButtonOutlineState extends State<TButtonOutline> {
             minFontSize: widget.minFontSize,
             stepGranularity: 0.5,
             overflow: TextOverflow.ellipsis,
-            style: widget.textStyle ??
+            style:
+                widget.textStyle ??
                 TFontBold.body(context).copyWith(color: currentTextColor),
           )
         : null;
@@ -265,7 +274,8 @@ class _TButtonOutlineState extends State<TButtonOutline> {
                 minFontSize: widget.minFontSize,
                 textAlign: hasOnlyText ? TextAlign.center : TextAlign.left,
                 overflow: TextOverflow.ellipsis,
-                style: widget.textStyle ??
+                style:
+                    widget.textStyle ??
                     TFontBold.body(context).copyWith(color: currentTextColor),
               ),
             ),

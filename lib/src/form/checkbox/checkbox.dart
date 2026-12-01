@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -54,8 +54,9 @@ class _TCheckBoxState extends State<TCheckBox> {
     final theme = context.watch<TThemeManager>().state;
 
     final bool hasContent = widget.label != null || widget.description != null;
-    final CrossAxisAlignment rowAlignment =
-        hasContent ? CrossAxisAlignment.start : CrossAxisAlignment.center;
+    final CrossAxisAlignment rowAlignment = hasContent
+        ? CrossAxisAlignment.start
+        : CrossAxisAlignment.center;
 
     return GestureDetector(
       onTap: () {
@@ -78,16 +79,16 @@ class _TCheckBoxState extends State<TCheckBox> {
             decoration: BoxDecoration(
               color: widget.isEnabled
                   ? _isChecked
-                      ? widget.isError
-                          ? theme.destructive
-                          : widget.activeColor
-                      : widget.inactiveColor
+                        ? widget.isError
+                              ? theme.destructive
+                              : widget.activeColor
+                        : widget.inactiveColor
                   : widget.inactiveColor,
               border: Border.all(
                 color: widget.isEnabled
                     ? _isChecked
-                        ? widget.borderColor ?? Colors.transparent
-                        : theme.border
+                          ? widget.borderColor ?? Colors.transparent
+                          : theme.border
                     : theme.border,
                 width: widget.borderColor == null ? 0 : 1,
               ),
@@ -95,12 +96,12 @@ class _TCheckBoxState extends State<TCheckBox> {
             ),
             child: widget.isEnabled
                 ? _isChecked
-                    ? Icon(
-                        Icons.check,
-                        color: theme.primaryForeground,
-                        size: 10,
-                      )
-                    : null
+                      ? Icon(
+                          Icons.check,
+                          color: theme.primaryForeground,
+                          size: 10,
+                        )
+                      : null
                 : null,
           ),
           const SizedBox(width: 12),
@@ -117,8 +118,8 @@ class _TCheckBoxState extends State<TCheckBox> {
                   color: widget.isError
                       ? theme.destructive
                       : !widget.isEnabled
-                          ? theme.mutedForeground
-                          : theme.foreground,
+                      ? theme.mutedForeground
+                      : theme.foreground,
                 ),
               ),
               Visibility(
@@ -142,9 +143,8 @@ class _TCheckBoxState extends State<TCheckBox> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   softWrap: true,
-                  style: TFontRegular.footNote(context).copyWith(
-                    color: theme.destructive,
-                  ),
+                  style: TFontRegular.footNote(context)
+                      .copyWith(color: theme.destructive),
                 ),
               ),
             ],
