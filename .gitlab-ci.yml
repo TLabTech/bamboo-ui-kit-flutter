@@ -19,38 +19,47 @@ workflow:
 
 verify:
   stage: ci
-  image: debian:bookworm-slim
+
+  # Flutter comes from a public image pinned by digest, so CI never downloads an
+  # SDK and the toolchain cannot drift without a commit. The image already ships
+  # git/unzip/curl and pre-configures `safe.directory` for Flutter. To bump
+  # Flutter, edit BOTH this digest and .fvmrc together; the check in before_script
+  # fails loudly if they ever disagree.
+  image:
+    name: forthecommunity/flutter@sha256:4a069af52cf153184b29443faa6a8e20c14be570eb910dab58bc61f675c93c2a
+    entrypoint: [""]
+
+  # The shared pool also contains a shell runner whose disk fills up, and the
+  # shell executor ignores `image:` (so flutter would not be present there).
+  # Uncomment and set the tag of a healthy docker runner if this job ever lands
+  # on the shell runner (the before_script guard will say so):
+  # tags:
+  #   - docker
+
   timeout: 30m
   interruptible: true
 
-  # No public Flutter image ships 3.50.1 yet (cirruslabs stops at 3.44.0), so the
-  # SDK is downloaded once and cached. Keep FLUTTER_VERSION in sync with .fvmrc.
+  # The root pubspec.lock is not tracked (library convention), so the key is
+  # static: a dependency bump still re-resolves, it just re-downloads that change.
   cache:
-    key: "flutter-sdk-3.50.1"
+    key: "pub-cache-3.50.1"
     paths:
-      - .flutter-sdk/
       - .pub-cache/
 
   variables:
     GIT_DEPTH: "1"
-    FLUTTER_VERSION: "3.50.1"
-    FLUTTER_HOME: "$CI_PROJECT_DIR/.flutter-sdk"
     PUB_CACHE: "$CI_PROJECT_DIR/.pub-cache"
 
   before_script:
-    - apt-get update -qq
-    - apt-get install -y -qq --no-install-recommends ca-certificates curl git libglib2.0-0 libstdc++6 unzip which xz-utils zip > /dev/null
+    # A shell runner (which ignores `image:`) has no flutter; surface that clearly
+    # instead of failing later with a confusing "flutter: command not found".
+    - 'command -v flutter >/dev/null 2>&1 || { echo "ERROR: flutter not found — this job needs a docker runner with image support (see the tags note above)"; exit 1; }'
     - |
-      if [ ! -x "$FLUTTER_HOME/bin/flutter" ]; then
-        echo "installing Flutter ${FLUTTER_VERSION}"
-        curl -fsSL "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" -o /tmp/flutter.tar.xz
-        tar -xJf /tmp/flutter.tar.xz -C /tmp
-        mv /tmp/flutter "$FLUTTER_HOME"
-        rm -f /tmp/flutter.tar.xz
-      fi
-    - export PATH="$FLUTTER_HOME/bin:$PATH"
-    - git config --global --add safe.directory "$FLUTTER_HOME"
-    - flutter --version
+      IMAGE_VERSION=$(flutter --version 2>&1 | grep -oE 'Flutter [0-9]+\.[0-9]+\.[0-9]+' | awk '{print $2}' | head -n1)
+      PINNED=$(sed -n 's/.*"flutter"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' .fvmrc | head -n1)
+      echo "Flutter: image=$IMAGE_VERSION  pinned(.fvmrc)=$PINNED"
+      [ -n "$IMAGE_VERSION" ] && [ "$IMAGE_VERSION" = "$PINNED" ] \
+        || { echo "ERROR: image Flutter != .fvmrc — bump the digest above and .fvmrc together"; exit 1; }
 
   script:
     # Regression guard: the migration to material_ui is easy to undo by accident,
