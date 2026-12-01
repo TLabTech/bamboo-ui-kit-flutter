@@ -8,9 +8,21 @@ mirror_to_github:
 
   stage: mirror
 
+  # Fail fast instead of hanging on a credential prompt.
+  variables:
+    GIT_TERMINAL_PROMPT: "0"
+
   before_script:
+    - |
+      if [ -z "${GITHUB_TOKEN}" ]; then
+        echo "GITHUB_TOKEN is empty or not visible to this pipeline."
+        echo "Set it in Settings > CI/CD > Variables as a masked, unprotected variable."
+        echo "It must be a GitHub PAT with 'Contents: Read and write' on TLabTech/bamboo-ui-kit-flutter."
+        exit 1
+      fi
     - git config --global credential.helper store
-    - echo "https://oauth2:${GITHUB_TOKEN}@github.com" > ~/.git-credentials
+    # x-access-token is the username GitHub accepts for both classic and fine-grained PATs.
+    - echo "https://x-access-token:${GITHUB_TOKEN}@github.com" > ~/.git-credentials
 
   script:
     - git remote remove github 2>/dev/null || true
