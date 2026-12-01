@@ -42,3 +42,5 @@ lib/graphify-out/memory/
 lib/graphify-out/.graphify_*
 lib/graphify-out/.vocab.txt
 lib/graphify-out/cost.json
+# Raw CI log captured by hand while debugging the verify job.
+doc/verify_log
