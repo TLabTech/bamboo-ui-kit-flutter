@@ -42,11 +42,12 @@ mirror_to_github:
   interruptible: true
 
   # Retry runner-level breakage instead of failing the pipeline for it.
+  # Only long-standing failure reasons are listed: `stuck_or_timeout` is a
+  # newer name that older GitLab servers reject as an unknown value.
   retry:
     max: 2
     when:
       - runner_system_failure
-      - stuck_or_timeout
       - scheduler_failure
       - api_failure
 
