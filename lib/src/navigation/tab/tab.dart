@@ -32,20 +32,53 @@ class TTabs extends StatefulWidget {
 
 class _TTabsState extends State<TTabs> {
   int selectedIndex = 0;
+  Animation<double>? _animation;
 
   @override
   void initState() {
     super.initState();
     selectedIndex = widget.initialIndex;
+    _attachAnimationListener();
+  }
 
-    widget.controller.animation!.addListener(() {
-      final newIndex = widget.controller.animation!.value.round();
-      if (newIndex != selectedIndex) {
-        setState(() {
-          selectedIndex = newIndex;
-        });
-      }
-    });
+  @override
+  void didUpdateWidget(TTabs oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      _detachAnimationListener();
+      _attachAnimationListener();
+    }
+  }
+
+  @override
+  void dispose() {
+    _detachAnimationListener();
+    super.dispose();
+  }
+
+  void _attachAnimationListener() {
+    _animation = widget.controller.animation;
+    _animation?.addListener(_handleAnimationTick);
+  }
+
+  void _detachAnimationListener() {
+    _animation?.removeListener(_handleAnimationTick);
+    _animation = null;
+  }
+
+  void _handleAnimationTick() {
+    final animation = _animation;
+    if (!mounted || animation == null) {
+      return;
+    }
+    final newIndex = animation.value.round();
+    if (newIndex != selectedIndex &&
+        newIndex >= 0 &&
+        newIndex < widget.tabs.length) {
+      setState(() {
+        selectedIndex = newIndex;
+      });
+    }
   }
 
   @override
