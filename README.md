@@ -77,7 +77,7 @@ The kit now builds on [`material_ui`](https://pub.dev/packages/material_ui) inst
 3. Build the app with the `material_ui` `MaterialApp` shown above.
 4. Upgrade the Material-based packages, because older versions still import `flutter/material`:
    `dropdown_button2 ^4.0.0`, `persistent_bottom_nav_bar_v2 ^7.0.0`,
-   `syncfusion_flutter_charts ^35.2.13`, `table_calendar ^4.0.0-dev.1`.
+   `syncfusion_flutter_charts ^36.1.30`, `table_calendar ^4.0.0-dev.1`.
 
 **Mixing with packages that still use `flutter/material`.** If any dependency has not migrated
 yet, wrap its subtree in a bridge. Without one, those widgets throw `No Material widget found`

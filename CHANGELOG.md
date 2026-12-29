@@ -13,7 +13,7 @@
 - Major dependency bumps:
   - `dropdown_button2` `^3.1.0` → `^4.0.0`
   - `persistent_bottom_nav_bar_v2` `^6.3.2` → `^7.0.0`
-  - `syncfusion_flutter_charts` `^33.2.12` → `^35.2.13`
+  - `syncfusion_flutter_charts` `^33.2.12` → `^36.1.30`
   - `table_calendar` `^3.1.3` → `^4.0.0-dev.1`
 
 ### Changed
@@ -27,6 +27,8 @@
 - `example`: upgraded the Android toolchain to Gradle 9.5.0, AGP 9.3.1, and Kotlin 2.4.20 so it builds
   on Flutter 3.50.1.
 - `example`: removed the unused `forui` dependency, which still depends on `flutter/material`.
+- `example`: upgraded `flutter_secure_storage` `^9.2.4` → `^11.2.0` and `cupertino_icons`
+  `^1.0.8` → `^2.0.0`.
 - Applied the Dart 3.14 tall-style formatter (formatting only, no semantic changes).
 
 ### Added

@@ -8,7 +8,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// Dependencies yang diperlukan:
 /// ```yaml
 /// dependencies:
-///   flutter_secure_storage: ^9.0.0
+///   flutter_secure_storage: ^11.2.0
 /// ```
 class SecureStorageService {
   static const String _tokenKey = 'auth_token';
