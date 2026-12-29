@@ -25,6 +25,9 @@ class TCalendar extends StatefulWidget {
   final int? maxWorkingDays;
   final bool Function(DateTime)? selectableDayPredicate;
 
+  /// Days counted toward [maxWorkingDays]; Monday-Friday when null.
+  final bool Function(DateTime)? workingDayPredicate;
+
   const TCalendar({
     super.key,
     this.events = const [],
@@ -36,6 +39,7 @@ class TCalendar extends StatefulWidget {
     required this.lastDay,
     this.maxRangeLength,
     this.maxWorkingDays,
+    this.workingDayPredicate,
     this.selectableDayPredicate,
   });
 
@@ -84,14 +88,19 @@ class TCalendarState extends State<TCalendar> {
     return range;
   }
 
+  bool _isWorkingDay(DateTime date) {
+    final predicate = widget.workingDayPredicate;
+    if (predicate != null) return predicate(date);
+    return date.weekday >= DateTime.monday && date.weekday <= DateTime.friday;
+  }
+
   int _countWorkingDays(DateTime start, DateTime end) {
     int count = 0;
     var current = DateTime(start.year, start.month, start.day);
     final endDate = DateTime(end.year, end.month, end.day);
 
     while (!current.isAfter(endDate)) {
-      if (current.weekday >= DateTime.monday &&
-          current.weekday <= DateTime.friday) {
+      if (_isWorkingDay(current)) {
         count++;
       }
       current = current.add(const Duration(days: 1));
@@ -111,8 +120,7 @@ class TCalendarState extends State<TCalendar> {
     final originalEnd = DateTime(end.year, end.month, end.day);
 
     while (!current.isAfter(originalEnd)) {
-      if (current.weekday >= DateTime.monday &&
-          current.weekday <= DateTime.friday) {
+      if (_isWorkingDay(current)) {
         workingDayCount++;
         if (workingDayCount >= maxWorkingDays) {
           return current;

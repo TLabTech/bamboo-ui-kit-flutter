@@ -9,6 +9,7 @@ Features
 - Event markers and event tap callback using [`EventData`](../../lib/src/form/calendar/event_data.dart).
 - Programmatic control through a `GlobalKey<TCalendarState>`: jump/animate and select dates.
 - Range limits: max calendar days (`maxRangeLength`) and max working days (`maxWorkingDays`).
+- Custom working-day definitions via `workingDayPredicate` (defaults to Monday–Friday).
 - Date disabling via `selectableDayPredicate` — any date for which the predicate returns `false` is dimmed and cannot be selected.
 - Year/month navigation with compact month & year pickers.
 
@@ -118,5 +119,27 @@ TCalendar(
   lastDay: DateTime(2030, 1, 2),
   selectionMode: SelectionMode.single,
   selectableDayPredicate: (day) => !day.isAfter(DateTime.now().add(Duration(days: 2))),
+)
+```
+
+### Working-day predicate
+
+By default `maxWorkingDays` counts Monday–Friday. Use `workingDayPredicate`
+to exclude holidays or define a different working week; days it rejects are
+not counted toward the limit.
+
+```dart
+final holidays = {DateTime(2027, 1, 5)};
+
+TCalendar(
+  firstDay: DateTime(2027, 1, 1),
+  lastDay: DateTime(2027, 12, 31),
+  selectionMode: SelectionMode.range,
+  maxWorkingDays: remainingLeave,
+  workingDayPredicate: (day) =>
+      day.weekday != DateTime.saturday &&
+      day.weekday != DateTime.sunday &&
+      !holidays.contains(day),
+  selectableDayPredicate: (day) => /* quota & availability checks */ true,
 )
 ```
