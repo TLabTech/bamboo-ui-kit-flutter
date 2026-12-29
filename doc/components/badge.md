@@ -1,81 +1,133 @@
 # Badge
 
-Overview
-- TBadge is a compact, themable label component for highlighting status, categories, or small pieces of metadata. Use it where you need visual tags such as primary/secondary labels, outlined chips, destructive warnings, or general badges.
+## Overview
 
-Features
-- Multiple predefined styles: primary, secondary, outline, destructive, and general.
-- Small, intrinsic sizing with configurable corner radius.
-- Theme-aware colors via TThemeManager and TFont helpers.
-- Simple named constructors for common variants.
-- Supports color overrides for background, text, and border.
-- Optional `leading` widget rendered beside the label (for example an icon).
+`TBadge` is a compact label for statuses, categories, counts, or metadata. Named constructors map
+to the design system's semantic styles.
 
-## 📦 Import
+## Features
+
+- Variants: raw, primary, secondary, outline, destructive, and general.
+- Optional leading widget (icon or dot).
+- Configurable corner radius and color overrides.
+- Theme-aware colors via `TThemeManager` and `TFontRegular`.
+
+## When to Use
+
+- Use for short labels such as "New", "Pending", "Draft", or "3 items".
+- Use `TBadge.destructive` for warnings/errors and `TBadge.outline` for neutral metadata.
+- Avoid using a badge as a button; pair it with a real action control if it must be tappable.
+- Avoid long sentences inside a badge; use [TAlert](alert.md) for messages.
+
+## Import
 
 ```dart
 import 'package:flutter_bamboo_ui_kit/core.dart';
+import 'package:material_ui/material_ui.dart';
 ```
+
+> Snippets assume `context` is a `BuildContext` inside `build()` and `theme` is
+> `TThemeProvider.of(context)`. See [Documentation index](../README.md#read-this-first-humans-and-ai).
 
 ## Usage Example
+
 ```dart
-// Simple primary badge inside a container
 TBadge.primary(
-  label: "Badge",
+  label: 'Approved',
+  leading: const Icon(Icons.check, size: 10),
 );
 ```
 
-UI Preview
+## API
 
-![Badge Preview](../assets/badge/badge_preview.gif)
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `String` | required | Text shown inside the badge. |
+| `leading` | `Widget?` | `null` | Optional widget before the label. |
+| `backgroundColor` | `Color?` | variant color | Background color override (raw constructor). |
+| `textColor` | `Color?` | variant color | Label color override. |
+| `borderColor` | `Color?` | variant color | Border color override. |
+| `radius` | `double` | `8` | Corner radius. |
 
-## Variant
+Named constructors:
 
-### Secondary badge
+- `TBadge(...)` — raw style; supply any colors you need.
+- `TBadge.primary(...)` — primary emphasis.
+- `TBadge.secondary(...)` — secondary emphasis.
+- `TBadge.outline(...)` — outlined metadata; accepts `textColor`/`borderColor`.
+- `TBadge.destructive(...)` — error/warning emphasis.
+- `TBadge.general(...)` — general metadata.
+
+## Variants
+
+### Secondary
+
 ```dart
-TBadge.secondary(
-  label: "Badge",
-);
+TBadge.secondary(label: 'In review');
 ```
 
-### Outline badge
+### Outline
+
 ```dart
-TBadge.outline(
-  label: "Badge",
-);
+TBadge.outline(label: 'Draft');
 ```
 
-### Destructive badge
+### Destructive
+
 ```dart
-TBadge.destructive(
-  label: "Badge",
-);
+TBadge.destructive(label: 'Overdue');
 ```
 
-### General badge
+### General
+
 ```dart
-TBadge.general(
-  label: "Badge",
-);
+TBadge.general(label: 'Beta');
 ```
 
 ### Custom colors and radius
+
 ```dart
 TBadge(
-  label: "Custom",
-  backgroundColor: Colors.purple.shade50,
-  textColor: Colors.purple,
-  borderColor: Colors.purple.shade200,
+  label: 'Custom',
+  backgroundColor: theme.accent,
+  textColor: theme.accentForeground,
+  borderColor: theme.border,
   radius: 12,
 );
 ```
 
-### Badge with leading icon
+### Leading icon
+
 ```dart
 TBadge(
-  label: "GA approval",
+  label: 'GA approval',
   leading: Icon(Icons.check, size: 10),
-  backgroundColor: HexColor(amberBg),
-  textColor: HexColor(amber),
+  backgroundColor: theme.warningForeground,
+  textColor: theme.warning,
+  borderColor: theme.warning,
 );
 ```
+
+## Behavior & States
+
+- **Static**: non-interactive; the parent handles any tap behavior.
+- **Intrinsic width**: sizes to its label and leading widget; wrap or constrain it in Row layouts.
+- **Semantic style**: named constructors map to theme tokens and do not respond to disabled state.
+
+## Accessibility
+
+- The label is read by screen readers; keep it descriptive ("Overdue", not just "!").
+- Pair the leading icon with meaningful label text; icons are not labeled by the badge itself.
+- Check contrast when overriding `backgroundColor`/`textColor` manually.
+
+## Related Components
+
+- [Alert](alert.md) — inline messages and notifications.
+- [Button](button.md) — interactive actions.
+- [Avatar](avatar.md) — user imagery with notification counts.
+- [Tile](tile.md) — list rows that may display value text or trailing badges.
+
+## UI Preview
+
+Run `example/lib/data_presentation/badge_screen.dart`. No preview GIF is committed under
+`doc/assets/badge/` yet.

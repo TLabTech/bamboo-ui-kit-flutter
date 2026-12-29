@@ -1,140 +1,114 @@
 # Accordion
 
-Overview
-- A customizable collapsible panel (accordion) for grouping content. Use TAccordion to hide or reveal related UI, show nested sections, or create compact settings and details panels with animated expansion and theme-aware styling.
+## Overview
 
-Features
-- Expand/collapse with animated rotation for the trailing icon.
-- Custom title text style and optional trailing widget.
-- Optional decoration (border, background) via enableDecoration / decoration.
-- Control initial state with initiallyExpanded.
-- Optional divider below content with customizable color and thickness.
-- Supports nesting (accordion inside accordion) for hierarchical content.
-- Uses TThemeManager and TFont helpers for consistent theming.
+`TAccordion` is a collapsible panel for hiding or revealing related content, such as advanced
+settings, FAQs, or nested detail sections.
 
-## 📦 Import
+## Features
+
+- Expand/collapse with animated rotation of the default trailing chevron.
+- Optional custom `trailing` widget and `titleStyle`.
+- Optional border/decoration via `enableDecoration`, `decoration`, `borderColor`, and `borderWidth`.
+- Optional divider between content and the next section (`showDivider`).
+- Supports nesting accordions for hierarchical content.
+- Theme-aware through `TThemeManager` and `TFontRegular`/`TFontBold`.
+
+## When to Use
+
+- Use for secondary content that does not need to be visible at all times.
+- Use to group long forms or settings into sections.
+- Avoid using multiple nested accordions when a [Tile group](tile_group.md) or dedicated screen
+  would be clearer.
+
+## Import
 
 ```dart
 import 'package:flutter_bamboo_ui_kit/core.dart';
 ```
 
+> Snippets assume `context` is a `BuildContext` inside `build()` and `theme` is
+> `TThemeProvider.of(context)`. See [Documentation index](../README.md#read-this-first-humans-and-ai).
+
 ## Usage Example
+
 ```dart
 TAccordion(
-  title: "Default",
-  titleStyle: TFontBold.headline(context),
+  title: 'Shipping details',
+  initiallyExpanded: true,
   showDivider: false,
-  initiallyExpanded: true,
-  trailing: SvgPicture.asset(
-    Assets.svg.chevronDown,
-    colorFilter: ColorFilter.mode(
-      isDarkMode ? Colors.white : Colors.black,
-      BlendMode.srcIn,
-    ),
-  ),
-  child: Container(
-    width: MediaQuery.of(context).size.width,
-    padding: EdgeInsets.all(0),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(12),
-      border: Border.all(
-        color: HexColor(gray300),
-      ),
-    ),
-    child: Column(
-      spacing: 8,
-      children: [
-        TAccordion(
-          title: "Lorem ipsum dolor sit amet",
-          initiallyExpanded: true,
-          trailing: SvgPicture.asset(
-            Assets.svg.chevronDown,
-            colorFilter: ColorFilter.mode(
-              isDarkMode ? Colors.white : Colors.black,
-              BlendMode.srcIn,
-            ),
-          ),
-          child: Text(
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
-            style: TFontRegular.footNote(context).copyWith(
-              color: HexColor(gray500),
-            ),
-          ),
-        ),
-        TAccordion(
-          title: "Another item",
-          initiallyExpanded: true,
-          trailing: SvgPicture.asset(
-            Assets.svg.chevronDown,
-            colorFilter: ColorFilter.mode(
-              isDarkMode ? Colors.white : Colors.black,
-              BlendMode.srcIn,
-            ),
-          ),
-          child: Text(
-            'Additional content for the second accordion item.',
-            style: TFontRegular.footNote(context).copyWith(
-              color: HexColor(gray500),
-            ),
-          ),
-        ),
-        // Add more nested items as needed...
-      ],
-    ),
-  ),
-)
-```
-
-UI Preview
-
-![Accordion Preview](../assets/accordion/accordion_preview.gif)
-
-## Additional Usage Examples
-
-### Basic accordion
-```dart
-TAccordion(
-  title: "Order Details",
-  child: Column(
-    children: [
-      Text("Order ID: 12345"),
-      Text("Status: Shipped"),
-    ],
-  ),
-  initiallyExpanded: false,
-)
-```
-
-### Accordion with decoration and custom divider
-```dart
-TAccordion(
-  title: "Profile",
-  enableDecoration: true,
-  decoration: BoxDecoration(
-    color: Colors.white,
-    borderRadius: BorderRadius.circular(8),
-    border: Border.all(color: Colors.grey.shade200),
-  ),
-  borderColor: Colors.grey.shade300,
-  borderWidth: 1.0,
-  showDivider: true,
-  trailing: Icon(Icons.expand_more),
+  titleStyle: TFontBold.headline(context),
   child: Padding(
-    padding: const EdgeInsets.all(12.0),
-    child: Text("Profile details and actions go here."),
+    padding: const EdgeInsets.all(16),
+    child: Text(
+      'Orders ship within 2 business days.',
+      style: TFontRegular.body(context),
+    ),
   ),
-)
+);
 ```
 
-### Compact nested accordion
+## API
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `String` | required | Header label always visible. |
+| `child` | `Widget?` | required | Content revealed when expanded. |
+| `initiallyExpanded` | `bool` | `false` | Starts the panel expanded. |
+| `borderColor` | `Color?` | theme border | Border color when decoration is enabled. |
+| `borderWidth` | `double` | `0.5` | Border width. |
+| `showDivider` | `bool` | `true` | Shows a divider below the expanded content. |
+| `enableDecoration` | `bool` | `false` | Applies border/decoration around the panel. |
+| `decoration` | `BoxDecoration?` | `null` | Full custom decoration; overrides defaults when provided. |
+| `trailing` | `Widget?` | default chevron | Custom trailing icon. The rotation animation is applied by the component. |
+| `titleStyle` | `TextStyle?` | `TFontBold.body(context)` | Style for the header text. |
+| `padding` | `EdgeInsets?` | `null` | Padding applied inside the accordion. |
+
+## Variants
+
+### Default (collapsed)
+
 ```dart
 TAccordion(
-  title: "Parent",
-  initiallyExpanded: true,
-  child: TAccordion(
-    title: "Child",
-    initiallyExpanded: false,
-    child: Text("Nested content"),
-  ),
-)
+  title: 'Advanced settings',
+  child: Text('Hidden content'),
+);
 ```
+
+### Expanded with custom trailing icon
+
+```dart
+TAccordion(
+  title: 'Billing address',
+  initiallyExpanded: true,
+  enableDecoration: true,
+  trailing: const Icon(Icons.expand_more),
+  child: const Padding(
+    padding: EdgeInsets.all(16),
+    child: Text('Address details'),
+  ),
+);
+```
+
+## Behavior & States
+
+- **Collapsed**: only `title` and trailing icon are visible.
+- **Expanded**: `child` is shown below the title; the default trailing icon rotates.
+- **Disabled**: not supported; hide or replace the component when interaction is unavailable.
+
+## Accessibility
+
+- The entire header is the tap target; keep titles descriptive and concise.
+- Screen readers read the title text; do not rely on the chevron orientation alone to convey state.
+- Ensure nested interactive controls inside `child` have their own labels.
+
+## Related Components
+
+- [Tile & Tile Group](tile.md) — list rows and selectable groups.
+- [Title Section](title_section.md) — section header with an action.
+- [Dialog](dialog.md) — focused confirmation instead of inline expansion.
+
+## UI Preview
+
+Run `example/lib/data_presentation/accordion_screen.dart`. No preview GIF is committed under
+`doc/assets/accordion/` yet.

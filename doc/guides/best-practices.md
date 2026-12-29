@@ -1,5 +1,19 @@
 # Best Practices
 
+> **Conventions for all snippets in this documentation**
+>
+> - `context` is a valid `BuildContext` inside a widget `build` method.
+> - `theme` is the active Bamboo theme: `final theme = TThemeProvider.of(context);`
+>   (equivalent to `context.watch<TThemeManager>().state`).
+> - Import `package:material_ui/material_ui.dart` (not `flutter/material.dart`) for `MaterialApp`,
+>   `Scaffold`, `Icons`, `Colors`, and other Material types, plus
+>   `package:flutter_bamboo_ui_kit/core.dart` for Bamboo components/tokens.
+> - `Assets` is your app's generated asset class (e.g. `flutter_gen`). Replace it with your own asset
+>   constants where used.
+> - The kit requires Dart `^3.13.0` and Flutter `>=3.47.0`. Use `TThemeProvider.of(context)` or
+>   `context.watch<TThemeManager>().state` only below `BlocProvider<TThemeManager>` and
+>   `TThemeProvider`.
+
 ## Always Use Theme Colors
 
 ❌ Avoid hardcoding colors:
@@ -20,12 +34,13 @@ Container(color: HexColor(primary500))
 TButtonPrimary(
   text: "Delete",
   backgroundColor: Colors.red,
+  onPressed: () {},
 )
 ```
 
-✅ Use appropriate variant:
+✅ Use the appropriate variant:
 ```dart
-TButtonDestructive(text: "Delete")
+TButtonDestructive(text: "Delete", onPressed: () {})
 ```
 
 ## Consistent Spacing
@@ -35,11 +50,13 @@ TButtonDestructive(text: "Delete")
 Padding(padding: EdgeInsets.all(13), child: Child())
 ```
 
-✅ Use consistent spacing scale:
+✅ Use the consistent spacing scale:
 ```dart
-Padding(padding: EdgeInsets.all(16), child: Child())  // md
-Padding(padding: EdgeInsets.all(24), child: Child())  // lg
+Padding(padding: const EdgeInsets.all(16), child: Child()) // md
+Padding(padding: const EdgeInsets.all(24), child: Child()) // lg
 ```
+
+Use 4, 8, 16, 24, 32, 48 (8px base). See [Spacing](../foundation/spacing.md).
 
 ## Font Styling
 
@@ -48,14 +65,14 @@ Padding(padding: EdgeInsets.all(24), child: Child())  // lg
 Text('Headline', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold))
 ```
 
-✅ Use TFont system:
+✅ Use the TFont system:
 ```dart
 Text('Headline', style: TFontBold.headline(context))
 ```
 
 ## Component Composition
 
-❌ Nesting too many widgets:
+❌ Deeply nested widgets:
 ```dart
 Scaffold(
   body: SingleChildScrollView(
@@ -64,7 +81,7 @@ Scaffold(
 )
 ```
 
-✅ Keep component hierarchy clean:
+✅ Keep the component hierarchy clean:
 ```dart
 Scaffold(
   appBar: THeader(title: 'Page'),
@@ -78,30 +95,20 @@ Scaffold(
 
 ```dart
 class FormScreen extends StatefulWidget {
+  const FormScreen({super.key});
+
   @override
   State<FormScreen> createState() => _FormScreenState();
 }
 
 class _FormScreenState extends State<FormScreen> {
+  final _emailController = TextEditingController();
   bool isLoading = false;
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        TTextField(
-          controller: emailController,
-          hintText: "Email",
-          enabled: !isLoading,
-        ),
-        SizedBox(height: 16),
-        TButtonPrimary(
-          text: "Submit",
-          loading: isLoading,
-          onPressed: isLoading ? null : handleSubmit,
-        ),
-      ],
-    );
+  void dispose() {
+    _emailController.dispose();
+    super.dispose();
   }
 
   Future<void> handleSubmit() async {
@@ -109,8 +116,28 @@ class _FormScreenState extends State<FormScreen> {
     try {
       await submitForm();
     } finally {
-      setState(() => isLoading = false);
+      if (mounted) setState(() => isLoading = false);
     }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        TTextField(
+          controller: _emailController,
+          hintText: 'Email',
+          enabled: !isLoading,
+          onChange: (value) {},
+        ),
+        const SizedBox(height: 16),
+        TButtonPrimary(
+          text: 'Submit',
+          loading: isLoading,
+          onPressed: isLoading ? null : handleSubmit,
+        ),
+      ],
+    );
   }
 }
 ```
@@ -119,9 +146,12 @@ class _FormScreenState extends State<FormScreen> {
 
 ```dart
 class ResponsiveScreen extends StatelessWidget {
+  const ResponsiveScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 600;
+    final emailController = TextEditingController();
 
     return Scaffold(
       appBar: THeader(title: 'Responsive'),
@@ -129,9 +159,13 @@ class ResponsiveScreen extends StatelessWidget {
         padding: EdgeInsets.all(isMobile ? 16 : 24),
         child: Column(
           children: [
-            TTextField(hintText: "Name"),
+            TTextField(
+              controller: emailController,
+              hintText: 'Name',
+              onChange: (value) {},
+            ),
             SizedBox(height: isMobile ? 16 : 24),
-            TButtonPrimary(text: "Submit"),
+            TButtonPrimary(text: 'Submit', onPressed: () {}),
           ],
         ),
       ),
@@ -140,35 +174,40 @@ class ResponsiveScreen extends StatelessWidget {
 }
 ```
 
+> In production, hold controllers in a `StatefulWidget` and dispose them; the compact
+> `StatelessWidget` above is only illustrative.
+
 ### Theme-Aware Styling
 
 ```dart
 class ThemeAwareWidget extends StatelessWidget {
+  const ThemeAwareWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<TThemeManager, TTheme>(
-      builder: (context, theme) {
-        return Container(
-          color: theme.background,
-          child: Column(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: theme.primary,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [TShadow.shadowM(color: theme.primary.withOpacity(0.2))],
-                ),
-                child: Text(
-                  'Primary Section',
-                  style: TFontBold.headline(context).copyWith(
-                    color: theme.primaryForeground,
-                  ),
-                ),
+    final theme = TThemeProvider.of(context);
+
+    return Container(
+      color: theme.background,
+      child: Column(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: theme.primary,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                TShadow.shadowM(color: theme.primary.withValues(alpha: 0.2)),
+              ],
+            ),
+            child: Text(
+              'Primary Section',
+              style: TFontBold.headline(context).copyWith(
+                color: theme.primaryForeground,
               ),
-            ],
+            ),
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 }
@@ -176,29 +215,29 @@ class ThemeAwareWidget extends StatelessWidget {
 
 ## Performance Tips
 
-1. **Memoize Heavy Widgets**: Use `const` constructors
-2. **Avoid Unnecessary Rebuilds**: Use `context.watch()` only on widgets that need theme changes
-3. **Lazy Load Images**: Use `CachedNetworkImage` or similar for Avatar images
-4. **Reuse TextEditingControllers**: Don't recreate controllers on rebuild
+1. **Use `const` constructors** where possible.
+2. **Scope rebuilds**: watch `TThemeManager` only in widgets that need theme changes.
+3. **Lazy-load images**: use cached network images for remote avatars/lists.
+4. **Dispose controllers**: reuse `TextEditingController`/`FocusNode` and dispose them.
+5. **Use `ListView.builder`** for long lists instead of building all children eagerly.
 
 ## Accessibility
 
 ### Color Contrast
 
-All text meets WCAG AA standards:
-- Normal text: 4.5:1 contrast ratio minimum
-- Large text: 3:1 contrast ratio minimum
+Aim for WCAG AA:
+- Normal text: 4.5:1 contrast ratio minimum.
+- Large text: 3:1 contrast ratio minimum.
 
-### Semantic Structure
+Check custom color overrides against `theme.*` tokens; use `TTheme` semantic tokens where possible.
 
-- Use `Semantics` widgets for screen reader support
-- Label form fields clearly
-- Provide `onPressed` callbacks with meaningful labels
+### Semantics
 
-### Touch Targets
-
-Minimum touch target size: 48x48 dp (Material Design recommendation)
+- Provide semantic labels for icon-only controls (e.g. `Tooltip`/`Semantics` around icon buttons).
+- Label form fields via `labelText`/`hintText` and surface errors via `errorMessage`.
+- Keep touch targets at least 48×48 dp.
 
 ### Dark Mode
 
-All components automatically adapt to dark mode through theme system.
+All components adapt through `TTheme`; verify custom hardcoded colors or `HexColor` overrides in both
+light and dark mode.

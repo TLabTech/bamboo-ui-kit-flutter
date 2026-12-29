@@ -1,91 +1,118 @@
 # Interaction Patterns
 
+> **Snippet conventions:** `context` is a `BuildContext` in `build()`; `theme` is
+> `TThemeProvider.of(context)` (same as `context.watch<TThemeManager>().state`); import
+> `package:material_ui/material_ui.dart` and `package:flutter_bamboo_ui_kit/core.dart`.
+> Controllers should live in a `StatefulWidget` and be disposed.
+
 ## Button Interactions
 
 ```dart
+final theme = TThemeProvider.of(context);
+
 // Primary CTA
 TButtonPrimary(
-  text: "Save",
+  text: 'Save',
   onPressed: () { /* Handle action */ },
   loading: false,
-  longPressDuration: Duration(seconds: 3),
-)
+  longPressDuration: const Duration(seconds: 3),
+);
 
-// Loading State
+// Loading state — onPressed is ignored while loading == true
 TButtonPrimary(
-  text: "Submitting",
+  text: 'Submitting',
   loading: true,
-  loadingColor: Colors.white,
-  onPressed: () {},  // Disabled during loading
-)
+  loadingColor: theme.primaryForeground,
+  onPressed: () {},
+);
 ```
 
-**Pattern**: Immediate feedback with disabled state during async operations.
+**Pattern**: Immediate feedback with disabled/loading state during async operations.
 
 ## Form Input Interactions
 
 ```dart
+final theme = TThemeProvider.of(context);
+
 TTextField(
-  hintText: "Enter email",
-  controller: controller,
+  hintText: 'Enter email',
+  controller: controller, // TextEditingController from State
   onChange: (value) { /* Handle change */ },
   focusedBorderColor: theme.primary,
-  leading: Icon(...),
-  actionWidget: Icon(...),
-)
+  leading: const Icon(Icons.mail_outline),
+  actionWidget: const Icon(Icons.clear),
+  onLeadingPressed: () {},
+  onActionPressed: () {},
+);
 ```
 
-**Pattern**: Visual feedback on focus, optional leading/trailing icons.
+**Pattern**: Visual feedback on focus, optional leading/trailing icons, error via `errorMessage`.
 
 ## Selection Interactions
 
 ```dart
-// Single Selection
+// Single selection — parent owns the state
 TRadioGroup<String>(
-  options: ['Option 1', 'Option 2'],
-  value: selected,
-  onChanged: (value) { setState(() => selected = value); },
-)
+  label: 'Option',
+  values: const ['Option 1', 'Option 2'],
+  items: const ['Option 1', 'Option 2'],
+  selectedValue: selected,
+  onChanged: (value) {
+    setState(() => selected = value);
+  },
+);
 
-// Multi-Selection
-TCheckboxGroup(
-  items: checkboxItems,
+// Multi-selection
+TCheckBoxGroup(
+  label: 'Interests',
+  items: const ['News', 'Sports', 'Tech'],
+  initialValues: const ['Tech'],
   onChanged: (items) { /* Handle selection */ },
-)
+);
 
-// Dropdown Search
-TDropdownSearch<T>(
-  list: items,
+// Dropdown search
+TDropdownSearch<String>(
+  hint: 'Select option',
+  list: const ['Option A', 'Option B'],
   value: selected,
+  textEditingController: TextEditingController(),
+  displayText: (item) => item,
   onChanged: (item) { /* Handle change */ },
-  displayText: (item) => item.name,
-)
+);
 ```
 
-**Pattern**: Clear visual indication of selection state.
+**Pattern**: Clear visual indication of selection state; parent manages state.
 
 ## Navigation Interactions
 
 ```dart
-// Tab Navigation
-TBottomNavigation(
-  tabs: [
-    TBottomNavigationItem(
-      screen: HomeScreen(),
-      activeIcon: Icon(Icons.home),
-      title: 'Home',
-    ),
-  ],
-  onTabChanged: (index) { /* Handle tab change */ },
-)
+// Tabs — requires a TabController (dispose it in State.dispose)
+TTabs(
+  controller: tabController,
+  tabs: const ['Tab 1', 'Tab 2'],
+  onTabSelected: (index) { /* Handle tab change */ },
+);
 
-// Breadcrumb Navigation
-TBreadcrumb(
+// Breadcrumb navigation
+TBreadcrumbs(
   items: [
     TBreadcrumbItem(label: 'Home', onTap: () {}),
     TBreadcrumbItem(label: 'Category', onTap: () {}),
   ],
-)
+);
+
+// Bottom navigation
+TBottomNavigation(
+  tabs: [
+    TBottomNavigationItem(
+      screen: const HomeScreen(),
+      activeIcon: const Icon(Icons.home),
+      title: 'Home',
+    ),
+  ],
+  navBarBuilder: (config) => TNavbarStyle.fixed4(context, config, null),
+  onTabChanged: (index) { /* Handle tab change */ },
+);
 ```
 
 **Pattern**: Persistent state and visual hierarchy for navigation.
@@ -94,24 +121,22 @@ TBreadcrumb(
 
 ```dart
 // Dialog
-TDialog(
-  title: 'Confirm Action',
-  content: 'Are you sure?',
-  primaryButton: TButtonPrimary(
-    text: 'Confirm',
-    onPressed: () => Navigator.pop(context),
+showDialog(
+  context: context,
+  builder: (_) => TDialog(
+    title: 'Confirm Action',
+    content: 'Are you sure?',
+    direction: Axis.horizontal,
+    onPositivePressed: () => Navigator.pop(context),
+    onNegativePressed: () => Navigator.pop(context),
   ),
-  secondaryButton: TButtonSecondary(
-    text: 'Cancel',
-    onPressed: () => Navigator.pop(context),
-  ),
-)
+);
 
-// Alert Notification
+// Alert notification
 TAlert.destructive(
   title: 'Error occurred',
   subtitle: 'Something went wrong',
-)
+);
 ```
 
 **Pattern**: Clear action hierarchy, dismissible or confirming.
@@ -119,22 +144,17 @@ TAlert.destructive(
 ## Loading States
 
 ```dart
-// Progress Bar
+final theme = TThemeProvider.of(context);
+
+// Progress bar
 TProgress(
   value: 0.75,
   backgroundColor: theme.border,
-  foregroundColor: theme.primary,
-)
+  color: theme.primary,
+);
 
-// Stepper (Multi-step)
-TStepper(
-  currentStep: 1,
-  steps: [
-    StepItem(title: 'Step 1'),
-    StepItem(title: 'Step 2'),
-    StepItem(title: 'Step 3'),
-  ],
-)
+// Stepper (multi-step)
+TStepper(currentStep: 1, totalSteps: 4);
 ```
 
 **Pattern**: Clear progress indication for long operations.
@@ -144,8 +164,8 @@ TStepper(
 | Principle | Implementation |
 |-----------|-----------------|
 | **Feedback** | Visual change on interaction (color, scale, shadow) |
-| **Disabled State** | Reduced opacity or muted colors |
-| **Loading State** | Spinner, disabled actions, clear messaging |
-| **Error State** | Red/destructive color, error message |
-| **Success State** | Green color, checkmark or confirmation |
-| **Hover/Focus** | Highlight, shadow, or scale change |
+| **Disabled State** | Reduced opacity or muted colors; disable via `onPressed: null` / `isEnabled: false` |
+| **Loading State** | Spinner/disabled actions/clear messaging (`loading: true`) |
+| **Error State** | Destructive color and error text (`errorMessage`, `error`, `isError: true`) |
+| **Success State** | `TAlert.primary` or success tokens (`theme.success`) |
+| **Hover/Focus** | Highlight, shadow, or border change |

@@ -1,108 +1,128 @@
 # Switch
 
-Overview
-- A themable on/off toggle component for binary choices in forms, settings, and lists. Use TSwitch for labeled switches with optional description, disabled and error states.
+## Overview
 
-Features
+`TSwitch` is a boolean toggle available in two layouts: a labeled row (label/description/error) and
+a compact standalone switch when both `label` and `description` are omitted.
 
-- Labeled switch with optional label and description.
-- Compact switch-only variant (no text column) with a 42×24 default track.
-- Disabled state when interaction is not allowed.
-- Error state with an error message display.
-- Theming integration via TThemeManager and TFont helpers.
-- Simple onChanged callback for parent-managed state.
+## Features
 
-## 📦 Import
+- Labeled and compact modes from the same widget.
+- Controlled `value` with `onChanged`.
+- Error and disabled states.
+- Optional lock-when-enabled behavior to prevent turning a setting off.
+- Custom inactive colors and dimensions.
+- Theme-aware active colors.
+
+## When to Use
+
+- Use for immediate on/off settings (notifications, dark mode, availability).
+- Use [Checkbox](check_box.md) when the choice is part of a form submitted later.
+- Use [Radio Group](radio_group.md) when there are more than two exclusive options.
+- Use `lockWhenEnabled: true` when an enabled feature must not be turned off from this control
+  (for example, a required security setting).
+
+## Import
 
 ```dart
 import 'package:flutter_bamboo_ui_kit/core.dart';
+import 'package:material_ui/material_ui.dart';
 ```
 
-## Usage
-```dart
-// Inside a StatefulWidget
-bool _isFeatureEnabled = false;
+> Snippets assume `context` is a `BuildContext` inside `build()` and `theme` is
+> `TThemeProvider.of(context)`. See [Documentation index](../README.md#read-this-first-humans-and-ai).
 
-TSwitch(
-  label: "Label",
-  description: "Description",
-  value: _isFeatureEnabled,
-  onChanged: (value) {
-    _isFeatureEnabled = value;
-  },
-  isEnabled: true,
-);
-```
-
-Preview
-![Switch Preview](../assets/checkbox/switch_preview.gif)
-
-## Additional Usage
-
-### Compact switch (without label)
-
-Omit both `label` and `description` to render only the switch. The compact track
-defaults to `42×24` and can be resized with `width` and `height`.
+## Usage Example
 
 ```dart
 TSwitch(
-  value: _isEnabled,
+  label: 'Email notifications',
+  description: 'Receive updates about your account.',
+  value: notificationsEnabled,
   onChanged: (value) {
-    setState(() {
-      _isEnabled = value;
-    });
+    setState(() => notificationsEnabled = value);
   },
 );
 ```
 
+## API
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `bool` | required | Current on/off state. |
+| `onChanged` | `ValueChanged<bool>` | required | Called with the new value when toggled. |
+| `label` | `String?` | `null` | Primary label; omit together with `description` for compact mode. |
+| `description` | `String?` | `null` | Supporting text. |
+| `error` | `String?` | `null` | Error text shown below the label. |
+| `isEnabled` | `bool` | `true` | Disables interaction when `false`. |
+| `isError` | `bool` | `false` | Applies destructive/error colors. |
+| `lockWhenEnabled` | `bool` | `false` | Ignores attempts to change from `true` to `false`. |
+| `inactiveTrackColor` | `Color?` | `theme.background` | Track color when off (labeled mode). |
+| `inactiveThumbColor` | `Color?` | `theme.border` | Thumb color when off (labeled mode). |
+| `width` | `double?` | `42` (compact) | Custom width. |
+| `height` | `double?` | `24` (compact) | Custom height. |
+
+## Variants
+
+### Compact switch (no label)
+
 ```dart
-Row(
-  children: [
-    TSwitch(
-      value: _isEnabled,
-      width: 56,
-      height: 32,
-      onChanged: (value) {
-        setState(() {
-          _isEnabled = value;
-        });
-      },
-    ),
-    const SizedBox(width: 8),
-    Text('Equal split'),
-  ],
+TSwitch(
+  value: isActive,
+  onChanged: (value) {
+    setState(() => isActive = value);
+  },
 );
 ```
 
-### Disabled switch
+### Error state
+
 ```dart
-// Inside a StatefulWidget
-bool _isFeatureDisableEnabled = false;
-
 TSwitch(
-  label: "Label",
-  description: "Description",
-  value: _isFeatureDisableEnabled,
-  onChanged: (value) {
-    _isFeatureDisableEnabled = value;
-  },
-  isEnabled: false, // interaction disabled
-);
-```
-
-### Error state with message
-```dart
-bool _isFeatureErrorEnabled = false;
-
-TSwitch(
-  label: "Label",
-  description: "Description",
-  value: _isFeatureErrorEnabled,
-  onChanged: (value) {
-    _isFeatureErrorEnabled = value;
-  },
+  label: 'Public profile',
+  description: 'Visible to everyone',
+  value: isPublic,
+  error: 'This setting is locked by your organization.',
   isError: true,
-  error: "Error description",
-  isEnabled: true,
+  onChanged: (value) {},
 );
 ```
+
+### Locked on
+
+```dart
+TSwitch(
+  label: 'Two-factor authentication',
+  value: true,
+  lockWhenEnabled: true,
+  onChanged: (value) {},
+);
+```
+
+## Behavior & States
+
+- Controlled: the visual state changes only when the parent updates `value`.
+- `isEnabled: false` disables the switch and reduces opacity.
+- When `label == null && description == null`, the compact switch renders without text and exposes
+  `Semantics(toggled: ..., enabled: ...)`.
+- With `lockWhenEnabled: true`, a toggle from `true` to `false` is ignored (the callback is not
+  invoked); turning on from `false` is allowed.
+- Labeled mode uses `FittedBox`, so custom `width`/`height` scale the switch inside its slot.
+
+## Accessibility
+
+- Always provide a `label` in forms unless the switch is paired with an adjacent external label.
+- Compact switches expose toggled/enabled semantics, but have no spoken label; wrap with
+  `Semantics(label: '...')` in that case.
+- Do not rely on color alone for errors; include `error` text.
+
+## Related Components
+
+- [Checkbox](check_box.md) — form-style boolean choice.
+- [Radio Group](radio_group.md) — exclusive choices beyond two options.
+- [Slider](slider.md) — continuous setting values.
+
+## UI Preview
+
+Run `example/lib/form/switch_screen.dart`. No preview GIF is committed under
+`doc/assets/checkbox/` yet.

@@ -1,49 +1,91 @@
 # Slider
 
-Overview
-- TSlider is a themable, easy-to-use slider component with a custom thumb design. Use it to capture numeric input along a continuum (0.0–1.0 by default) in forms, settings, or interactive controls. It exposes simple callbacks and color hooks for quick customization.
+## Overview
 
-Features
-- Simple value binding with onChanged callback.
-- Custom thumb shape rendered by CustomSliderThumb for a distinct visual style.
-- Theming support via TThemeManager (uses theme.primary / theme.primaryForeground).
-- Customizable active/inactive track colors and thumb inner/outer colors.
-- Easy drop-in replacement for Flutter's Slider with consistent UX.
+`TSlider` is a themed slider for selecting a numeric value, typically in the `0.0`–`1.0` range. It
+uses a custom thumb and theme-aware active/inactive colors.
 
-Import
+## Features
+
+- Custom thumb with inner/outer color control.
+- Theme-aware active and inactive track colors.
+- Simple controlled API with a single `onChanged` callback.
+- Uses `TTheme` tokens by default.
+
+## When to Use
+
+- Use for continuous values such as volume, brightness, or percentage.
+- Use [Progress](progress.md) when the value is read-only.
+- Use [Stepper](stepper.md) for discrete steps; `TSlider` has no divisions parameter.
+
+## Import
 
 ```dart
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
+import 'package:material_ui/material_ui.dart';
 ```
 
-## Usage
-```dart
-// Inside a StatefulWidget:
-double sliderValue = 0.5;
+> Snippets assume `context` is a `BuildContext` inside `build()` and `theme` is
+> `TThemeProvider.of(context)`. See [Documentation index](../README.md#read-this-first-humans-and-ai).
 
+## Usage Example
+
+```dart
 TSlider(
-  value: sliderValue,
-  onChanged: (newValue) {
-    setState(() {
-      sliderValue = newValue;
-    });
+  value: volume,
+  onChanged: (value) {
+    setState(() => volume = value);
   },
 );
 ```
 
-Preview
+## API
 
-![Slider Preview](../assets/checkbox/slider_preview.gif)
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `double` | required | Current slider value (clamped by the underlying slider). |
+| `onChanged` | `ValueChanged<double>` | required | Called continuously as the thumb moves. |
+| `activeColor` | `Color?` | `theme.primary` | Filled track color. |
+| `inactiveColor` | `Color?` | `theme.border` | Remaining track color. |
+| `thumbInnerColor` | `Color?` | theme default | Thumb center color. |
+| `thumbOuterColor` | `Color?` | theme default | Thumb border/outer color. |
 
-## Additional Usage
+## Variants
+
+### Custom colors
+
 ```dart
 TSlider(
-  value: sliderValue,
-  onChanged: (v) => setState(() => sliderValue = v),
-  activeColor: Colors.teal,
-  inactiveColor: Colors.grey.shade300,
-  thumbInnerColor: Colors.white,
-  thumbOuterColor: Colors.tealAccent,
+  value: progress,
+  activeColor: theme.secondary,
+  inactiveColor: theme.muted,
+  thumbInnerColor: theme.secondaryForeground,
+  thumbOuterColor: theme.secondary,
+  onChanged: (value) {},
 );
 ```
+
+## Behavior & States
+
+- Controlled: the thumb only moves when the parent updates `value`.
+- `onChanged` is called continuously during drag.
+- The widget has no `min`/`max`/`divisions` parameters; it relies on the default slider range
+  (`0.0`–`1.0`). If you need another range, scale the value in the parent.
+- No disabled state is exposed; pass a no-op callback or wrap/disable at the parent level.
+
+## Accessibility
+
+- Pair with a visible label and current value text ("Volume 60%").
+- Ensure the slider has enough horizontal space for touch dragging.
+- Check thumb/track contrast in both light and dark themes.
+
+## Related Components
+
+- [Progress](progress.md) — read-only value display.
+- [Stepper](stepper.md) — discrete step progress.
+- [Switch](switch.md) — binary setting.
+
+## UI Preview
+
+Run `example/lib/form/slider_screen.dart`. No preview GIF is committed under
+`doc/assets/slider/` yet.

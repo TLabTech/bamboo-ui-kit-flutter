@@ -72,19 +72,32 @@ blue050 through blue950
 ### Usage Patterns
 
 ```dart
-// Direct color access via HexColor
+final theme = TThemeProvider.of(context);
+
+// Direct palette access via HexColor (raw token)
 Container(
   color: HexColor(primary500),
-  child: Text('Content', style: TextStyle(color: HexColor(primary050))),
-)
+  child: Text(
+    'Content',
+    style: TFontRegular.body(context).copyWith(color: HexColor(primary050)),
+  ),
+);
 
 // Theme-based colors (responsive to light/dark mode)
 Container(
-  color: theme.primary,
-  child: Text('Content', style: TextStyle(color: theme.primaryForeground)),
-)
+  color: theme.background,
+  child: Text(
+    'Content',
+    style: TFontRegular.body(context).copyWith(color: theme.foreground),
+  ),
+);
 
 // Semantic usage in components
-TAlert.destructive(title: 'Error occurred')  // Uses red palette
-TBadge.success(label: 'Completed')           // Uses green palette
+TAlert.destructive(title: 'Error occurred'); // Uses destructive tokens
+TAlert.primary(title: 'Completed');          // Uses primary/success-like emphasis
 ```
+
+Additional tokens defined by `TTheme` (see `lib/src/fondation/theme/theme.dart` for exact values):
+`accentForeground`, `warningPressed`, `successPressed`, `ring`, `active`, `cardForeground`,
+`popover`, `popoverForeground`. Prefer `theme.*` over the raw `HexColor` palette strings in widgets;
+use the raw palette only when a token does not exist yet.

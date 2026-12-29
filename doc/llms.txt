@@ -1,0 +1,53 @@
+# Bamboo UI Kit (flutter_bamboo_ui_kit) — LLM Guide
+
+Version: 0.1.0-dev.1 | Dart ^3.13.0 | Flutter >=3.47.0 | Material layer: package:material_ui/material_ui.dart (NOT flutter/material.dart)
+
+## Non-negotiable rules
+- Import components/tokens from `package:flutter_bamboo_ui_kit/core.dart`.
+- Build `MaterialApp` from `material_ui`; wrap legacy flutter/material packages with MaterialThemeBridge (see README.md).
+- Wrap app with `BlocProvider<TThemeManager>` + `TThemeProvider`; pass `theme.themeData` to `MaterialApp`.
+- Use `theme` from `TThemeProvider.of(context)` / `context.watch<TThemeManager>().state` for colors; never hardcode hex in widgets.
+- Use `TFontRegular.*(context)` / `TFontBold.*(context)` for text; spacing scale 4, 8, 16, 24, 32, 48.
+- Read the component's API table before using it. `theme` = `TThemeProvider.of(context)`, `context` = widget build context.
+- Charts use syncfusion_flutter_charts internally; use kit wrappers (`TLineChart`, etc.), not raw Syncfusion widgets.
+
+## Index
+- Design overview: doc/DESIGN.md
+- Doc index + component chooser: doc/README.md
+- Theme setup: doc/guides/theme-setup.md
+- Best practices: doc/guides/best-practices.md
+- Interaction patterns: doc/guides/interaction-patterns.md
+- Foundation: doc/foundation/{colors,typography,spacing,shadows}.md
+- Components (doc/components/):
+  accordion.md, alert.md, avatar.md, badge.md, bottom_navigation.md, breadcrumbs.md,
+  button.md, calendar.md, chart.md, check_box.md, check_box_group.md, dialog.md, dropdown.md,
+  font.md, header.md, progress.md, radio.md, radio_group.md, slider.md, stepper.md,
+  switch.md, tab.md, textfield.md, tile.md, tile_group.md, title_section.md,
+  component_template.md
+- Source: lib/src/**; exports: lib/core.dart; example app: example/lib/
+
+## Component map
+- Accordion: TAccordion
+- Alert: TAlert, TAlert.primary/.destructive/.info
+- Avatar: TAvatar (AvatarSize, AvatarShape, AvatarType)
+- Badge: TBadge, TBadge.primary/.secondary/.outline/.destructive/.general (optional leading)
+- Bottom nav: TBottomNavigation, TBottomNavigationItem, TNavbarStyle, TBottomNavigationHelper
+- Breadcrumbs: TBreadcrumbs, TBreadcrumbItem, BreadcrumbDirection
+- Buttons: TButtonPrimary/.Secondary/.Destructive/.Outline/.Ghost/.Disable (+ .icon, loading, TButtonLoadingPosition)
+- Calendar: TCalendar, EventData, SelectionMode, selectableDayPredicate, workingDayPredicate
+- Charts: TLineChart, TLineAreaChart, TBarChart, TGroupBarChart, TPieChart, TDoughnutChart; data: LineChartData, LegendLabel, ChartData, ChartSeriesData, PieChartData, DoughnutChartData
+- Checkbox: TCheckBox, TCheckBoxGroup
+- Dialog: TDialog
+- Dropdown: TDropdown<T>, TDropdownSearch<T>
+- Typography: TFontRegular, TFontBold
+- Header: THeader, THeader.nested/.homepage/.search/.brand, THeaderAction
+- Progress: TProgress, TProgress.circular
+- Radio: TRadioButton<T>, TRadioGroup<T>
+- Slider: TSlider
+- Stepper: TStepper
+- Switch: TSwitch
+- Tabs: TTabs (requires TabController, dispose or use TickerProviderStateMixin)
+- TextField: TTextField, TTextField.email/.password/.multiline (controller + onChange required)
+- Tile: TTile<T>, TGroupTile<T>
+- Title section: TTitleSection
+- Container helper: TContainerWBoxDecoration

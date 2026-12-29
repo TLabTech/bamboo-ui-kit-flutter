@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/macos/Flutter/GeneratedPluginRegistrant.swift": {
-    "mtime": 1782465365.8044603,
-    "ast_hash": "8e95d417ada563fef239f57e237a24d5",
+    "mtime": 1798520309.416588,
+    "ast_hash": "6a99062f3dfd3aaeb19812b3e6d04658",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/macos/Flutter/ephemeral/flutter_export_environment.sh": {
@@ -75,7 +75,7 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/test/widget_test.dart": {
-    "mtime": 1796088779.9713106,
+    "mtime": 1796100299.753348,
     "ast_hash": "a1b0902e6c1f9db8d53abf5adbd119c9",
     "semantic_hash": ""
   },
@@ -105,8 +105,8 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/ios/Runner/GeneratedPluginRegistrant.m": {
-    "mtime": 1781496591.9139793,
-    "ast_hash": "637b567eae086f1cf3cb98ccfcbcb573",
+    "mtime": 1798520309.4149828,
+    "ast_hash": "983cf3e274c14ef02ac62163f460ea17",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json": {
@@ -185,13 +185,13 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/android/settings.gradle.kts": {
-    "mtime": 1796088923.48612,
+    "mtime": 1796100299.731257,
     "ast_hash": "2c280330a222544bd9dd0de92bd883f0",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/android/app/build.gradle.kts": {
-    "mtime": 1796088932.2789838,
-    "ast_hash": "1c249dfa9575a260feb97533cc7b3d67",
+    "mtime": 1796100299.7305284,
+    "ast_hash": "3dc400b0a9b009bed0097d5d5f329e52",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/android/app/.cxx/RelWithDebInfo/1gg5h38c/armeabi-v7a/android_gradle_build_mini.json": {
@@ -810,132 +810,132 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/main.dart": {
-    "mtime": 1796088594.1962545,
+    "mtime": 1796100299.7433512,
     "ast_hash": "e93d1fefe10e0779242b4630cb2f280d",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/form/switch_screen.dart": {
-    "mtime": 1796088594.0321214,
+    "mtime": 1796100299.74178,
     "ast_hash": "f5ed96b4d4222a8ee7b971105bdede13",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/form/check_box_group_screen.dart": {
-    "mtime": 1796088594.0374157,
+    "mtime": 1796100299.7387125,
     "ast_hash": "202e1d406279662395f74a507b2ddd7a",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/form/check_box_screen.dart": {
-    "mtime": 1796088594.0426989,
+    "mtime": 1796100299.7396517,
     "ast_hash": "0cd59ab0c8e956ea9b0dc292491b885a",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/form/radio_group_screen.dart": {
-    "mtime": 1796088594.047756,
+    "mtime": 1796100299.7400107,
     "ast_hash": "6c5f5eb20313619d8f9d62bab1a84385",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/form/button_screen.dart": {
-    "mtime": 1796088594.0538514,
-    "ast_hash": "39da4151eb0ed2a80162ce51fd1b3926",
+    "mtime": 1796100299.7380276,
+    "ast_hash": "a817c2d90c7fd6d7f70e70b010702d64",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/form/calendar_screen.dart": {
-    "mtime": 1796088594.0592136,
-    "ast_hash": "3a10abb50755e8313d24b6b04f3c2701",
+    "mtime": 1796100299.7383454,
+    "ast_hash": "50f634995a046addeef44f7e40557900",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/form/text_field_screen.dart": {
-    "mtime": 1796088594.0643303,
+    "mtime": 1796100299.7421947,
     "ast_hash": "24f74ed97ba5f1ff058d97684c42ec44",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/form/slider_screen.dart": {
-    "mtime": 1796088594.0695462,
+    "mtime": 1796100299.7412555,
     "ast_hash": "e8b9abc156141d4f96446884aee65ae9",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/form/radio_screen.dart": {
-    "mtime": 1796088594.0752044,
+    "mtime": 1796100299.7404606,
     "ast_hash": "2d3cf3dfd093ef85bbb1051a3ca2b432",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/chart/doughnut_chart_screen.dart": {
-    "mtime": 1796088594.0810444,
+    "mtime": 1796100299.7344916,
     "ast_hash": "e094a5259e53517768111b6b137b581e",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/chart/bar_chart_screen.dart": {
-    "mtime": 1796088594.0869,
+    "mtime": 1796100299.733634,
     "ast_hash": "9b53351da8601f9d82241c01eb84b362",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/chart/pie_chart_screen.dart": {
-    "mtime": 1796088594.0927665,
+    "mtime": 1796100299.735178,
     "ast_hash": "e862a1a7f1f80b52a73263e4304a200d",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/chart/chart_screen.dart": {
-    "mtime": 1796088594.09848,
+    "mtime": 1796100299.7340367,
     "ast_hash": "f991ebf2702aaa89e33613963f5f1849",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/chart/line_chart_screen.dart": {
-    "mtime": 1796088594.104384,
+    "mtime": 1796100299.7348838,
     "ast_hash": "f27a792c964d470edae2cb904054e77e",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/navigation/status_bar_screen.dart": {
-    "mtime": 1796088594.1104128,
+    "mtime": 1796100299.7473972,
     "ast_hash": "e34d3aaf56b3d223b5276fda751a478c",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/navigation/bottom_navigation_screen.dart": {
-    "mtime": 1796088594.1163375,
+    "mtime": 1796100299.7446275,
     "ast_hash": "bbc6722d822ab7f63a2ae3652e51f404",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/navigation/stepper_screen.dart": {
-    "mtime": 1796088594.1227016,
+    "mtime": 1796100299.7478907,
     "ast_hash": "ae6d07040c7ab21a82aa1f117b8cc044",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/navigation/home_indicator_screen.dart": {
-    "mtime": 1796088594.128539,
+    "mtime": 1796100299.7462473,
     "ast_hash": "2670b705a153da7065fcf21c3e0e6903",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/navigation/breadcrumbs_screen.dart": {
-    "mtime": 1796088594.1343763,
+    "mtime": 1796100299.7452161,
     "ast_hash": "8755b0f0ed281514777aa9dc758daa34",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/navigation/header_screen.dart": {
-    "mtime": 1796088594.1396663,
+    "mtime": 1796100299.7456832,
     "ast_hash": "1d4ff3152b569af1ac5834982f641071",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/navigation/tabs_screen.dart": {
-    "mtime": 1796088594.1449053,
+    "mtime": 1796100299.7483354,
     "ast_hash": "9cfc79a4e1a37b69fabd80a6e5e0ede5",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/navigation/tittle_section_screen.dart": {
-    "mtime": 1796088594.150171,
+    "mtime": 1796100299.7488062,
     "ast_hash": "dd4164ef17466f192f48950187a796cc",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/navigation/keyboard_screen.dart": {
-    "mtime": 1796088594.1557684,
+    "mtime": 1796100299.7470329,
     "ast_hash": "b3e2d3d1fd3ba7270397ea1551f2a648",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/tile/tile_group_screen.dart": {
-    "mtime": 1796088594.1614585,
+    "mtime": 1796100299.7509563,
     "ast_hash": "47f44dec90322c8d8f4162447aaf30e6",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/tile/tile_screen.dart": {
-    "mtime": 1796088594.1672065,
+    "mtime": 1796100299.7513673,
     "ast_hash": "938ebde988308551b28aa21407e97416",
     "semantic_hash": ""
   },
@@ -950,57 +950,57 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/feedback/alert_screen.dart": {
-    "mtime": 1796088594.1727538,
+    "mtime": 1796100299.737004,
     "ast_hash": "4f0aa304478369eeab48dbe4a689c326",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/feedback/progress_screen.dart": {
-    "mtime": 1796088594.178817,
+    "mtime": 1796100299.7373712,
     "ast_hash": "a73812204f01ad0dcbdc6e03d729bc2d",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/data_presentation/avatar_screen.dart": {
-    "mtime": 1796088594.2021427,
+    "mtime": 1796100299.7359645,
     "ast_hash": "bcda43a92b03b6844e74aa74afd08266",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/data_presentation/accordion_screen.dart": {
-    "mtime": 1796088594.2079692,
+    "mtime": 1796100299.7355146,
     "ast_hash": "0149c1ddf6fdaa550edec523b4e63c5f",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/data_presentation/badge_screen.dart": {
-    "mtime": 1796088594.2138164,
+    "mtime": 1796100299.7364905,
     "ast_hash": "c0314630318eac0a8d07865c5d0cefe6",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/overlay/dialog_screen.dart": {
-    "mtime": 1796088594.2194397,
+    "mtime": 1796100299.7496195,
     "ast_hash": "f109cdab0030afe7025851b0d8e2ac7f",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/bottom_navigation_sample/screen1.dart": {
-    "mtime": 1796088594.2249212,
+    "mtime": 1796100299.7320614,
     "ast_hash": "dbb2c4e118da85c55c238dc1ff641fec",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/bottom_navigation_sample/screen3.dart": {
-    "mtime": 1796088594.2303777,
+    "mtime": 1796100299.7327497,
     "ast_hash": "be7753104441e35a5e412396623e5aae",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/bottom_navigation_sample/screen2.dart": {
-    "mtime": 1796088594.2364843,
+    "mtime": 1796100299.7323482,
     "ast_hash": "4de2b1bcd3b12ab620c5e0d6f28a8e8c",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/bottom_navigation_sample/bottom_navigation_sample.dart": {
-    "mtime": 1796088594.2427094,
+    "mtime": 1796100299.7316988,
     "ast_hash": "eb150b996d95cb88156562c7132589cb",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/bottom_navigation_sample/screen4.dart": {
-    "mtime": 1796088594.2485719,
+    "mtime": 1796100299.7331524,
     "ast_hash": "c46cc9dd4c0155a635ffcaca78a0748a",
     "semantic_hash": ""
   },
@@ -1060,12 +1060,12 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/core.dart": {
-    "mtime": 1742523943.041744,
-    "ast_hash": "c2f1210e718d1dfafc6f704cb8d0f92d",
+    "mtime": 1796100299.7821107,
+    "ast_hash": "5cd584793ae48cbaa8733f093a591ff0",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/gen/assets.gen.dart": {
-    "mtime": 1782465365.8334732,
+    "mtime": 1796099374.8272357,
     "ast_hash": "7f6698a6b9a83a666c5d52445e6ea9f6",
     "semantic_hash": ""
   },
@@ -1210,18 +1210,18 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/dropdown/dropdown.dart": {
-    "mtime": 1796088593.7173593,
-    "ast_hash": "434ce583cfeef6da7d33545fefc2d721",
+    "mtime": 1796100299.797127,
+    "ast_hash": "6b76aefdb539a51897536ec2030c96fd",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/dropdown/dropdown_search.dart": {
-    "mtime": 1796088593.7241902,
-    "ast_hash": "ccea4b0ddd63ac3001a8f75036b5ad2f",
+    "mtime": 1796100299.7974377,
+    "ast_hash": "f00fa210652b98fb227a95677194c3c7",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/calendar/calendar.dart": {
-    "mtime": 1796088593.7303603,
-    "ast_hash": "bdbf8227cfcbf8f9332322919de0b1e0",
+    "mtime": 1798519604.5315833,
+    "ast_hash": "da7d8baf3e2d20c05789c5444000370f",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/calendar/event_data.dart": {
@@ -1230,308 +1230,308 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/calendar/year_selector.dart": {
-    "mtime": 1796088593.735881,
-    "ast_hash": "55da434f2fd214a8e70499be38ddeb44",
+    "mtime": 1796100299.7959452,
+    "ast_hash": "f1032a1dc1cc4c9445bcb532ddeb85a0",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/radio/radio.dart": {
-    "mtime": 1796088593.7416847,
-    "ast_hash": "1830e6a66ded3bb46df148cc2c5de523",
+    "mtime": 1796100299.797935,
+    "ast_hash": "36311f8fa4b1785fb33701797a84ef4f",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/radio/radio_group.dart": {
-    "mtime": 1796088593.7470963,
-    "ast_hash": "57e5d1546bbf657829a409a03b6405af",
+    "mtime": 1796100299.7983737,
+    "ast_hash": "c6a2f36f5e682235a2541333845a29b7",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/checkbox/checkbox.dart": {
-    "mtime": 1796088593.7525084,
-    "ast_hash": "2b250fcf64aca290aa7774ec3c08a923",
+    "mtime": 1796100299.7963824,
+    "ast_hash": "84b67da13d20d63712954ddffc4dfbfe",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/checkbox/checkbox_group.dart": {
-    "mtime": 1796088593.7577004,
-    "ast_hash": "2ff250e75beb2cb735b02089677f307e",
+    "mtime": 1796100299.7966373,
+    "ast_hash": "594981547ab5a4575710434a3dce71a5",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/slider/slider_tumb.dart": {
-    "mtime": 1796088593.762804,
-    "ast_hash": "4f4580bbfcf909bc6a57de666eaf28a3",
+    "mtime": 1796100299.7993298,
+    "ast_hash": "eb058c380ab07f9d7054c8397c488708",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/slider/slider.dart": {
-    "mtime": 1796088593.7681465,
-    "ast_hash": "4122e4c9331d93164715105c8d201a8a",
+    "mtime": 1796100299.7988756,
+    "ast_hash": "e36451c00fbf91b32532ed79a6c62403",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/tile/tile.dart": {
-    "mtime": 1796088593.7735586,
-    "ast_hash": "fc0671812a38df821b55209d7b8513a6",
+    "mtime": 1796100299.8005319,
+    "ast_hash": "bc85ec539f56a974a297a116c7724bc7",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/tile/tile_group.dart": {
-    "mtime": 1796088593.7787454,
-    "ast_hash": "2d4f9edc544dc87692689caf48bc6e3e",
+    "mtime": 1796100299.8008208,
+    "ast_hash": "f546253a74bf7b5fdd20e8d9b4180f29",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/text_field/text_field.dart": {
-    "mtime": 1796088593.7839239,
-    "ast_hash": "f113a9832c98891cf6c7907f5df913e9",
+    "mtime": 1796100299.8002105,
+    "ast_hash": "a8680971e92087b51bf0be13ca7f23c7",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/button/button_primary.dart": {
-    "mtime": 1796088593.7893956,
-    "ast_hash": "bee7d689e8f7b2163c424a0a9e72023e",
+    "mtime": 1796100299.7941284,
+    "ast_hash": "844dd0e1da970de0d6191ee7416b1863",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/button/button_ghost.dart": {
-    "mtime": 1796088593.7946548,
-    "ast_hash": "30407d608ac621a06a687f94d3a069f1",
+    "mtime": 1796100299.7930279,
+    "ast_hash": "24cf74c1d94728375a590cbc828e3879",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/button/button_secondary.dart": {
-    "mtime": 1796088593.7998767,
-    "ast_hash": "6d9c59117061ba45e820f14aa979ebcd",
+    "mtime": 1796100299.7948935,
+    "ast_hash": "9e37aebd0c141f065200cbb90f352bd5",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/button/button_destructive.dart": {
-    "mtime": 1796088593.8051002,
-    "ast_hash": "b2ec55067b997ed1173b3ae6046785c7",
+    "mtime": 1796100299.7920225,
+    "ast_hash": "959b8fa6187cba361b9977dd1db28855",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/button/button_disable.dart": {
-    "mtime": 1796088593.8105018,
-    "ast_hash": "3ccd20309421c88a9ccc8a61d88aa332",
+    "mtime": 1796100299.7925303,
+    "ast_hash": "7b54235a591081180272165e8942d1cc",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/button/button_outline.dart": {
-    "mtime": 1796088593.8164055,
-    "ast_hash": "8bd378c663090ce64575f216219ee509",
+    "mtime": 1796100299.7935054,
+    "ast_hash": "c416f62c1bc212e223bffa3e6f33f1fb",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/switch/switch.dart": {
-    "mtime": 1796088593.8217375,
-    "ast_hash": "bb25d0429b70253a17942edf5da9d1d1",
+    "mtime": 1796100299.7998693,
+    "ast_hash": "030e7e2a7a943271f0a6ee8eed4ca519",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/chart/doughnut/doughnut_chart.dart": {
-    "mtime": 1796088593.8268504,
-    "ast_hash": "b2ce2df65957c0a58dc9f1ec325ed99e",
+    "mtime": 1796100299.784605,
+    "ast_hash": "11160c48ca901fb4dad01b4f18a66a5d",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/chart/doughnut/doughnut_chart_data.dart": {
-    "mtime": 1796088593.8317935,
+    "mtime": 1796100299.7849917,
     "ast_hash": "5e722ccb56925ce1d020b7a43c572594",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/chart/pie/pie_chart_data.dart": {
-    "mtime": 1796088593.8368993,
+    "mtime": 1796100299.786994,
     "ast_hash": "592b87877410757dd5f53df32e8600f4",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/chart/pie/pie_chart.dart": {
-    "mtime": 1796088593.842101,
-    "ast_hash": "5c123e91426d544967d38d0ef0fed0f6",
+    "mtime": 1796100299.7866943,
+    "ast_hash": "d42e6f5a51ee7b92aeb3ecb84ebca485",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/chart/line/line_chart.dart": {
-    "mtime": 1796088593.8474212,
-    "ast_hash": "bc7dfb6ace9f18e84b964fc0be82c038",
+    "mtime": 1796100299.7859926,
+    "ast_hash": "e1b7c01a91432520d765deb2276af488",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/chart/line/legend_label.dart": {
-    "mtime": 1796088593.8524735,
-    "ast_hash": "5e804a13ba6fb3693dd815f07d30bb80",
+    "mtime": 1796100299.7852957,
+    "ast_hash": "99b3e09d55777da1935d6f01ffe7965e",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/chart/line/line_area_chart.dart": {
-    "mtime": 1796088593.8577576,
-    "ast_hash": "a6ccd84a4642d008e70e42ef68ae12d7",
+    "mtime": 1796100299.7856903,
+    "ast_hash": "7052efa9436c17a025959b04f04fd14c",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/chart/line/line_chart_data.dart": {
-    "mtime": 1796088593.8627665,
-    "ast_hash": "05f47d06e385c61c7081f72668262795",
+    "mtime": 1796100299.7863941,
+    "ast_hash": "44985e31ca6aef80a876963db24ab09c",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/chart/bar/chart_data.dart": {
-    "mtime": 1796088593.8676903,
+    "mtime": 1796100299.7835999,
     "ast_hash": "2712369201a3a4e33d4d50d21be3cda9",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/chart/bar/bar_chart.dart": {
-    "mtime": 1796088593.8730795,
-    "ast_hash": "f6ce1697e8357b65f833858db0d228ae",
+    "mtime": 1796100299.7830946,
+    "ast_hash": "8fd56635542f2b14daf560d76acbfe13",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/chart/bar/group_bar_chart.dart": {
-    "mtime": 1796088593.878183,
-    "ast_hash": "3bda17561ac19b88f65bae9997fef0ed",
+    "mtime": 1796100299.7840464,
+    "ast_hash": "10cdab7dc48ebb093bac5a08606338b8",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/bottom_navigation/bottom_navigation_item.dart": {
-    "mtime": 1796088593.913476,
+    "mtime": 1796100299.8020852,
     "ast_hash": "d3c9451633c56206f45aa7862e2c79a7",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/bottom_navigation/navbar_style.dart": {
-    "mtime": 1796088593.9192734,
-    "ast_hash": "6e11e5851e8d25c6776af68d1bb3196c",
+    "mtime": 1796100299.8024516,
+    "ast_hash": "3b1edc9f2478de30e03bc92f3e2ca4d8",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/bottom_navigation/bottom_navigation.dart": {
-    "mtime": 1796088593.9243891,
+    "mtime": 1796100299.8012497,
     "ast_hash": "c0de0fc34d985583e90a3f3b5943f9a6",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/bottom_navigation/bottom_navigation_helper.dart": {
-    "mtime": 1796088593.92925,
-    "ast_hash": "49c4ba15d46e7d20b78b9ab1f4acd361",
+    "mtime": 1796100299.8016803,
+    "ast_hash": "92e3b2ff72825389bc5c797fa4487ab0",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/bottom_navigation/style/circular_navbar.dart": {
-    "mtime": 1796088593.883317,
-    "ast_hash": "092c85e7c551fa6280ce9400943ffb36",
+    "mtime": 1796100299.8028002,
+    "ast_hash": "bda61afda220700d39fbddacaf489fa8",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/bottom_navigation/style/floating_circular_dot_navbar.dart": {
-    "mtime": 1796088593.8885179,
+    "mtime": 1796100299.803236,
     "ast_hash": "ef47dfc29aef5a7891661ebd05bf2a9b",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/bottom_navigation/style/floating_circular_text_navbar.dart": {
-    "mtime": 1796088593.893616,
-    "ast_hash": "a3f1b315bd086152fc3d70344656fe7c",
+    "mtime": 1796100299.8040407,
+    "ast_hash": "e82363f4d296f2e30ba38e8fce6afd37",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/bottom_navigation/style/floating_circular_navbar.dart": {
-    "mtime": 1796088593.8986526,
-    "ast_hash": "7529db7e38b00311c3c6ad2c9371cc24",
+    "mtime": 1796100299.8037016,
+    "ast_hash": "022da22594148a39c3faa834e406192c",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/bottom_navigation/style/floating_style_10.dart": {
-    "mtime": 1796088593.9035866,
+    "mtime": 1796100299.8043826,
     "ast_hash": "8d716abd68e9826e37da2352fd8bd0f3",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/bottom_navigation/style/floating_style_4.dart": {
-    "mtime": 1796088593.9084978,
+    "mtime": 1796100299.804666,
     "ast_hash": "c391a5803aad7455b5bf74946e6a7360",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/tittle_section/title_section.dart": {
-    "mtime": 1796088593.9347816,
-    "ast_hash": "db776b7bd9ed22a3e7f784700d1150a6",
+    "mtime": 1796100299.807803,
+    "ast_hash": "ab00d41b925e00ff5b8618b5a42775c4",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/stepper/stepper.dart": {
-    "mtime": 1796088593.9403636,
-    "ast_hash": "22ba63a886047c8f3d72cc3acad1bab1",
+    "mtime": 1796100299.8069046,
+    "ast_hash": "5666ff2d73363d36580f3bbd8e11fbe3",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/tab/tab.dart": {
-    "mtime": 1796088593.9463162,
-    "ast_hash": "02d27da012f743e0a2176e8328c9e5f0",
+    "mtime": 1798519676.2266781,
+    "ast_hash": "b685254e6c583c8c609c9350c36f5578",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/breadcrumbs/breadcrumbs.dart": {
-    "mtime": 1796088593.951436,
-    "ast_hash": "614df2a369ab213e1757a5ee013f54b6",
+    "mtime": 1796100299.805632,
+    "ast_hash": "24812ac27c98660f3ef3144238ff1aac",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/breadcrumbs/breadcrumb_item.dart": {
-    "mtime": 1796088593.9565947,
-    "ast_hash": "dc35b76e43aabf64923592fe3678340d",
+    "mtime": 1796100299.8051085,
+    "ast_hash": "56db94bde4526e7a3610f57bbd378faa",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/header/header.dart": {
-    "mtime": 1796088593.9620867,
-    "ast_hash": "07cf12679de630074fbc1c619691e093",
+    "mtime": 1798519720.7030795,
+    "ast_hash": "dccc0ef3b5380ee588b128f5c44fd3ce",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/navigation/header/header_action.dart": {
-    "mtime": 1796088593.9672763,
-    "ast_hash": "e8057c6f0eeea0867bf64fcde3fe3a3a",
+    "mtime": 1796100299.806454,
+    "ast_hash": "a49697c7e1f25facc9bee059ba8465a7",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/feedback/progress/progress.dart": {
-    "mtime": 1796088593.9723,
-    "ast_hash": "708e45b9ae03afe84b7d304f914ba8b8",
+    "mtime": 1796100299.788793,
+    "ast_hash": "d7dbb1fdbe803660bf6a10de1c0cbbd0",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/feedback/alert/alert.dart": {
-    "mtime": 1782465365.836488,
-    "ast_hash": "00ed5faf373b8473651c5ae335273563",
+    "mtime": 1796100299.7883935,
+    "ast_hash": "73947a77bca4ff6f7078c2aef17e1e67",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/fondation/hex_color.dart": {
-    "mtime": 1796088698.8186178,
+    "mtime": 1796100299.7895439,
     "ast_hash": "71e34f16ed8d4331b95879689644b5f2",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/fondation/tfont.dart": {
-    "mtime": 1796088594.0035665,
-    "ast_hash": "7e83b237fc038f825fba43dd72994a72",
+    "mtime": 1796100299.7898986,
+    "ast_hash": "c22dc0822f5eb4c37c8e6b779970851a",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/fondation/utils/tshadow.dart": {
-    "mtime": 1796088593.9824922,
+    "mtime": 1796100299.7915478,
     "ast_hash": "d7a902ae91d4dd7dbe7ddb32f3b2d118",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/fondation/container/container.dart": {
-    "mtime": 1796088593.9876103,
+    "mtime": 1796100299.789216,
     "ast_hash": "d8d03f9a64b7294260aaa47b177e52b8",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/fondation/theme/theme_manager.dart": {
-    "mtime": 1742799594.084436,
-    "ast_hash": "b3480a64c810d01f6194f14206cace2c",
+    "mtime": 1796100299.790661,
+    "ast_hash": "a17e9818ad4f9f78d036bba174c0adaa",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/fondation/theme/theme_provider.dart": {
-    "mtime": 1796088593.9929185,
-    "ast_hash": "30088ecfd2f9f02016ce8231a356164b",
+    "mtime": 1796100299.7910526,
+    "ast_hash": "61f92c2dfdee3c5576ba0b123640f764",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/fondation/theme/theme.dart": {
-    "mtime": 1796088593.9984236,
-    "ast_hash": "cc7ae0214c7c651b12c398af7d15325a",
+    "mtime": 1796100299.7902665,
+    "ast_hash": "2d594b2ccb8aba31bc2304e8b700a4e4",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/data_presentation/accordion/accordion.dart": {
-    "mtime": 1796088594.0092688,
-    "ast_hash": "d495a18c18bc66635fa94276fb97d51f",
+    "mtime": 1796100299.7873225,
+    "ast_hash": "7bf5d5b80c4d1042614543102a083880",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/data_presentation/avatar/avatar.dart": {
-    "mtime": 1796088594.0149066,
-    "ast_hash": "55bfd7319809487d418c607d8c7bea31",
+    "mtime": 1796100299.7877474,
+    "ast_hash": "26c129f6490a73261f5393654e56e2e2",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/data_presentation/badge/badge.dart": {
-    "mtime": 1796088594.0209181,
-    "ast_hash": "e392f78f985b3c905d70857c9f85c341",
+    "mtime": 1798519751.9943223,
+    "ast_hash": "391923d659dca2b4554c03d8c482de30",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/overlay/dialog/dialog.dart": {
-    "mtime": 1796088594.0266366,
-    "ast_hash": "81e2eede8749e497cd40d545fa3bc673",
+    "mtime": 1796100299.8084865,
+    "ast_hash": "f1ffb7959ed15d51d54f8655e59c8192",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/CHANGELOG.md": {
-    "mtime": 1796090272.0989802,
-    "ast_hash": "d81fa3ba3335f5917502b39414f56de7",
+    "mtime": 1798520305.8219066,
+    "ast_hash": "95b0df1e8b156ba6f0f020ae5ddc8226",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/README.md": {
-    "mtime": 1796090273.8150272,
-    "ast_hash": "0f717467100c83f450d229f522216bcf",
+    "mtime": 1798520083.1730642,
+    "ast_hash": "e3aa094edc16e22a0a973fcd596f6d2b",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/pubspec.yaml": {
-    "mtime": 1796088805.7730358,
-    "ast_hash": "4d52f9e3669efb0a465d2df9437a8d7c",
+    "mtime": 1798520083.1733704,
+    "ast_hash": "d1dcf0fb65a6853575363654edd8fd97",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/CONTRIBUTING.md": {
@@ -1540,13 +1540,13 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/analysis_options.yaml": {
-    "mtime": 1796088575.7890387,
+    "mtime": 1796100299.728296,
     "ast_hash": "d81dc5094ad09973eaf7f99a99bdc43e",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/.gitlab-ci.yml": {
-    "mtime": 1782196720.260717,
-    "ast_hash": "ebf7fc36d89fc291597d6e36f35cdc40",
+    "mtime": 1796105997.1137524,
+    "ast_hash": "4769dbf7d12e8c1c918d448e76fdfe09",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/README.md": {
@@ -1555,12 +1555,12 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/pubspec.yaml": {
-    "mtime": 1796090567.809455,
-    "ast_hash": "64e621529619e82abe423abd95db099f",
+    "mtime": 1798520305.8275888,
+    "ast_hash": "425a749a13c89ad397bb2c182760d0a6",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/analysis_options.yaml": {
-    "mtime": 1796088575.7928486,
+    "mtime": 1796100299.729977,
     "ast_hash": "33d8d2f7b7af52c5eaf407230a2a91d6",
     "semantic_hash": ""
   },
@@ -2365,12 +2365,12 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/screens/login_screen.dart": {
-    "mtime": 1796088594.1846302,
+    "mtime": 1796100299.7505026,
     "ast_hash": "f301316e272f2022b1e7261e9507922c",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/screens/home_screen.dart": {
-    "mtime": 1796088594.1903985,
+    "mtime": 1796100299.7501092,
     "ast_hash": "b9d99a16278c930ffe0629f4d096cb3c",
     "semantic_hash": ""
   },
@@ -2380,8 +2380,8 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/lib/services/secure_storage_service.dart": {
-    "mtime": 1782465365.8026826,
-    "ast_hash": "f560367f7d144a3ceb59235f5ac517e6",
+    "mtime": 1798520305.8219664,
+    "ast_hash": "e951a367422b27d88cb5494897f4eb5a",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/.opencode/opencode.json": {
@@ -2440,178 +2440,178 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/DESIGN.md": {
-    "mtime": 1786439560.8264518,
-    "ast_hash": "23b9e90e9fad441696928d8aa8a12753",
+    "mtime": 1798523265.8060417,
+    "ast_hash": "001945bafa593d488a0f071d573ea79e",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/accordion.md": {
-    "mtime": 1782465365.778019,
-    "ast_hash": "8c72e0c587409c816cac634577d4d5a6",
+    "mtime": 1798523440.2022882,
+    "ast_hash": "c287ab1f06861e1e239ed23e9b798b21",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/title_section.md": {
-    "mtime": 1782465365.783878,
-    "ast_hash": "fb2f2e94ed50124a00af33e10938075c",
+    "mtime": 1798523433.679168,
+    "ast_hash": "3c13dd459e98c54769fd3bd8aa6a3b38",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/radio.md": {
-    "mtime": 1782465365.7819479,
-    "ast_hash": "b48a5cea27c9f9797387f6db8a638b26",
+    "mtime": 1798523433.6774817,
+    "ast_hash": "60b3e63b7bf3599d7962a934928e4a3a",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/slider.md": {
-    "mtime": 1796090177.729961,
-    "ast_hash": "f32ce3ebcf41f4c987816b513d2c4186",
+    "mtime": 1798523433.677998,
+    "ast_hash": "d10fe5b19df98ee7c8a651e0db9b1258",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/calendar.md": {
-    "mtime": 1784620215.9059336,
-    "ast_hash": "0970a59b58ab89f20c44bdd0cf1127c4",
+    "mtime": 1798523433.676017,
+    "ast_hash": "476ce28c901a898bf897a3b3df49c93f",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/check_box_group.md": {
-    "mtime": 1782465365.7805078,
-    "ast_hash": "91515e22b55aa2ba5054880b3676f112",
+    "mtime": 1798523433.6764054,
+    "ast_hash": "02b8e7efafc0faf0c5d85bf3723b8879",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/button.md": {
-    "mtime": 1789447774.3569727,
-    "ast_hash": "d1cdac230a5f3c8fc316b7e4f9d176ac",
+    "mtime": 1798523433.6755521,
+    "ast_hash": "938fd3b9da0fca010d542ee84c6abee6",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/alert.md": {
-    "mtime": 1782465365.7783127,
-    "ast_hash": "ba0c7e08932e4f2c9340ed9be74284cf",
+    "mtime": 1798523433.674052,
+    "ast_hash": "8f4ea65dacaae789eace49270d05c220",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/breadcrumbs.md": {
-    "mtime": 1782465365.779494,
-    "ast_hash": "15555a736a41c1e2b6a0d923aca16f89",
+    "mtime": 1798523433.6752677,
+    "ast_hash": "785d08e60fa187e0a395995d38040c88",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/check_box.md": {
-    "mtime": 1782465365.7802527,
-    "ast_hash": "db92acd9721592393c0f7b40683684c8",
+    "mtime": 1798523433.6762753,
+    "ast_hash": "a1b9de67b06fb4e83adf57f4f0bcd956",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/textfield.md": {
-    "mtime": 1782465365.7830997,
-    "ast_hash": "6633aff9f9df370162002c80765da1f4",
+    "mtime": 1798523433.6787121,
+    "ast_hash": "6a62beca6e19ae9d5501c79ba6974396",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/progress.md": {
-    "mtime": 1782465365.7817335,
-    "ast_hash": "2ad419aa1394ffc35bc1c8144e0bbcac",
+    "mtime": 1798523433.6773522,
+    "ast_hash": "f6e39f0e5f01b74da960068742558d57",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/component_template.md": {
-    "mtime": 1782465365.7807343,
-    "ast_hash": "faa18ffd6e2b59a184c8624aa4639ccc",
+    "mtime": 1798523433.676534,
+    "ast_hash": "226c061521bf8054c2a63e34d927c536",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/dropdown.md": {
-    "mtime": 1782465365.7811105,
-    "ast_hash": "64130375948ba72344740db0b3f92b0b",
+    "mtime": 1798523433.676795,
+    "ast_hash": "21b3bb61cfe8181ece7fdf63de688774",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/bottom_navigation.md": {
-    "mtime": 1796090177.7359328,
-    "ast_hash": "4ee8cf8ac5dd72d583d1900af28ea368",
+    "mtime": 1798523433.675125,
+    "ast_hash": "7e1c0e20375f49f83f58b9010c61eb86",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/radio_group.md": {
-    "mtime": 1782465365.7823975,
-    "ast_hash": "44ff4698c93e6367a129f269d26765f6",
+    "mtime": 1798523433.6778681,
+    "ast_hash": "c84ea78cd0b4f63858b3e89cb012cc15",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/dialog.md": {
-    "mtime": 1796090177.7413285,
-    "ast_hash": "6777dc8dae5f08217d834a5d9a135863",
+    "mtime": 1798523433.6766624,
+    "ast_hash": "eaacc918081e5cb963ed589c674d3799",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/header.md": {
-    "mtime": 1792554197.439907,
-    "ast_hash": "5b329263af73153bf5fe4cc7ebdaeec6",
+    "mtime": 1798523433.6772382,
+    "ast_hash": "46c1152037e0e7b22e5d3771ad043faf",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/stepper.md": {
-    "mtime": 1782465365.782781,
-    "ast_hash": "584cb67a70f6769ae8e7e2c4f5344bd9",
+    "mtime": 1798523433.6781166,
+    "ast_hash": "ae47df45bcd002f0119ddbedf783fa1c",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/tile_group.md": {
-    "mtime": 1782465365.7835677,
-    "ast_hash": "e2fadf32bd2ff0ecc96a3ab3727eba90",
+    "mtime": 1798523433.678933,
+    "ast_hash": "52b8aeb936eddbdf6c3eb7b08f53c599",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/tile.md": {
-    "mtime": 1782465365.783412,
-    "ast_hash": "08f094fd5811094f453b4f5322aec018",
+    "mtime": 1798523433.678831,
+    "ast_hash": "e85d866b92504f2bd64df5f483daa868",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/chart.md": {
-    "mtime": 1782465365.7800972,
-    "ast_hash": "61890797fc6886fb3aa65cba9cc46d5e",
+    "mtime": 1798523433.6761534,
+    "ast_hash": "02a19fcf98579f37ecf96746dff9ba4b",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/switch.md": {
-    "mtime": 1792550689.8896759,
-    "ast_hash": "1c174bc037e181d648951385a2b680a0",
+    "mtime": 1798523433.6782477,
+    "ast_hash": "ce3a003e2678d8174b3004d0230cbce2",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/avatar.md": {
-    "mtime": 1782465365.7788718,
-    "ast_hash": "776a5837d419576f7b3c0f75303fa365",
+    "mtime": 1798523433.6743681,
+    "ast_hash": "9a02c442d9487fcd2cd88bebbe3c9121",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/font.md": {
-    "mtime": 1782465365.7813208,
-    "ast_hash": "5a420936632502871413a4c302061ea6",
+    "mtime": 1798523433.6770027,
+    "ast_hash": "48840c607eb07142e790f42aecdc93df",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/badge.md": {
-    "mtime": 1782465365.7790303,
-    "ast_hash": "815e6b15cc2241c38e3b16872f0871f2",
+    "mtime": 1798523433.6745632,
+    "ast_hash": "eccd2531f8fce72f905f63a07930b1bf",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/foundation/shadows.md": {
-    "mtime": 1786438807.910842,
-    "ast_hash": "c7ab5d5efe66ff45fdeb7d0d6462e415",
+    "mtime": 1798523279.1987133,
+    "ast_hash": "d233a248f48e7cd6cfbbae8b71dd2bc1",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/foundation/colors.md": {
-    "mtime": 1786438799.1902795,
-    "ast_hash": "f9ef283b7b06aa6a0d743d0bfbd3f0d3",
+    "mtime": 1798523284.1536064,
+    "ast_hash": "2331a25f400d5249969d0c7d3bc0ae97",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/foundation/spacing.md": {
-    "mtime": 1786438805.8495996,
-    "ast_hash": "76be2ac14348e1ffacd21ec99bbffff3",
+    "mtime": 1798523284.154004,
+    "ast_hash": "e29bca8344ee01751c1abc862d68f87e",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/foundation/typography.md": {
-    "mtime": 1786438802.823663,
-    "ast_hash": "e523502f589e9623a63a80295b87074f",
+    "mtime": 1798523279.198993,
+    "ast_hash": "19b9dcf00f1cd68ab77b9482d70ca85a",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/components/tab.md": {
-    "mtime": 1786439026.8417318,
-    "ast_hash": "a8f730ce9fc9d3233318f8fbf869d75f",
+    "mtime": 1798523433.6785715,
+    "ast_hash": "834cf3178c97705645e93fccb9271691",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/guides/theme-setup.md": {
-    "mtime": 1786438826.5425248,
-    "ast_hash": "cbba1fe3d52b9c0783d813a81dfc4107",
+    "mtime": 1798523284.1535654,
+    "ast_hash": "8b4e8394e6ddf3bb5eee3ac32aa7cdd1",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/guides/best-practices.md": {
-    "mtime": 1786438821.6770246,
-    "ast_hash": "53451e88a4b400c0d549fef7f62b175d",
+    "mtime": 1798523249.554735,
+    "ast_hash": "1f90730683033a17a0b13f9e7e1511cb",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/guides/interaction-patterns.md": {
-    "mtime": 1786438814.0190952,
-    "ast_hash": "a80d53921f43a20d44e81282cfd6fd7c",
+    "mtime": 1798523279.2006574,
+    "ast_hash": "8a7809d9fa7a85f57d2a1327065bda8d",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/lib/src/form/button/button_loading_position.dart": {
@@ -2620,18 +2620,63 @@
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/test/navigation/header_search_test.dart": {
-    "mtime": 1796088594.260003,
-    "ast_hash": "4731652d917ae3e6b308cc4bdf8658cb",
+    "mtime": 1796100299.8108664,
+    "ast_hash": "3bac5fa9f572298df974e2fbb39cc138",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/test/form/switch_test.dart": {
-    "mtime": 1796088594.2543352,
-    "ast_hash": "c21a8ced3f9c9d64cf381f18d343143f",
+    "mtime": 1796100299.8100765,
+    "ast_hash": "cd2d524a6fc5d3abc801ee6b2dc6a07b",
     "semantic_hash": ""
   },
   "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/MIGRATION-material_ui.md": {
-    "mtime": 1796032438.7063506,
-    "ast_hash": "3bdc7da60510e7518903c6f1f53c5ac2",
+    "mtime": 1796109586.4760163,
+    "ast_hash": "edaf35724e54d37e26c25ea4ce60e2a4",
+    "semantic_hash": ""
+  },
+  "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/test/form/dropdown_search_test.dart": {
+    "mtime": 1796100299.809494,
+    "ast_hash": "0db84a206a8f005d1df2c80c81dcb057",
+    "semantic_hash": ""
+  },
+  "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/example/test/material_ui_screens_test.dart": {
+    "mtime": 1796100299.7530446,
+    "ast_hash": "d0102fc564025aff94d4b9446e68b424",
+    "semantic_hash": ""
+  },
+  "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/tool/mirror_github.sh": {
+    "mtime": 1796104453.0194643,
+    "ast_hash": "426af20ebb7fb776094684e0e1d5d705",
+    "semantic_hash": ""
+  },
+  "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/test/form/calendar_working_day_predicate_test.dart": {
+    "mtime": 1798519659.6874652,
+    "ast_hash": "b1eeb4541ca231ebc1d6bea0d5f6d733",
+    "semantic_hash": ""
+  },
+  "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/test/navigation/tabs_test.dart": {
+    "mtime": 1798519702.469498,
+    "ast_hash": "924f3103f3c3d7b83dab3ef43a12bd12",
+    "semantic_hash": ""
+  },
+  "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/test/navigation/header_subtitle_test.dart": {
+    "mtime": 1798519738.1048534,
+    "ast_hash": "f080bc331ad924b3c6cb0c9c8af96ca6",
+    "semantic_hash": ""
+  },
+  "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/test/data_presentation/badge_test.dart": {
+    "mtime": 1798519755.3007803,
+    "ast_hash": "04ba64c2f2af82eb2973156ec74312a3",
+    "semantic_hash": ""
+  },
+  "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/llms.txt": {
+    "mtime": 1798523265.8063369,
+    "ast_hash": "c74119ad4a27ad815299522793ff0f32",
+    "semantic_hash": ""
+  },
+  "/Users/mobiledev/AndroidStudioProjects/tlab-kickstart-repository/flutter-component/doc/README.md": {
+    "mtime": 1798523265.8028245,
+    "ast_hash": "b6af732ef02e841462736ca6f36d367b",
     "semantic_hash": ""
   }
 }

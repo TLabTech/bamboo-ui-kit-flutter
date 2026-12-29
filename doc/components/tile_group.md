@@ -1,141 +1,132 @@
 # Tile Group
 
-Overview
-- TGroupTile is a grouped tile container.
+## Overview
 
-Features
-- Group multiple TTile items into a single card-like container.
-- Optional titled header for the group.
-- Toggleable internal dividers (enableBorder / enableBorder).
-- Optional radio selection across tiles (enableRadio) with parent callbacks.
-- Customizable background and border colors.
-- Integrates with TThemeManager and TFont helpers for consistent styling.
+`TGroupTile<T>` stacks `TTile<T>` rows inside a shared rounded container with optional title,
+shared border, and optional radio selection managed by the group.
 
-## 📦 Import
+## Features
+
+- Groups multiple `TTile<T>` widgets with shared background/border and rounded corners.
+- Optional group `title`.
+- Optional radio selection (`enableRadio`, `initialValue`, `onChanged`).
+- Enabled/disabled group styling.
+- Preserves individual tile `onPress` callbacks.
+
+## When to Use
+
+- Use for settings groups, selectable option lists, or related rows that should appear as one
+  bordered block.
+- Use [Tile](tile.md) for a single standalone row.
+- Use [Radio Group](radio_group.md) when options are purely text radios without tile layouts.
+- Use [Accordion](accordion.md) for expandable groups.
+
+## Import
 
 ```dart
 import 'package:flutter_bamboo_ui_kit/core.dart';
+import 'package:material_ui/material_ui.dart';
 ```
 
-## Usage
-```dart
-TGroupTile(
-  enableBorder: true,
-  tiles: [
-    TTile(
-      title: "Profile",
-      subtitle: "Manage your profile",
-      detail: "Edit",
-      prefixIcon: Icon(
-        Icons.person_outline,
-        color: isDarkMode ? Colors.white : Colors.black54,
-      ),
-      suffixIcon: Icon(
-        Icons.chevron_right,
-        color: isDarkMode ? Colors.white : Colors.black54,
-      ),
-      onPress: () {
-        print('pressing profile');
-      },
-      enable: false,
-    ),
-    TTile(
-      title: "Security",
-      subtitle: "Change password & security settings",
-      detail: "Update",
-      prefixIcon: Icon(
-        Icons.lock_outline,
-        color: isDarkMode ? Colors.white : Colors.black54,
-      ),
-      suffixIcon: Icon(
-        Icons.chevron_right,
-        color: isDarkMode ? Colors.white : Colors.black54,
-      ),
-      onPress: () {
-        print('pressing security');
-      },
-    ),
-    TTile(
-      title: "Notifications",
-      subtitle: "Customize notification preferences",
-      detail: "Manage",
-      prefixIcon: Icon(
-        Icons.notifications_outlined,
-        color: isDarkMode ? Colors.white : Colors.black54,
-      ),
-      suffixIcon: Icon(
-        Icons.chevron_right,
-        color: isDarkMode ? Colors.white : Colors.black54,
-      ),
-    ),
-  ],
-)
-```
+> Snippets assume `context` is a `BuildContext` inside `build()` and `theme` is
+> `TThemeProvider.of(context)`. See [Documentation index](../README.md#read-this-first-humans-and-ai).
 
-UI Preview
+## Usage Example
 
-![Tile Group Preview](../assets/tile/tile_group_preview.gif)
-
-### Additional Usage Examples
-
-### No-divider group
-```dart
-TGroupTile(
-  enableBorder: false,
-  tiles: [
-    TTile(
-      title: "Profile",
-      subtitle: "Manage your profile",
-      detail: "Edit",
-      prefixIcon: Icon(Icons.person_outline),
-      suffixIcon: Icon(Icons.chevron_right),
-      onPress: () => print('pressing profile'),
-    ),
-    TTile(
-      title: "Security",
-      subtitle: "Change password & security settings",
-      detail: "Update",
-      prefixIcon: Icon(Icons.lock_outline),
-      suffixIcon: Icon(Icons.chevron_right),
-      onPress: () => print('pressing security'),
-    ),
-    TTile(
-      title: "Notifications",
-      subtitle: "Customize notification preferences",
-      detail: "Manage",
-      prefixIcon: Icon(Icons.notifications_outlined),
-      suffixIcon: Icon(Icons.chevron_right),
-      enable: false,
-    ),
-  ],
-)
-```
-
-### Enable radio selection (single choice across tiles)
 ```dart
 TGroupTile<String>(
-  title: "Choose network",
+  title: 'Shipping speed',
+  initialValue: 'standard',
   enableRadio: true,
-  initialValue: "wifi_home",
-  onChanged: (value) {
-    print('Selected: $value');
-  },
-  tiles: [
-    TTile(
-      title: "Home Wi‑Fi",
-      value: "wifi_home",
-      showRadio: true,
-    ),
-    TTile(
-      title: "Office Wi‑Fi",
-      value: "wifi_office",
-      showRadio: true,
-    ),
-    TTile(
-      title: "Public Hotspot",
-      value: "wifi_public",
-      showRadio: true,
-    ),
+  tiles: const [
+    TTile<String>(title: 'Standard', subtitle: '3–5 business days', value: 'standard'),
+    TTile<String>(title: 'Express', subtitle: '1–2 business days', value: 'express'),
   ],
-)
+  onChanged: (value) {
+    // Handle selected value
+  },
+);
 ```
+
+## API
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tiles` | `List<TTile<T>>` | required | Rows rendered inside the group. |
+| `title` | `String?` | `null` | Optional heading above the group. |
+| `backgroundColor` | `Color?` | `theme.background` | Container background when enabled. |
+| `borderColor` | `Color?` | `theme.border` | Container border color. |
+| `enable` | `bool` | `true` | Enables/disables the group appearance and styling. |
+| `enableBorder` | `bool` | `true` | Toggles the border around the group. |
+| `enableRadio` | `bool` | `false` | Shows radio indicators and manages selection. |
+| `initialValue` | `T?` | `null` | Initially selected tile value when `enableRadio` is true. |
+| `onChanged` | `ValueChanged<T?>?` | `null` | Called with the selected tile value. |
+
+## Variants
+
+### Radio list
+
+```dart
+TGroupTile<String>(
+  title: 'Plan',
+  enableRadio: true,
+  initialValue: 'pro',
+  tiles: const [
+    TTile<String>(title: 'Free', value: 'free'),
+    TTile<String>(title: 'Pro', value: 'pro'),
+  ],
+  onChanged: (value) {},
+);
+```
+
+### Action rows without radio
+
+```dart
+TGroupTile<String>(
+  title: 'Account',
+  tiles: [
+    TTile<String>(title: 'Profile', onPress: () {}),
+    TTile<String>(title: 'Security', onPress: () {}),
+  ],
+);
+```
+
+### Disabled group
+
+```dart
+TGroupTile<String>(
+  title: 'Organization',
+  enable: false,
+  tiles: const [
+    TTile<String>(title: 'Members'),
+    TTile<String>(title: 'Billing'),
+  ],
+);
+```
+
+## Behavior & States
+
+- Selection state is internal, initialized from `initialValue`; tapping a tile with radio enabled
+  updates the selection and calls `onChanged`.
+- `onChanged` emits the selected tile's `value` (nullable type on the callback).
+- Individual tiles keep their own `onPress` callbacks; the group wraps each tile with a tap handler.
+- When `enableRadio` is true, the group copies each tile with `showRadio: true` and the group's
+  selection state.
+- Disabled groups use the muted background color; visual border can be toggled with `enableBorder`.
+
+## Accessibility
+
+- Provide a `title` for the group when displayed as a form field set.
+- Radio selection is visual; pair with clear title/subtitle text for each tile.
+- Ensure tile `onPress` actions remain reachable and labeled.
+
+## Related Components
+
+- [Tile](tile.md) — individual row API and states.
+- [Radio Group](radio_group.md) — text-only radio sets.
+- [Checkbox Group](check_box_group.md) — multi-select option sets.
+
+## UI Preview
+
+Run `example/lib/tile/tile_group_screen.dart`. No preview GIF is committed under
+`doc/assets/tile/` yet.

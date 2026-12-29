@@ -17,20 +17,23 @@ The design system uses a consistent 8px base unit for spacing:
 
 ```dart
 Padding(
-  padding: EdgeInsets.all(16),      // md
-  child: TButton(),
-)
+  padding: const EdgeInsets.all(16), // md
+  child: TButtonPrimary(text: 'Save', onPressed: () {}),
+);
 
-Padding(
-  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-  child: THeader(),
-)
+Scaffold(
+  appBar: THeader(title: 'Title'),
+  body: Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+    child: const SizedBox.shrink(),
+  ),
+);
 
 Container(
-  padding: const EdgeInsets.all(24),  // lg
-  margin: const EdgeInsets.only(bottom: 16),  // md
-  child: Text('Content'),
-)
+  padding: const EdgeInsets.all(24), // lg
+  margin: const EdgeInsets.only(bottom: 16), // md
+  child: Text('Content', style: TFontRegular.body(context)),
+);
 ```
 
 ## Border Radius

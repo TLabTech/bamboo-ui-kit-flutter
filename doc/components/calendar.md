@@ -1,145 +1,160 @@
 # Calendar
 
-Overview
-- A flexible, themable calendar widget for selecting single, multiple, or ranged dates. Use it when you need event markers, range selection with business-day or calendar-day limits, or programmatic navigation/selection from parent widgets.
-- Component source: [`TCalendar`](../../lib/src/form/calendar/calendar.dart) — [lib/src/form/calendar/calendar.dart](../../lib/src/form/calendar/calendar.dart)
+## Overview
 
-Features
-- Single, multi, and range selection modes via [`SelectionMode`](../../lib/src/form/calendar/calendar.dart).
-- Event markers and event tap callback using [`EventData`](../../lib/src/form/calendar/event_data.dart).
-- Programmatic control through a `GlobalKey<TCalendarState>`: jump/animate and select dates.
-- Range limits: max calendar days (`maxRangeLength`) and max working days (`maxWorkingDays`).
-- Custom working-day definitions via `workingDayPredicate` (defaults to Monday–Friday).
-- Date disabling via `selectableDayPredicate` — any date for which the predicate returns `false` is dimmed and cannot be selected.
-- Year/month navigation with compact month & year pickers.
+`TCalendar` is a themeable date picker for selecting a single date, multiple dates, or a date range,
+with optional event markers, selectable-day rules, range limits, and programmatic navigation.
 
-## 📦 Import
+## Features
+
+- Selection modes: `SelectionMode.single`, `SelectionMode.multi`, `SelectionMode.range`.
+- Event markers via `EventData` and tap handling via `onEventTap`.
+- Range limits: `maxRangeLength` (calendar days) and `maxWorkingDays`.
+- Custom working-day predicate (defaults to Monday–Friday).
+- Disabling dates via `selectableDayPredicate`.
+- Year/month navigation and compact month/year pickers.
+- Programmatic control through `GlobalKey<TCalendarState>`: jump/animate, select/clear dates.
+
+## When to Use
+
+- Use for booking, scheduling, reporting periods, or any date/range selection with custom rules.
+- Avoid using a full calendar for simple date-of-birth fields where a compact date field or picker
+  suffices.
+
+## Import
 
 ```dart
 import 'package:flutter_bamboo_ui_kit/core.dart';
+import 'package:material_ui/material_ui.dart';
 ```
 
-## Usage 
+> Snippets assume `context` is a `BuildContext` inside `build()` and `theme` is
+> `TThemeProvider.of(context)`. See [Documentation index](../README.md#read-this-first-humans-and-ai).
+
+## Usage Example
 
 ```dart
 TCalendar(
-  firstDay: DateTime(2000, 4, 4),
-  lastDay: DateTime(2030, 1, 2),
+  firstDay: DateTime(2026, 1, 1),
+  lastDay: DateTime(2026, 12, 31),
+  initialDate: DateTime(2026, 12, 29),
   selectionMode: SelectionMode.range,
-  maxWorkingDays: 2,
-  maxRangeLength: 5,
-  onSelectionChanged: (selectedDates) {
-    final state = calendarKey.currentState;
-    if (state?.isRangeComplete == true) {
-      print('Range: ${state?.rangeStart} to ${state?.rangeEnd}');
-    }
-    print('Selected ${selectedDates.length} dates: $selectedDates');
-
-    final workingDays = selectedDates
-        .where((d) => d.weekday >= DateTime.monday && d.weekday <= DateTime.friday)
-        .toList();
-    print('Selected: ${selectedDates.length} calendar days, ${workingDays.length} working days');
-  },
+  maxRangeLength: 14,
   events: [
     EventData(
-      date: DateTime(2025, 2, 18),
-      title: 'Meeting',
-      description: 'Discuss project updates',
-    ),
-    EventData(
-      date: DateTime(2025, 3, 1),
-      title: 'Deadline',
+      date: DateTime(2026, 12, 29),
+      title: 'Team review',
+      description: 'Quarterly planning',
     ),
   ],
-  onEventTap: (event) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Tapped: ${event.title}')),
-    );
+  onSelectionChanged: (dates) {
+    // Handle selected dates
   },
-)
+  onEventTap: (event) {
+    // Handle event tap
+  },
+);
 ```
 
-UI Preview
+## API
 
-![Calendar Preview](../assets/calendar/calendar_preview.gif)
+### `TCalendar`
 
-## Additional Usage Examples
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `events` | `List<EventData>` | `const []` | Event markers displayed on dates. |
+| `onEventTap` | `Function(EventData)?` | `null` | Called when an event marker is tapped. |
+| `onSelectionChanged` | `Function(Set<DateTime>)?` | `null` | Called with the updated selection. |
+| `selectionMode` | `SelectionMode` | `SelectionMode.single` | `single`, `multi`, or `range`. |
+| `initialDate` | `DateTime?` | `null` | Initially focused/selected date. |
+| `firstDay` | `DateTime` | required | Earliest navigable date. |
+| `lastDay` | `DateTime` | required | Latest navigable date. |
+| `maxRangeLength` | `int?` | `null` | Maximum number of calendar days in a range. |
+| `maxWorkingDays` | `int?` | `null` | Maximum number of working days in a range. |
+| `selectableDayPredicate` | `bool Function(DateTime)?` | `null` | Return `false` to dim and disable a date. |
+| `workingDayPredicate` | `bool Function(DateTime)?` | Mon–Fri | Defines working days used by `maxWorkingDays`. |
+
+### `EventData`
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `date` | `DateTime` | required | Date the event marker belongs to. |
+| `title` | `String` | required | Event title. |
+| `description` | `String?` | `null` | Optional event detail. |
+| `startTime` | `DateTime?` | `null` | Optional start time. |
+| `endTime` | `DateTime?` | `null` | Optional end time. |
+
+### `TCalendarState` (via `GlobalKey<TCalendarState>`)
+
+Methods: `jumpToDate`, `animateToDate`, `jumpToAndSelectDate`, `animateToAndSelectDate`,
+`selectDate`, `selectDates`, `selectDateRange`, `updateSelection`, `clearSelection`.
+Read-only getters: `selectedDates`, `selectedDate`, `rangeStart`, `rangeEnd`.
+
+## Variants
+
+### Single date with disabled days
 
 ```dart
-// Attach a GlobalKey<TCalendarState> (calendarKey) and call:
-calendarKey.currentState?.jumpToAndSelectDate(DateTime.now());
+TCalendar(
+  firstDay: DateTime(2026, 1, 1),
+  lastDay: DateTime(2026, 12, 31),
+  selectableDayPredicate: (date) => date.weekday != DateTime.sunday,
+);
 ```
 
-Single-date calendar (example variant)
+### Multiple dates
+
 ```dart
-// Example: Single selection calendar with events
-final GlobalKey<TCalendarState> calendarKey = GlobalKey<TCalendarState>();
+TCalendar(
+  firstDay: DateTime(2026, 1, 1),
+  lastDay: DateTime(2026, 12, 31),
+  selectionMode: SelectionMode.multi,
+  onSelectionChanged: (dates) {},
+);
+```
+
+### Programmatic control
+
+```dart
+final calendarKey = GlobalKey<TCalendarState>();
 
 TCalendar(
   key: calendarKey,
-  firstDay: DateTime(2000, 4, 4),
-  lastDay: DateTime(2030, 1, 2),
-  selectionMode: SelectionMode.single,
-  onSelectionChanged: (selectedDates) {
-    print('Selected ${selectedDates.length} dates: $selectedDates');
-  },
-  events: [
-    EventData(date: DateTime(2025, 2, 18), title: 'Meeting'),
-  ],
-  onEventTap: (event) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Tapped: ${event.title}')),
-    );
-  },
-)
-```
-
-### Disabling dates
-
-Use `selectableDayPredicate` to disable specific dates. Dates for which the predicate returns `false` will be dimmed and non-interactive.
-
-```dart
-// Only allow selection from 10 days ago up to today
-TCalendar(
-  firstDay: DateTime(2000, 4, 4),
-  lastDay: DateTime(2030, 1, 2),
-  selectionMode: SelectionMode.single,
-  selectableDayPredicate: (day) {
-    final today = DateTime.now();
-    final tenDaysAgo = today.subtract(Duration(days: 10));
-    return day.isAfter(tenDaysAgo.subtract(Duration(days: 1))) && !day.isAfter(today);
-  },
-)
-```
-
-```dart
-// Only allow selection of dates up to 2 days from now
-TCalendar(
-  firstDay: DateTime(2000, 4, 4),
-  lastDay: DateTime(2030, 1, 2),
-  selectionMode: SelectionMode.single,
-  selectableDayPredicate: (day) => !day.isAfter(DateTime.now().add(Duration(days: 2))),
-)
-```
-
-### Working-day predicate
-
-By default `maxWorkingDays` counts Monday–Friday. Use `workingDayPredicate`
-to exclude holidays or define a different working week; days it rejects are
-not counted toward the limit.
-
-```dart
-final holidays = {DateTime(2027, 1, 5)};
-
-TCalendar(
-  firstDay: DateTime(2027, 1, 1),
-  lastDay: DateTime(2027, 12, 31),
+  firstDay: DateTime(2026, 1, 1),
+  lastDay: DateTime(2026, 12, 31),
   selectionMode: SelectionMode.range,
-  maxWorkingDays: remainingLeave,
-  workingDayPredicate: (day) =>
-      day.weekday != DateTime.saturday &&
-      day.weekday != DateTime.sunday &&
-      !holidays.contains(day),
-  selectableDayPredicate: (day) => /* quota & availability checks */ true,
-)
+);
+
+// Later:
+calendarKey.currentState?.jumpToAndSelectDate(DateTime(2026, 6, 15));
+calendarKey.currentState?.clearSelection();
 ```
+
+## Behavior & States
+
+- Tapping a selectable date updates the internal selection and calls `onSelectionChanged`.
+- Disabled dates (predicate returns `false`) cannot be selected.
+- In range mode, selection applies `maxRangeLength` and `maxWorkingDays`, trimming/adjusting the
+  range accordingly.
+- Switching months/years updates the focused view; year navigation is bounded by `firstDay` and
+  `lastDay`.
+- `selectDate`/`selectDates`/`selectDateRange` reject non-selectable dates where applicable.
+
+## Accessibility
+
+- Day cells are tappable text; ensure the calendar is surrounded by a visible label describing the
+  field ("Check-in date").
+- Event markers are visual; include important event information in text outside the calendar when
+  it affects decisions.
+- Verify contrast for selected, disabled, and event-highlighted dates in both themes.
+
+## Related Components
+
+- [TextField](textfield.md) — compact date input alongside or instead of a calendar.
+- [Dialog](dialog.md) — wrap a calendar in a modal picker if needed.
+- [Tile](tile.md) — display the chosen date summary.
+
+## UI Preview
+
+Run `example/lib/form/calendar_screen.dart`. No preview GIF is committed under
+`doc/assets/calendar/` yet.

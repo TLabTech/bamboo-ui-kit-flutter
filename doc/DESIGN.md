@@ -2,7 +2,23 @@
 
 A comprehensive design system and component library for Flutter applications, built on foundational design principles with a focus on consistency, accessibility, and developer experience.
 
-**Version:** 0.0.3 | **Status:** Production | **Last Updated:** May 2026
+**Version:** 0.1.0-dev.1 | **Status:** Pre-release | **Last Updated:** December 2026
+
+> **Platform requirement:** Bamboo `0.1.0-dev.1`+ is built on
+> [`material_ui`](https://pub.dev/packages/material_ui), not `package:flutter/material.dart`.
+> Build the app `MaterialApp` with `material_ui` and wrap any legacy `flutter/material` dependency
+> in a `MaterialThemeBridge` (see the repository `README.md`, "Upgrading from 0.0.x").
+> Minimum environment: Dart `^3.13.0`, Flutter `>=3.47.0`.
+
+---
+
+## Start Here
+
+| Audience | Entry point |
+| --- | --- |
+| Humans using components in an app | [Documentation index](README.md) → [Theme setup](guides/theme-setup.md) → [Best practices](guides/best-practices.md) |
+| AI agents / coding assistants | [Documentation index](README.md) → [`llms.txt`](llms.txt) → component API tables |
+| Contributors extending the kit | [Component template](components/component_template.md) + the checklist in [Documentation index](README.md) |
 
 ---
 
@@ -41,46 +57,34 @@ A comprehensive design system and component library for Flutter applications, bu
 
 | Class | Purpose | Location |
 |-------|---------|----------|
-| `TTheme` | Centralized theme data with colors, typography, and styling tokens | `src/fondation/theme/theme.dart` |
-| `TThemeManager` | BLoC-based state management for theme switching | `src/fondation/theme/theme_manager.dart` |
-| `TThemeProvider` | Widget wrapper providing theme context to children | `src/fondation/theme/theme_provider.dart` |
-| `TFont` | Typography system with predefined text styles | `src/fondation/tfont.dart` |
-| `HexColor` | Color palette with 50-950 variants per color family | `src/fondation/hex_color.dart` |
-| `TShadow` | Elevation system with 3 predefined shadow sizes | `src/fondation/utils/tshadow.dart` |
+| `TTheme` | Centralized theme data with semantic colors, typography, and styling tokens | `lib/src/fondation/theme/theme.dart` |
+| `TThemeManager` | `Cubit<TTheme>` state management for theme switching | `lib/src/fondation/theme/theme_manager.dart` |
+| `TThemeProvider` | Widget wrapper providing theme context to children | `lib/src/fondation/theme/theme_provider.dart` |
+| `TFontRegular` / `TFontBold` | Typography helpers with predefined text styles | `lib/src/fondation/tfont.dart` |
+| `HexColor` | Color palette with 50–950 variants per color family | `lib/src/fondation/hex_color.dart` |
+| `TShadow` | Elevation system with 3 predefined shadow sizes | `lib/src/fondation/utils/tshadow.dart` |
+| `TContainerWBoxDecoration` | Reusable decorated container helper | `lib/src/fondation/container/container.dart` |
 
 ---
 
 ## Component Hierarchy
 
 ### Tier 1: Foundational Components
-Avatar, Badge, Icon — basic building blocks.
+Avatar, Badge, Icon-like building blocks.
 
 ### Tier 2: Form Components
-Button (5 variants), TextField (3 variants), Checkbox, Radio, Switch, Dropdown, Slider.
+Button (6 variants), TextField (4 variants), Checkbox (single + group), Radio (single + group),
+Switch, Dropdown (simple + searchable), Slider.
 
 ### Tier 3: Navigation Components
-Header/AppBar, Bottom Navigation, Breadcrumb, Tab.
+Header/AppBar (default, nested, homepage, search, brand), Bottom Navigation, Breadcrumbs, Tabs,
+Stepper, Title Section.
 
-### Tier 4: Data Presentation
-Progress, Alert, Dialog, Tile, Card, Chart, Accordion.
+### Tier 4: Data Presentation & Feedback
+Progress, Alert, Dialog, Accordion, Tile, Tile Group, Charts, Calendar.
 
 ### Tier 5: Composite Components
-Header (Homepage variant), Bottom Navigation, Calendar, Stepper.
-
----
-
-## Most Used Components
-
-### Tier 1: Mission Critical
-- **Typography System (TFont)** — 50+ references
-- **Theme System (TTheme, TThemeManager)** — 30+ references
-- **Button Variants** (Primary, Secondary, Destructive) — 25+ screens
-
-### Tier 2: Highly Used
-- **TextField, Header/AppBar, Bottom Navigation, Avatar**
-
-### Tier 3: Regular Use
-- Accordion, Alert, Badge, Checkbox, Radio, Dropdown, Slider, Stepper, Switch, Progress, Dialog, Breadcrumb, Chart, Tab, Tile
+Header homepage variant, Bottom Navigation with persistent tabs, Calendar, Tile Group.
 
 ---
 
@@ -88,8 +92,10 @@ Header (Homepage variant), Bottom Navigation, Calendar, Stepper.
 
 | Section | Description |
 |---------|-------------|
-| [Theme Setup](guides/theme-setup.md) | Initialize TThemeManager, connect to MaterialApp, toggle dark/light |
-| [Best Practices](guides/best-practices.md) | Coding conventions, common patterns, accessibility |
+| [Documentation index](README.md) | Full navigation, component chooser, and AI/contributor rules |
+| [Theme Setup](guides/theme-setup.md) | Initialize `TThemeManager`, connect to `material_ui` `MaterialApp`, toggle dark/light, custom themes |
+| [Best Practices](guides/best-practices.md) | Coding conventions, snippet conventions, common patterns, accessibility |
+| [Interaction Patterns](guides/interaction-patterns.md) | Button, form, selection, navigation, modal, loading patterns |
 
 ---
 
@@ -97,56 +103,47 @@ Header (Homepage variant), Bottom Navigation, Calendar, Stepper.
 
 | Doc | Description |
 |-----|-------------|
-| [Colors](foundation/colors.md) | Color palette, semantic tokens (primary/destructive/success/etc), HexColor families |
-| [Typography](foundation/typography.md) | TFont system, font weights (Regular/Bold), text sizes (11-22pt) |
+| [Colors](foundation/colors.md) | Semantic tokens, light/dark values, HexColor families 50–950 |
+| [Typography](foundation/typography.md) | `TFontRegular` / `TFontBold` styles and sizes |
 | [Spacing](foundation/spacing.md) | 8px base unit, spacing scale (4/8/16/24/32/48), border radius |
-| [Shadows](foundation/shadows.md) | TShadow elevation levels (S/M/L), usage patterns |
-
----
-
-## Guides
-
-| Doc | Description |
-|-----|-------------|
-| [Theme Setup](guides/theme-setup.md) | Theme initialization, switching, accessing colors, custom themes |
-| [Interaction Patterns](guides/interaction-patterns.md) | Button, form, selection, navigation, modal, loading patterns |
-| [Best Practices](guides/best-practices.md) | Do's & don'ts, common patterns (loading/responsive/theme-aware), accessibility |
+| [Shadows](foundation/shadows.md) | `TShadow` elevation levels (S/M/L) and usage |
 
 ---
 
 ## Components
 
-| Component | Doc | Variants |
-|-----------|-----|----------|
-| Accordion | [accordion.md](components/accordion.md) | Default |
-| Alert | [alert.md](components/alert.md) | Primary, Destructive, Info |
-| Avatar | [avatar.md](components/avatar.md) | Text, Image, Circle, Rounded |
-| Badge | [badge.md](components/badge.md) | Primary, Secondary, Destructive, Outline, General |
-| Bottom Navigation | [bottom_navigation.md](components/bottom_navigation.md) | Fixed, Floating |
-| Breadcrumb | [breadcrumbs.md](components/breadcrumbs.md) | Default |
-| Button | [button.md](components/button.md) | Primary, Secondary, Destructive, Outline, Ghost, Icon |
-| Calendar | [calendar.md](components/calendar.md) | Date picker |
-| Charts | [chart.md](components/chart.md) | Line, Bar, Area |
-| Checkbox | [check_box.md](components/check_box.md) | Single, Group |
-| Dialog | [dialog.md](components/dialog.md) | Default |
-| Dropdown | [dropdown.md](components/dropdown.md) | Searchable |
-| Header | [header.md](components/header.md) | Default, Nested, Homepage, Search, Brand |
-| Progress | [progress.md](components/progress.md) | Bar |
-| Radio | [radio.md](components/radio.md) | Single, Group |
-| Slider | [slider.md](components/slider.md) | Default |
-| Stepper | [stepper.md](components/stepper.md) | Default |
-| Switch | [switch.md](components/switch.md) | Toggle |
-| Tab | [tab.md](components/tab.md) | Default |
-| TextField | [textfield.md](components/textfield.md) | Default, Email, Password, Multiline |
-| Tile | [tile.md](components/tile.md) | Single, Group |
-| Title Section | [title_section.md](components/title_section.md) | Default |
+| Component | Doc | Constructors / Variants |
+|-----------|-----|--------------------------|
+| Accordion | [accordion.md](components/accordion.md) | `TAccordion` |
+| Alert | [alert.md](components/alert.md) | `TAlert`, `.primary`, `.destructive`, `.info` |
+| Avatar | [avatar.md](components/avatar.md) | `TAvatar` (icon, text, image, notification, online; circle/roundedSquare; small/medium/large) |
+| Badge | [badge.md](components/badge.md) | `TBadge`, `.primary`, `.secondary`, `.outline`, `.destructive`, `.general`, optional `leading` |
+| Bottom Navigation | [bottom_navigation.md](components/bottom_navigation.md) | `TBottomNavigation`, `TBottomNavigationItem`, `TNavbarStyle`, `TBottomNavigationHelper` |
+| Breadcrumbs | [breadcrumbs.md](components/breadcrumbs.md) | `TBreadcrumbs`, `TBreadcrumbItem` (left/right direction, max visible items) |
+| Button | [button.md](components/button.md) | `TButtonPrimary`, `.Secondary`, `.Destructive`, `.Outline`, `.Ghost`, `.Disable`; `.icon`; loading/position/icon spacing |
+| Calendar | [calendar.md](components/calendar.md) | `TCalendar` (single/multi/range), `EventData`, predicates |
+| Charts | [chart.md](components/chart.md) | `TLineChart`, `TLineAreaChart`, `TBarChart`, `TGroupBarChart`, `TPieChart`, `TDoughnutChart` |
+| Checkbox | [check_box.md](components/check_box.md), [check_box_group.md](components/check_box_group.md) | `TCheckBox`, `TCheckBoxGroup` |
+| Dialog | [dialog.md](components/dialog.md) | `TDialog` (horizontal/vertical actions) |
+| Dropdown | [dropdown.md](components/dropdown.md) | `TDropdown<T>`, `TDropdownSearch<T>` |
+| Font | [font.md](components/font.md) | `TFontRegular`, `TFontBold` |
+| Header | [header.md](components/header.md) | `THeader`, `.nested`, `.homepage`, `.search`, `.brand`; `THeaderAction` |
+| Progress | [progress.md](components/progress.md) | `TProgress` (linear), `.circular` |
+| Radio | [radio.md](components/radio.md), [radio_group.md](components/radio_group.md) | `TRadioButton<T>`, `TRadioGroup<T>` |
+| Slider | [slider.md](components/slider.md) | `TSlider` |
+| Stepper | [stepper.md](components/stepper.md) | `TStepper` |
+| Switch | [switch.md](components/switch.md) | `TSwitch` (labeled and compact) |
+| Tab | [tab.md](components/tab.md) | `TTabs` with `TabController` |
+| TextField | [textfield.md](components/textfield.md) | `TTextField`, `.password`, `.multiline`, `.email` |
+| Tile | [tile.md](components/tile.md), [tile_group.md](components/tile_group.md) | `TTile<T>`, `TGroupTile<T>` |
+| Title Section | [title_section.md](components/title_section.md) | `TTitleSection` |
 
 ---
 
 ## Resources
 
-- **GitHub**: https://github.com/TLabTech/bamboo-ui-kit-flutter
-- **Architecture Graph**: [graph.html](../graphify-out/graph.html) | [GRAPH_REPORT.md](../graphify-out/GRAPH_REPORT.md)
+- **Documentation index**: [README.md](README.md)
+- **AI quick reference**: [llms.txt](llms.txt)
 - **Example App**: [../example/](../example/)
 - **Changelog**: [../CHANGELOG.md](../CHANGELOG.md)
 - **Contributing**: [../CONTRIBUTING.md](../CONTRIBUTING.md)

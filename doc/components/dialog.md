@@ -1,131 +1,110 @@
 # Dialog
 
-Overview
-- A responsive, theme-aware dialog component for confirming actions or showing important information. Use TDialog to present messages with primary/secondary actions, supporting both horizontal (side-by-side buttons) and vertical (stacked buttons) layouts.
+## Overview
 
-Features
-- Horizontal and vertical button layouts via the `direction` property.
-- Title and body content text with theme-aware typography.
-- Primary and secondary action callbacks (`onPositivePressed`, `onNegativePressed`).
-- Customizable button labels and background color.
-- Easy integration with `showDialog` and `Navigator` for modal flows.
-- Consistent styling via `TThemeManager` and `TFont` helpers.
+`TDialog` is a themed `AlertDialog` for confirmations and short decisions. It supports horizontal or
+vertical action layout.
 
-## 📦 Import
+## Features
+
+- Title and content text.
+- Positive and negative actions with configurable labels.
+- Horizontal (`Axis.horizontal`) or vertical (`Axis.vertical`) action layout.
+- Theme-aware background and text colors.
+- Rounded 12px dialog shape.
+
+## When to Use
+
+- Use for destructive confirmations ("Delete item?") and short blocking decisions.
+- Avoid using a dialog for long forms or informational content that can live inline.
+- For non-blocking feedback, use [TAlert](alert.md) or a snackbar outside the kit.
+
+## Import
 
 ```dart
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bamboo_ui_kit/core.dart';
+import 'package:material_ui/material_ui.dart';
 ```
+
+> Snippets assume `context` is a `BuildContext` inside `build()` and `theme` is
+> `TThemeProvider.of(context)`. See [Documentation index](../README.md#read-this-first-humans-and-ai).
 
 ## Usage Example
 
 ```dart
-// Open a horizontal dialog (buttons side-by-side)
-showDialog(
+showDialog<void>(
   context: context,
-  builder: (builder) {
-    return TDialog(
-      title: 'Lorem ipsum dolor sit amet',
-      content:
-          "Lorem ipsum dolor sit amet consectetur. Sit sit scelerisque sed nisl sed egestas. Diam amet orci velit facilisis dui dui ullamcorper. Aliquam donec odio ipsum.",
-      direction: Axis.horizontal,
-      onPositivePressed: () {
-        Navigator.of(context).pop();
-      },
-      onNegativePressed: () {
-        Navigator.of(context).pop();
-      },
-    );
-  },
+  builder: (_) => TDialog(
+    title: 'Delete item?',
+    content: 'This action cannot be undone.',
+    direction: Axis.horizontal,
+    buttonPositive: 'Delete',
+    buttonNegative: 'Cancel',
+    onPositivePressed: () {
+      Navigator.of(context).pop();
+    },
+    onNegativePressed: () {
+      Navigator.of(context).pop();
+    },
+  ),
 );
 ```
+
+## API
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `String` | required | Dialog heading. |
+| `content` | `String` | required | Dialog body text. |
+| `direction` | `Axis` | required | `Axis.horizontal` (actions side by side) or `Axis.vertical` (stacked). |
+| `onPositivePressed` | `VoidCallback` | required | Positive action callback. |
+| `onNegativePressed` | `VoidCallback` | required | Negative action callback. |
+| `buttonPositive` | `String` | `'Yes'` | Positive button label. |
+| `buttonNegative` | `String` | `'Cancel'` | Negative button label. |
+| `backgroundColor` | `Color?` | `theme.background` | Dialog background override. |
+
+## Variants
+
+### Vertical actions
 
 ```dart
-// Open a vertical dialog (buttons stacked)
-showDialog(
+showDialog<void>(
   context: context,
-  builder: (builder) {
-    return TDialog(
-      title: 'Lorem ipsum dolor sit amet',
-      content:
-          "Lorem ipsum dolor sit amet consectetur. Sit sit scelerisque sed nisl sed egestas. Diam amet orci velit facilisis dui dui ullamcorper. Aliquam donec odio ipsum.",
-      direction: Axis.vertical,
-      onPositivePressed: () {
-        Navigator.of(context).pop();
-      },
-      onNegativePressed: () {
-        Navigator.of(context).pop();
-      },
-    );
-  },
+  builder: (_) => TDialog(
+    title: 'Discard draft?',
+    content: 'Your changes will not be saved.',
+    direction: Axis.vertical,
+    buttonPositive: 'Discard',
+    buttonNegative: 'Keep editing',
+    onPositivePressed: () => Navigator.of(context).pop(),
+    onNegativePressed: () => Navigator.of(context).pop(),
+  ),
 );
 ```
 
-UI Preview
+## Behavior & States
 
-![Dialog Preview](../assets/dialog/dialog_preview.gif)
+- `TDialog` does not dismiss itself; callbacks must call `Navigator.pop` (or run the action first).
+- The dialog width is 80% of screen width (`MediaQuery.size.width * 0.8`).
+- Horizontal actions align to the end; vertical actions stack the buttons.
+- No built-in loading/disabled state; close the dialog or manage state in the caller if the action
+  is asynchronous.
 
-## Additional Usage Examples
+## Accessibility
 
-### Custom button labels and background color
-```dart
-showDialog(
-  context: context,
-  builder: (_) {
-    return TDialog(
-      title: 'Delete item',
-      content: 'Are you sure you want to delete this item? This action cannot be undone.',
-      direction: Axis.horizontal,
-      backgroundColor: Colors.white,
-      buttonPositive: 'Delete',
-      buttonNegative: 'Keep',
-      onPositivePressed: () {
-        // perform delete
-        Navigator.of(context).pop();
-      },
-      onNegativePressed: () {
-        Navigator.of(context).pop();
-      },
-    );
-  },
-);
-```
+- Always provide a clear `title` and `content`; screen readers announce them in order.
+- Use action-specific button labels ("Delete", "Keep editing") instead of generic "Yes"/"No" where
+  possible.
+- Ensure the negative action is reachable via back/escape (`Navigator.maybePop`) on platforms that
+  expect it.
 
-### Use with barrierDismissible and awaiting result
-```dart
-final result = await showDialog<bool>(
-  context: context,
-  barrierDismissible: false, // require explicit action
-  builder: (_) {
-    return TDialog(
-      title: 'Confirm',
-      content: 'Proceed with this operation?',
-      direction: Axis.vertical,
-      onPositivePressed: () => Navigator.of(context).pop(true),
-      onNegativePressed: () => Navigator.of(context).pop(false),
-    );
-  },
-);
+## Related Components
 
-if (result == true) {
-  // user confirmed
-}
-```
+- [Button](button.md) — buttons used for standard actions.
+- [Alert](alert.md) — inline non-blocking feedback.
+- [Header](header.md) — page navigation around dialogs.
 
-Dialog inside custom layout (larger width)
-```dart
-showDialog(
-  context: context,
-  builder: (_) {
-    return TDialog(
-      title: 'Large dialog',
-      content: 'Content for a wider dialog layout.',
-      direction: Axis.horizontal,
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      onPositivePressed: () => Navigator.of(context).pop(),
-      onNegativePressed: () => Navigator.of(context).pop(),
-    );
-  },
-);
-```
+## UI Preview
+
+Run `example/lib/overlay/dialog_screen.dart`. No preview GIF is committed under
+`doc/assets/dialog/` yet.
