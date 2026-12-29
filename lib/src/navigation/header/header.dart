@@ -49,6 +49,8 @@ class THeader extends StatefulWidget implements PreferredSizeWidget {
     super.key,
     required this.title,
     this.titleStyle,
+    this.subtitle,
+    this.subtitleStyle,
     this.enableCenterTitle = false,
     this.suffixAction,
     this.backgroundColor,
@@ -57,8 +59,6 @@ class THeader extends StatefulWidget implements PreferredSizeWidget {
   }) : headerType = HeaderType.defaultType,
        isBackButtonEnabled = false,
        leadingAvatar = null,
-       subtitle = null,
-       subtitleStyle = null,
        prefixAction = null,
        hintText = null,
        onChanged = null,
@@ -75,6 +75,8 @@ class THeader extends StatefulWidget implements PreferredSizeWidget {
     super.key,
     required this.title,
     this.titleStyle,
+    this.subtitle,
+    this.subtitleStyle,
     this.enableCenterTitle = false,
     this.suffixAction,
     this.backgroundColor,
@@ -83,8 +85,6 @@ class THeader extends StatefulWidget implements PreferredSizeWidget {
     this.bottomColor,
   }) : headerType = HeaderType.nested,
        leadingAvatar = null,
-       subtitle = null,
-       subtitleStyle = null,
        isBackButtonEnabled = true,
        hintText = null,
        onChanged = null,
@@ -285,13 +285,32 @@ class _THeaderState extends State<THeader> {
   }
 
   Widget _buildDefaultOrNestedHeader(TTheme theme) {
+    final title = Text(
+      widget.title,
+      style: widget.titleStyle ?? TFontRegular.title3(context),
+      textAlign: TextAlign.center,
+    );
+    final subtitle = widget.subtitle;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: Text(
-        widget.title,
-        style: widget.titleStyle ?? TFontRegular.title3(context),
-        textAlign: TextAlign.center,
-      ),
+      child: subtitle == null
+          ? title
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                title,
+                Text(
+                  subtitle,
+                  style:
+                      widget.subtitleStyle ??
+                      TFontRegular.caption2(context)
+                          .copyWith(color: theme.mutedForeground),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
     );
   }
 

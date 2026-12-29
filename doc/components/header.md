@@ -86,6 +86,15 @@ THeader.nested(
 );
 ```
 
+### Nested Header with subtitle
+```dart
+THeader.nested(
+  title: "Room A",
+  subtitle: "Floor 3",
+  enableCenterTitle: true,
+);
+```
+
 ### Homepage Header
 ```dart
 THeader.homepage(
