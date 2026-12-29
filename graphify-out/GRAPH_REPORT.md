@@ -5,12 +5,12 @@
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3955 nodes · 4127 edges · 380 communities (344 shown, 36 thin omitted)
+- 3806 nodes · 3825 edges · 386 communities (350 shown, 36 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 9 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1165c860`
+- Built from commit: `9d5302a2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -325,16 +325,16 @@
 - [[_COMMUNITY_Community 379|Community 379]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `Tile Group` - 24 edges
+1. `Tile Group` - 23 edges
 2. `Bamboo Design System` - 19 edges
-3. `Radio Button` - 16 edges
-4. `Slider` - 16 edges
-5. `Login Feature Documentation` - 15 edges
-6. `Calendar` - 15 edges
-7. `Button` - 15 edges
-8. `Alert` - 15 edges
-9. `Progress` - 15 edges
-10. `Dropdown` - 15 edges
+3. `Login Feature Documentation` - 15 edges
+4. `Radio Button` - 14 edges
+5. `Slider` - 14 edges
+6. `Alert` - 13 edges
+7. `Badge` - 13 edges
+8. `Button` - 13 edges
+9. `Calendar` - 13 edges
+10. `Component Name` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Tile Group` --defines--> `TGroupTile`  [EXTRACTED]
@@ -348,19 +348,19 @@
 - `Tile Group` --defines--> `build`  [EXTRACTED]
   doc/components/tile_group.md → lib/src/form/tile/tile_group.dart
 
-## Communities (380 total, 36 thin omitted)
+## Communities (386 total, 36 thin omitted)
 
 ### Community 0 - "Community Button Navbar"
-Cohesion: 0.06
-Nodes (27): Accessibility, Always Use Theme Colors, Best Practices, code:dart (Container(color: Color(0xFF00D89C))), code:dart (class FormScreen extends StatefulWidget {), code:dart (class ResponsiveScreen extends StatelessWidget {), code:dart (class ThemeAwareWidget extends StatelessWidget {), code:dart (Container(color: theme.primary)) (+19 more)
+Cohesion: 0.07
+Nodes (25): Accessibility, Always Use Theme Colors, Best Practices, code:dart (Container(color: Color(0xFF00D89C))), code:dart (class FormScreen extends StatefulWidget {), code:dart (class ResponsiveScreen extends StatelessWidget {), code:dart (class ThemeAwareWidget extends StatelessWidget {), code:dart (Container(color: theme.primary)) (+17 more)
 
 ### Community 1 - "Alert"
-Cohesion: 0.12
-Nodes (19): Destructive, Badge with leading icon, code:dart (TBadge.secondary(label: 'In review');), code:dart (TBadge.outline(label: 'Draft');), code:dart (TBadge.destructive(label: 'Overdue');), code:dart (TBadge.general(label: 'Beta');), code:dart (TBadge(), Custom colors and radius (+11 more)
+Cohesion: 0.18
+Nodes (9): code:dart (TBadge.secondary(label: 'In review');), code:dart (TBadge.outline(label: 'Draft');), code:dart (TBadge.general(label: 'Beta');), Custom colors and radius, General, Leading icon, Outline, Secondary (+1 more)
 
 ### Community 2 - "Button"
-Cohesion: 0.06
-Nodes (36): Accessibility, API, Behavior & States, Button, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TButtonPrimary(), code:dart (TButtonPrimary(), code:dart (TButtonPrimary() (+28 more)
+Cohesion: 0.09
+Nodes (18): Accessibility, API, Behavior & States, Button, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TButtonPrimary(), code:dart (TButtonPrimary(text: 'Continue', onPressed: () {});), Features (+10 more)
 
 ### Community 3 - "calendar.dart"
 Cohesion: 0.04
@@ -448,11 +448,11 @@ Nodes (24): buildFiles, buildTargetsCommandComponents, cFileExtensions, cleanCom
 
 ### Community 24 - "Additional Usage Examples"
 Cohesion: 0.06
-Nodes (32): Accessibility, Additional Usage Examples, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TRadioButton<String>(), code:dart (TRadioButton<String>(), code:dart (TRadioButton<String>() (+24 more)
+Nodes (25): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Error and disabled, Features, Import, Overview (+17 more)
 
 ### Community 25 - "Group Tile Usage"
 Cohesion: 0.07
-Nodes (34): Accessibility, Action rows without radio, Additional Usage Examples, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TGroupTile<String>(), code:dart (TGroupTile<String>() (+26 more)
+Nodes (27): Accessibility, Action rows without radio, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Disabled group, Features, Import (+19 more)
 
 ### Community 26 - "button_secondary.dart"
 Cohesion: 0.09
@@ -464,7 +464,7 @@ Nodes (22): package:flutter_bamboo_ui_kit/core.dart, package:flutter_bamboo_ui_k
 
 ### Community 28 - "code:dart (import 'package:flutter_bamboo_ui_kit/c"
 Cohesion: 0.06
-Nodes (35): Accessibility, API, Behavior & States, Breadcrumbs, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TBreadcrumbs(), code:dart (TBreadcrumbs(), code:dart (TBreadcrumbs() (+27 more)
+Nodes (29): Accessibility, API, Behavior & States, Breadcrumbs, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Custom separator and icons, Features, Import (+21 more)
 
 ### Community 29 - "button_disable.dart"
 Cohesion: 0.09
@@ -479,8 +479,8 @@ Cohesion: 0.05
 Nodes (49): package:example/bottom_navigation_sample/screen1.dart, package:example/bottom_navigation_sample/screen4.dart, package:flutter_bamboo_ui_kit/core.dart, package:flutter/material.dart, package:material_ui/material_ui.dart, package:flutter_bamboo_ui_kit/core.dart, package:flutter/material.dart, package:material_ui/material_ui.dart (+41 more)
 
 ### Community 32 - "Title Section Bamboo"
-Cohesion: 0.07
-Nodes (29): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TTitleSection(), code:dart (TTitleSection(), Default overflow action, Description only (+21 more)
+Cohesion: 0.08
+Nodes (22): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Default overflow action, Description only, Features, Import (+14 more)
 
 ### Community 33 - "Community 33"
 Cohesion: 0.13
@@ -503,8 +503,8 @@ Cohesion: 0.11
 Nodes (18): package:flutter_bamboo_ui_kit/core.dart, package:flutter_bamboo_ui_kit/gen/assets.gen.dart, package:flutter_bloc/flutter_bloc.dart, package:flutter/material.dart, package:flutter/services.dart, package:flutter_svg/flutter_svg.dart, package:material_ui/material_ui.dart, build (+10 more)
 
 ### Community 38 - "Bar Chart"
-Cohesion: 0.07
-Nodes (30): Accessibility, API, Bar Chart, Behavior & States, Chart, Charts, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TLineChart() (+22 more)
+Cohesion: 0.10
+Nodes (18): Accessibility, API, Behavior & States, Charts, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TGroupBarChart(), Data models, Features (+10 more)
 
 ### Community 39 - "tfont.dart"
 Cohesion: 0.10
@@ -519,8 +519,8 @@ Cohesion: 0.05
 Nodes (37): package:flutter_bamboo_ui_kit/core.dart, package:flutter_bloc/flutter_bloc.dart, package:flutter/material.dart, package:material_ui/material_ui.dart, package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart, package:flutter_bamboo_ui_kit/core.dart, package:flutter_bloc/flutter_bloc.dart, package:flutter/material.dart (+29 more)
 
 ### Community 42 - "Brand Header"
-Cohesion: 0.07
-Nodes (36): Accessibility, API, Autofocus, initial text, and clear callback, Behavior & States, Brand, Brand Header, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (Scaffold() (+28 more)
+Cohesion: 0.08
+Nodes (19): Accessibility, API, Behavior & States, Brand, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Features, Header, Homepage (+11 more)
 
 ### Community 43 - "Bamboo Kit Widgets"
 Cohesion: 0.13
@@ -543,12 +543,12 @@ Cohesion: 0.13
 Nodes (14): authors, Flutter Dev Team, homepage, license, type, name, platforms, osx (+6 more)
 
 ### Community 48 - "Dropdown String Usage"
-Cohesion: 0.08
-Nodes (24): Accessibility, Additional Usage Examples, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TDropdown<String>(), code:dart (TDropdown<String>(), code:dart (class Country { final String code; final String name; Countr) (+16 more)
+Cohesion: 0.09
+Nodes (17): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Custom decoration, Dropdown, Features, Import (+9 more)
 
 ### Community 49 - "1. Button Interactions"
-Cohesion: 0.22
-Nodes (9): Bold Weight, code:dart (final theme = TThemeProvider.of(context);), code:dart (final theme = TThemeProvider.of(context);), Customization, Font Families, Regular Weight, Text Styles, Typography (+1 more)
+Cohesion: 0.25
+Nodes (7): code:dart (final theme = TThemeProvider.of(context);), code:dart (final theme = TThemeProvider.of(context);), Customization, Font Families, Text Styles, Typography, Usage Guidelines
 
 ### Community 50 - "1. Button Interactions"
 Cohesion: 0.14
@@ -571,12 +571,12 @@ Cohesion: 0.11
 Nodes (18): package:dropdown_button2/dropdown_button2.dart, package:flutter_bamboo_ui_kit/core.dart, package:flutter_bamboo_ui_kit/gen/assets.gen.dart, package:flutter_bloc/flutter_bloc.dart, package:flutter/material.dart, package:flutter_svg/flutter_svg.dart, package:material_ui/material_ui.dart, package:dropdown_button2/dropdown_button2.dart (+10 more)
 
 ### Community 55 - "Calendar Selection Usage"
-Cohesion: 0.07
-Nodes (29): Accessibility, Additional Usage Examples, API, Behavior & States, Calendar, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TCalendar(), code:dart (TCalendar() (+21 more)
+Cohesion: 0.08
+Nodes (20): Accessibility, API, Behavior & States, Calendar, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (final calendarKey = GlobalKey<TCalendarState>();), `EventData`, Features (+12 more)
 
 ### Community 56 - "Additional Usage Examples"
-Cohesion: 0.09
-Nodes (19): Accessibility, Additional Usage Examples, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (showDialog<void>(), code:dart (showDialog(), Custom button labels and background color (+11 more)
+Cohesion: 0.12
+Nodes (15): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (showDialog<void>(), Dialog, Features, Import (+7 more)
 
 ### Community 58 - "Theme Manager Custom"
 Cohesion: 0.40
@@ -595,16 +595,16 @@ Cohesion: 0.14
 Nodes (13): package:flutter_bamboo_ui_kit/core.dart, package:flutter_bloc/flutter_bloc.dart, package:flutter/material.dart, package:material_ui/material_ui.dart, build, _buildContent, _buildNotificationBadge, _buildOnlineIndicator (+5 more)
 
 ### Community 62 - "Circular"
-Cohesion: 0.09
-Nodes (20): Accessibility, API, Behavior & States, Circular, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TProgress(), Features, Import (+12 more)
+Cohesion: 0.10
+Nodes (16): Accessibility, API, Behavior & States, Circular, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Features, Import, Overview (+8 more)
 
 ### Community 63 - "Controller Form Text"
-Cohesion: 0.07
-Nodes (33): Accessibility, Additional Usage, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (class EmailFieldExample extends StatefulWidget {), code:dart (TTextField.password(), code:dart (TTextField.multiline() (+25 more)
+Cohesion: 0.09
+Nodes (19): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (class EmailFieldExample extends StatefulWidget {), code:dart (TTextField(), Email, Error and helper text (+11 more)
 
 ### Community 64 - "Login Home Documentation"
-Cohesion: 0.22
-Nodes (8): code:block3 (example/lib/), 📁 File Structure, Login Feature Documentation, Manual Testing Checklist, 📋 Overview, 📚 Related Documentation, 📞 Support, 🧪 Testing
+Cohesion: 0.17
+Nodes (11): code:block3 (example/lib/), 🎨 Components Used, 📁 File Structure, Home Screen (`HomeScreen`), Login Feature Documentation, Login Screen (`LoginScreen`), Manual Testing Checklist, 📋 Overview (+3 more)
 
 ### Community 65 - "group_bar_chart.dart"
 Cohesion: 0.15
@@ -624,15 +624,15 @@ Nodes (24): authors, German Saprykin, dependencies, Flutter, description, homepa
 
 ### Community 70 - "Font Text Bamboo"
 Cohesion: 0.11
-Nodes (22): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (Column(), code:dart (Text('Screen title', style: TFontBold.title2(context));), code:dart (Text(), Customization (+14 more)
+Nodes (16): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (Text('Screen title', style: TFontBold.title2(context));), Customization, Features, Font (Typography) (+8 more)
 
 ### Community 71 - "Additional Usage"
 Cohesion: 0.09
-Nodes (26): Accessibility, Additional Usage, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TSwitch(), code:dart (TSwitch(), code:dart (TSwitch() (+18 more)
+Nodes (16): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Compact switch (no label), Error state, Features, Import (+8 more)
 
 ### Community 72 - "Additional Usage Examples"
-Cohesion: 0.09
-Nodes (26): Accessibility, Additional Usage Examples, API, Behavior & States, Checkbox tile, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TTile<String>(), code:dart (TTile<String>() (+18 more)
+Cohesion: 0.08
+Nodes (17): Accessibility, API, Behavior & States, Checkbox tile, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Disabled, Features, Import (+9 more)
 
 ### Community 73 - "Accessing Theme Colors"
 Cohesion: 0.18
@@ -711,16 +711,16 @@ Cohesion: 0.17
 Nodes (11): package:flutter_bamboo_ui_kit/core.dart, package:flutter_bloc/flutter_bloc.dart, package:flutter/material.dart, package:material_ui/material_ui.dart, Align, build, _buildHorizontalContent, _buildVerticalContent (+3 more)
 
 ### Community 92 - "Bamboo Design System"
-Cohesion: 0.08
-Nodes (24): Bamboo Design System, code:block1 (┌─────────────────────────────────────┐), Component Hierarchy, Components, Core Classes, Core Principles, Design Philosophy, Design System Architecture (+16 more)
+Cohesion: 0.11
+Nodes (18): Bamboo Design System, code:block1 (┌─────────────────────────────────────┐), Component Hierarchy, Components, Core Classes, Core Principles, Design Philosophy, Design System Architecture (+10 more)
 
 ### Community 93 - "Bold Weight"
 Cohesion: 0.12
-Nodes (18): Accessibility, Additional Usage, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (class MyTabsScreen extends StatefulWidget {), code:dart (TTabs(), Custom colors (+10 more)
+Nodes (15): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (class MyTabsScreen extends StatefulWidget {), Custom colors, Features, Import (+7 more)
 
 ### Community 94 - "Accordion with decoration and custom divider"
 Cohesion: 0.11
-Nodes (22): Accessibility, Accordion, Accordion with decoration and custom divider, Additional Usage Examples, API, Basic accordion, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';) (+14 more)
+Nodes (15): Accessibility, Accordion, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Default (collapsed), Expanded with custom trailing icon, Features (+7 more)
 
 ### Community 95 - "Bold Weight"
 Cohesion: 0.20
@@ -767,12 +767,12 @@ Cohesion: 0.12
 Nodes (15): package:flutter_bamboo_ui_kit/core.dart, package:flutter_bloc/flutter_bloc.dart, package:flutter/material.dart, package:material_ui/material_ui.dart, build, _buildCompactSwitch, _buildSwitch, Column (+7 more)
 
 ### Community 106 - "Radio Group Usage"
-Cohesion: 0.10
-Nodes (20): Accessibility, Additional Usage Examples, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TRadioGroup<String>(), code:dart (TRadioGroup<String>(), Custom label style (+12 more)
+Cohesion: 0.11
+Nodes (15): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Custom label style, Features, Import, Overview (+7 more)
 
 ### Community 107 - "Additional Usage"
 Cohesion: 0.11
-Nodes (16): Accessibility, Additional Usage, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TStepper(currentStep: 1, totalSteps: 3);), Features, Import (+8 more)
+Nodes (15): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TStepper(currentStep: 1, totalSteps: 3);), Features, Import, Overview (+7 more)
 
 ### Community 108 - "Add Remember Me Feature"
 Cohesion: 0.22
@@ -1004,7 +1004,7 @@ Nodes (16): Accessibility, API, Behavior & States, code:dart (import 'package:fl
 
 ### Community 165 - "Additional Usage"
 Cohesion: 0.12
-Nodes (18): Accessibility, Additional Usage, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TSlider(), code:dart (TSlider(), Custom colors (+10 more)
+Nodes (14): Accessibility, API, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Custom colors, Features, Import, Overview (+6 more)
 
 ### Community 166 - "Gen Bloc Svg"
 Cohesion: 0.18
@@ -1067,12 +1067,12 @@ Cohesion: 0.22
 Nodes (8): package:flutter_bamboo_ui_kit/core.dart, package:flutter_bloc/flutter_bloc.dart, package:flutter/material.dart, package:material_ui/material_ui.dart, build, Column, Expanded, TStepper
 
 ### Community 182 - "bottom_navigation_item.dart"
-Cohesion: 0.15
-Nodes (15): Accessibility, Additional Usage Examples, API, Behavior & States, Checkbox, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (TCheckBox(), Features (+7 more)
+Cohesion: 0.11
+Nodes (15): Accessibility, API, Behavior & States, Checkbox, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Disabled, Error state, Features (+7 more)
 
 ### Community 183 - "code:dart (import 'package:flutter_bamboo_ui_kit/c"
-Cohesion: 0.15
-Nodes (12): Accessibility, API, Behavior & States, Check Box Group, Checkbox Group, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Features, Import (+4 more)
+Cohesion: 0.11
+Nodes (15): Accessibility, API, Behavior & States, Checkbox Group, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Disabled group, Features, Import (+7 more)
 
 ### Community 184 - "Issue Form Tidak"
 Cohesion: 0.29
@@ -1080,7 +1080,7 @@ Nodes (5): code:dart (try {), Issue: Form validation tidak bekerja, Issue: Loadi
 
 ### Community 185 - "Tier Components Hierarchy"
 Cohesion: 0.33
-Nodes (5): code:dart (// Shadow Small (UI elements, cards)), code:dart (final theme = TThemeProvider.of(context);), Elevation Levels, Shadows, Usage
+Nodes (4): code:dart (// Shadow Small (UI elements, cards)), code:dart (final theme = TThemeProvider.of(context);), Shadows, Usage
 
 ### Community 186 - "Tier Components Hierarchy"
 Cohesion: 0.29
@@ -1171,8 +1171,8 @@ Cohesion: 0.33
 Nodes (5): handle_new_rx_page(), __lldb_init_module(), Intercept NOTIFY_DEBUGGER_ABOUT_RX_PAGES and touch the pages., SBDebugger, SBFrame
 
 ### Community 208 - "Community 208"
-Cohesion: 0.18
-Nodes (14): code:dart (TAlert.destructive(), Usage, Usage Example, Additional Usage Examples, code:dart (TAvatar(), code:dart (TAvatar(), code:dart (TAvatar(), Medium avatars (icon, initials, image) (+6 more)
+Cohesion: 0.28
+Nodes (7): code:dart (TAlert.destructive(), Usage Example, code:dart (TAvatar(), Notification badge, Online indicator, Rounded square with custom size, Variants
 
 ### Community 209 - "1. Akun Demo"
 Cohesion: 0.40
@@ -1183,12 +1183,12 @@ Cohesion: 0.40
 Nodes (4): code:dart (if (_errorMessage != null)), Error Handling, 📱 Loading & Error States, Loading State
 
 ### Community 211 - "Community 211"
-Cohesion: 0.28
-Nodes (7): code:dart (TAlert(), Custom icon, Custom raw alert, Info, Primary, Variant, Variants
+Cohesion: 0.18
+Nodes (7): Custom raw alert, Destructive, Info, Primary, Variants, code:dart (TBadge.destructive(label: 'Overdue');), Destructive
 
 ### Community 212 - "Community 212"
 Cohesion: 0.14
-Nodes (13): Accessibility, API, Avatar, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Features, Import, Overview (+5 more)
+Nodes (12): Accessibility, API, Avatar, Behavior & States, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Features, Import, Overview (+4 more)
 
 ### Community 213 - "Community 213"
 Cohesion: 0.13
@@ -1408,38 +1408,38 @@ Nodes (8): package:flutter_bamboo_ui_kit/core.dart, package:flutter_bloc/flutter
 
 ### Community 372 - "Community 372"
 Cohesion: 0.17
-Nodes (13): Accessibility, Behavior & States, Bottom Navigation, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), code:dart (Scaffold(), Features, Import, Overview (+5 more)
+Nodes (11): Accessibility, Behavior & States, Bottom Navigation, code:dart (import 'package:flutter_bamboo_ui_kit/core.dart';), Features, Import, Overview, Related Components (+3 more)
 
 ### Community 373 - "Community 373"
 Cohesion: 0.22
 Nodes (8): package:flutter_bamboo_ui_kit/core.dart, package:flutter_bloc/flutter_bloc.dart, package:flutter/material.dart, package:material_ui/material_ui.dart, package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart, PersistentTabConfig, TBottomNavigationItem, toPersistentTabConfig
 
 ### Community 374 - "Community 374"
-Cohesion: 0.29
-Nodes (8): Additional Usage Examples, code:dart (TBottomNavigation(), code:dart (TBottomNavigationHelper().jumpToTab(1, context);), Floating style, Navigation with TBottomNavigationHelper, Programmatic navigation, Styling, Variants
+Cohesion: 0.40
+Nodes (4): code:dart (TBottomNavigationHelper().jumpToTab(1, context);), Floating style, Programmatic navigation, Variants
 
 ### Community 375 - "Community 375"
-Cohesion: 0.25
-Nodes (7): code:dart (TCheckBox(), Disabled, Error state, code:dart (TCheckBoxGroup(), Usage, Usage Example, Variants
+Cohesion: 0.40
+Nodes (5): code:dart (final _formKey = GlobalKey<FormState>();), code:dart (final _emailController = TextEditingController();), Form Controllers, Form Validation, 🔄 State Management
 
 ### Community 376 - "Community 376"
 Cohesion: 0.25
 Nodes (7): AI Usage Contract, Bamboo UI Kit Documentation, Component Chooser, Component Docs, Documentation/Code Sync Checklist (contributors), Foundation & Guides, Read This First (humans and AI)
 
 ### Community 377 - "Community 377"
-Cohesion: 0.33
-Nodes (6): Additional Usage, code:dart (TCheckBoxGroup(), code:dart (TCheckBoxGroup(), Disabled group, Variants, With initial selection
+Cohesion: 0.50
+Nodes (3): package:flutter/material.dart, package:material_ui/material_ui.dart, LineChartData
 
 ### Community 378 - "Community 378"
 Cohesion: 0.40
 Nodes (5): API, `TBottomNavigation`, `TBottomNavigationHelper`, `TBottomNavigationItem`, `TNavbarStyle`
 
 ### Community 379 - "Community 379"
-Cohesion: 0.67
-Nodes (3): 🎨 Components Used, Home Screen (`HomeScreen`), Login Screen (`LoginScreen`)
+Cohesion: 0.50
+Nodes (3): package:flutter/material.dart, package:material_ui/material_ui.dart, PieChartData
 
 ## Knowledge Gaps
-- **2371 isolated node(s):** `_isWorkingDay`, `_app`, `main`, `package:material_ui/material_ui.dart`, `package:flutter_bamboo_ui_kit/core.dart` (+2366 more)
+- **2375 isolated node(s):** `Start Here`, `Core Principles`, `code:block1 (┌─────────────────────────────────────┐)`, `Core Classes`, `Tier 1: Foundational Components` (+2370 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **36 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -1447,16 +1447,16 @@ Nodes (3): 🎨 Components Used, Home Screen (`HomeScreen`), Login Screen (`Logi
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `package:flutter_svg/flutter_svg.dart` connect `Gen Bloc Svg` to `calendar.dart`, `dropdown_search.dart`?**
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
+- **Why does `package:flutter_bamboo_ui_kit/gen/assets.gen.dart` connect `dropdown_search.dart` to `header.dart`, `calendar.dart`, `tfont.dart`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
-- **Why does `package:flutter_bamboo_ui_kit/gen/assets.gen.dart` connect `dropdown_search.dart` to `calendar.dart`, `header.dart`, `tfont.dart`?**
+- **Why does `Bottom Navigation` connect `Community 372` to `Nav Floating Item`, `Community 378`, `Community 374`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
-- **Why does `Login Feature Documentation` connect `Login Home Documentation` to `Add Remember Me Feature`, `code:dart (if (value?.isEmpty ?? true) {)`, `code:block6 (/login          → LoginScreen (Initia`, `1. Akun Demo`, `Error Loading Button`, `Issue Form Tidak`, `Theme Manager Custom`, `Community 379`, `Controller Form Text`?**
-  _High betweenness centrality (0.001) - this node is a cross-community bridge._
-- **What connects `_isWorkingDay`, `_app`, `main` to the rest of the system?**
-  _2372 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `Start Here`, `Core Principles`, `code:block1 (┌─────────────────────────────────────┐)` to the rest of the system?**
+  _2376 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community Button Navbar` be split into smaller, more focused modules?**
-  _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
-- **Should `Alert` be split into smaller, more focused modules?**
-  _Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06896551724137931 - nodes in this community are weakly interconnected._
 - **Should `Button` be split into smaller, more focused modules?**
-  _Cohesion score 0.059800664451827246 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
+- **Should `calendar.dart` be split into smaller, more focused modules?**
+  _Cohesion score 0.04 - nodes in this community are weakly interconnected._
