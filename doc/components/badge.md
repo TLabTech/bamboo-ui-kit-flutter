@@ -9,6 +9,7 @@ Features
 - Theme-aware colors via TThemeManager and TFont helpers.
 - Simple named constructors for common variants.
 - Supports color overrides for background, text, and border.
+- Optional `leading` widget rendered beside the label (for example an icon).
 
 ## 📦 Import
 
@@ -66,5 +67,15 @@ TBadge(
   textColor: Colors.purple,
   borderColor: Colors.purple.shade200,
   radius: 12,
+);
+```
+
+### Badge with leading icon
+```dart
+TBadge(
+  label: "GA approval",
+  leading: Icon(Icons.check, size: 10),
+  backgroundColor: HexColor(amberBg),
+  textColor: HexColor(amber),
 );
 ```

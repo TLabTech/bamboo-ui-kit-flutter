@@ -13,6 +13,9 @@ class TBadge extends StatelessWidget {
   /// The text displayed inside the badge.
   final String label;
 
+  /// Optional widget rendered before [label], such as an icon.
+  final Widget? leading;
+
   /// The background color of the badge.
   final Color? backgroundColor;
 
@@ -33,6 +36,7 @@ class TBadge extends StatelessWidget {
     Color? textColor,
     Color? borderColor,
     double radius = 8,
+    Widget? leading,
   }) : this._(
          label: label,
          backgroundColor: backgroundColor,
@@ -40,13 +44,32 @@ class TBadge extends StatelessWidget {
          borderColor: borderColor,
          badgeType: TBadgeType.raw,
          radius: radius,
+         leading: leading,
        );
 
-  const TBadge.primary({Key? key, required String label, double radius = 8})
-    : this._(label: label, badgeType: TBadgeType.primary, radius: radius);
+  const TBadge.primary({
+    Key? key,
+    required String label,
+    double radius = 8,
+    Widget? leading,
+  }) : this._(
+         label: label,
+         badgeType: TBadgeType.primary,
+         radius: radius,
+         leading: leading,
+       );
 
-  const TBadge.secondary({Key? key, required String label, double radius = 8})
-    : this._(label: label, badgeType: TBadgeType.secondary, radius: radius);
+  const TBadge.secondary({
+    Key? key,
+    required String label,
+    double radius = 8,
+    Widget? leading,
+  }) : this._(
+         label: label,
+         badgeType: TBadgeType.secondary,
+         radius: radius,
+         leading: leading,
+       );
 
   const TBadge.outline({
     Key? key,
@@ -54,19 +77,39 @@ class TBadge extends StatelessWidget {
     Color? textColor,
     Color? borderColor,
     double radius = 8,
+    Widget? leading,
   }) : this._(
          label: label,
          borderColor: borderColor,
          textColor: textColor,
          badgeType: TBadgeType.outline,
          radius: radius,
+         leading: leading,
        );
 
-  const TBadge.destructive({Key? key, required String label, double radius = 8})
-    : this._(label: label, badgeType: TBadgeType.destructive, radius: radius);
+  const TBadge.destructive({
+    Key? key,
+    required String label,
+    double radius = 8,
+    Widget? leading,
+  }) : this._(
+         label: label,
+         badgeType: TBadgeType.destructive,
+         radius: radius,
+         leading: leading,
+       );
 
-  const TBadge.general({Key? key, required String label, double radius = 8})
-    : this._(label: label, badgeType: TBadgeType.general, radius: radius);
+  const TBadge.general({
+    Key? key,
+    required String label,
+    double radius = 8,
+    Widget? leading,
+  }) : this._(
+         label: label,
+         badgeType: TBadgeType.general,
+         radius: radius,
+         leading: leading,
+       );
 
   /// Private constructor used internally by the named constructors.
   const TBadge._({
@@ -76,6 +119,7 @@ class TBadge extends StatelessWidget {
     this.borderColor,
     this.radius = 8,
     required this.badgeType,
+    this.leading,
   });
 
   @override
@@ -115,6 +159,11 @@ class TBadge extends StatelessWidget {
         borderColor = this.borderColor;
     }
 
+    final labelText = Text(
+      label,
+      style: TFontBold.caption2(context).copyWith(color: textColor),
+    );
+
     return IntrinsicWidth(
       child: Container(
         constraints: const BoxConstraints(minHeight: 22.0, minWidth: 50.0),
@@ -122,17 +171,18 @@ class TBadge extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(radius)),
           color: backgroundColor,
-          border: borderColor != null || borderColor != null
+          border: borderColor != null
               ? Border.all(color: borderColor, width: 1.0)
               : null,
         ),
-        child: Align(
-          alignment: Alignment.center,
-          child: Text(
-            label,
-            style: TFontBold.caption2(context).copyWith(color: textColor),
-          ),
-        ),
+        child: leading == null
+            ? Align(alignment: Alignment.center, child: labelText)
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 4,
+                children: [leading!, labelText],
+              ),
       ),
     );
   }
